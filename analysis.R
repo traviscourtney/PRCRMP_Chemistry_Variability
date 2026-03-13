@@ -136,6 +136,3 @@ ggsave('Figure_1.jpg', PRCRMP_map, width = 7, height = 3, dpi = 300)
 
 # depth gradients from Figure 3, but plotting each of them vs the density depth gradient
 
-
-
-#test
