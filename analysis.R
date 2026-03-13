@@ -122,9 +122,6 @@ temperature=
   select(!variable)
 
 
-
-
-
 ####Figure 2: Plot the distribution (points, box plot, violin) for surface and depth for each sampling quarter for each parameter T, S, density, BOD, DO, pH, DIC, TA, Omega####
 
 # Catherine will do this
