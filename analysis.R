@@ -20,7 +20,6 @@ data=
   mutate(Region = str_replace_all(Region, pattern = "Southeast", replacement = "South")) %>% 
   mutate(Region = str_replace_all(Region, pattern = "Mona/Desecheo", replacement = "West")) %>% 
   mutate(Surface_TA_umol_kg= as.numeric(Surface_TA_umol_kg)) %>% 
-  #drop_na(Surface_TA_umol_kg) %>% 
   mutate(Bottom_TA_umol_kg = as.numeric(Bottom_TA_umol_kg)) %>% 
   drop_na(Surface_Temp_C,Bottom_Temp_C,Surface_Sal_psu,Bottom_Sal_psu,Surface_DIC_umol_kg,Bottom_DIC_umol_kg,Surface_TA_umol_kg,Bottom_TA_umol_kg,Surface_pH,Bottom_pH,Surface_Van_Dorn_Depth_m,Bottom_Van_Dorn_Depth_m) %>% 
   mutate(Surface_p_dbar=gsw_p_from_z(Surface_Van_Dorn_Depth_m*-1, Latitude)) %>% 
