@@ -106,6 +106,20 @@ ggsave('Figure_1.jpg', PRCRMP_map, width = 7, height = 3, dpi = 300)
 
 # Travis will do this
 
+library(vegan)
+library(reshape2)
+
+temperature=
+  melt(melt(data,
+            id.vars=c("Region","Location","Site_Code","Date","Surface_Temp_C", "Bottom_Temp_C"),
+            measure.vars=c("Surface_Temp_Depth_m", "Bottom_Temp_Depth_m" ),
+            variable.name="Depth",
+            value.name="Sample Depth"),
+       id.vars=c("Region","Location","Site_Code","Date","Sample Depth"),
+       measure.vars=c("Surface_Temp_C", "Bottom_Temp_C"),
+       value.name="Temperature") %>% 
+  rename(Depth="Sample Depth") %>% 
+  select(!variable)
 
 
 
