@@ -122,7 +122,7 @@ temperature=
   select(!variable)
 
 
-####Figure 2: Plot the distribution (points, box plot, violin) for surface and depth for each sampling quarter for each parameter T, S, density, BOD, DO, pH, DIC, TA, Omega####
+####Figure 2: Plot the distribution (points, box plot, + violin colored by region) for surface and depth for each sampling quarter for each parameter T, S, density, BOD, DO, pH, DIC, TA, Omega####
 
 # Catherine will do this
 
@@ -130,20 +130,25 @@ temperature=
 
 
 
-####Figure 3: Plot the distribution (points, box plot, violin) for the depth gradients for each parameter T, S, density, BOD, DO, pH, DIC, TA, Omega####
+####Figure 3: Plot the distribution (points, box plot, violin colored by region) for the depth gradients for each parameter T, S, density, BOD, DO, pH, DIC, TA, Omega####
 
 # Catherine will do this, I recommend adding mutate lines to the above main coding script to calculate the depth gradients for each parameter as a new variable
 
 # depth gradient = absolute value[(Surface - Bottom)/(site_depth)]
 
+# modify this line in the above code to match the above equation: mutate(temp_difference=Surface_Temp_C-Bottom_Temp_C) %>% 
+
+# for depth_gradient_temperature
 
 
 
 
-
-####Figure 4: Plot the distribution (points, box plot, violin) for the gradients for each parameter T, S, BOD, DO, pH, DIC, TA, Omega vs density gradients####
+####Figure 4: Plot the distribution (points, box plot, violin colored by region) for the gradients for each parameter T, S, BOD, DO, pH, DIC, TA, Omega vs density gradients####
 
 # Catherine will do this
 
 # depth gradients from Figure 3, but plotting each of them vs the density depth gradient
 
+# density_gradient_temperature=depth_gradient_temperature/depth_gradient_density
+
+# add mutate line to the above code to do this
