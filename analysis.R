@@ -64,15 +64,15 @@ data_seacarb=
 
 #merge na removed and seacarb calculated data into one data frame to calculate vertical variability for full dataset with no data points removed
 data_all = rbind(data_seacarb_removed_na,data_seacarb) %>% 
-  mutate(depth=Bottom_Van_Dorn_Depth_m) %>% 
-  #surface-bottom differences  
-  mutate(temp_difference=Surface_Temp_C-Bottom_Temp_C) %>% 
-  mutate(sal_difference_gkg=Surface_sal_g_kg-Bottom_sal_g_kg) %>%
-  mutate(do_difference_mgL=Surface_DO_mg_L-Bottom_DO_mg_L) %>% 
-  mutate(density_difference=Surface_rho_kg_m3- Bottom_rho_kg_m3) %>% 
-  mutate(dic_difference=Surface_DIC_umol_kg- Bottom_DIC_umol_kg) %>% 
-  mutate(ta_difference=Surface_TA_umol_kg- Bottom_TA_umol_kg) %>% 
-  mutate(pH_difference=Surface_pH_T - Bottom_pH_T)
+  mutate(depth=Bottom_Van_Dorn_Depth_m-Surface_Van_Dorn_depth_m) %>% 
+  #calculate absolute value of surface-bottom differences divided by site depth
+  mutate(temp_difference=abs(Surface_Temp_C-Bottom_Temp_C)/depth)%>% 
+  mutate(sal_difference=abs(Surface_sal_g_kg-Bottom_sal_g_kg)/depth)%>% 
+  mutate(do_difference=abs(Surface_DO_mg_L-Bottom_DO_mg_L)/depth)%>% 
+  mutate(density_difference=abs(Surface_rho_kg_m3- Bottom_rho_kg_m3)/depth)%>%
+  mutate(dic_difference=abs(Surface_DIC_umol_kg- Bottom_DIC_umol_kg)/depth)%>%
+  mutate(ta_difference=abs(Surface_TA_umol_kg- Bottom_TA_umol_kg)/depth)%>%
+  mutate(pH_difference=abs(Surface_pH_T - Bottom_pH_T)/depth)
 
 ####Figure 1####
 options(tigris_class = "sf")
@@ -780,27 +780,22 @@ ggsave("Figure_2.jpg",Figure2, width = 13, height = 16, dpi = 300)
 
 ####Figure 3: Plot the distribution (points, box plot, violin colored by region) for the depth gradients for each parameter T, S, density, DO, pH, DIC, TA####
 
-# Catherine will do this, I recommend adding mutate lines to the above main coding script to calculate the depth gradients for each parameter as a new variable
-
-# depth gradient = absolute value[(Surface - Bottom)/(site_depth)]
-
-# modify this line in the above code to match the above equation: mutate(temp_difference=Surface_Temp_C-Bottom_Temp_C) %>% 
-
-# for depth_gradient_temperature
-
-
-
-
-
-
+#These have already been calculated in the above mutate argument. They just need to be plotted using similar format as Figure 2 where the units of the y-axis are now abs(delta_Parameter)/depth to show how the mean and range of values compare to zero.
+#(A) temp_difference
+#(B) sal_difference
+#(C) density_difference
+#(D) do_difference
+#(E) pH_difference
+#(F) dic_difference
+#(G) ta_difference
 
 
 ####Figure 4: Plot the distribution (points, box plot, violin colored by region) for the gradients for each parameter T, S, DO, pH, DIC, TA vs density gradients####
 
-# Catherine will do this
-
-# depth gradients from Figure 3, but plotting each of them vs the density depth gradient
-
-# density_gradient_temperature=depth_gradient_temperature/depth_gradient_density
-
-# add mutate line to the above code to do this
+#These have already been calculated in the above mutate argument. They just need to be plotted using similar format to the above code as scatter plots where x is density difference and y is the difference in the other parameter
+#(A) density_difference vs temp_difference
+#(B) density_difference vs sal_difference
+#(C) density_difference vs do_difference
+#(D) density_difference vs pH_difference
+#(E) density_difference vs dic_difference
+#(F) density_difference vs ta_difference
