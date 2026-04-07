@@ -9,6 +9,8 @@ library(seacarb)
 library(tigris)
 library(ggthemes)
 library(ggspatial)
+install.packages("forstringr")
+library(forstringr)
 
 #####Import Data, Mutate columns for consistent regions, and Calculate Surface - Bottom (T, S, rho, DO, BOD, TA, DIC, pH, Omega)####
 
@@ -148,17 +150,210 @@ write.csv(temperature,"temperature.csv",row.names=FALSE)
 ####Figure 2: Plot the distribution (points, box plot, + violin colored by region) for surface and depth for each sampling quarter for each parameter T, S, density, BOD, DO, pH, DIC, TA, Omega####
 
 # Catherine will do this
+region_colors <- c("West" = "#a1dab4","South" = "#41b6c4","Vieques/Culebra" = "#2c7fb8","North/Northeast" = "#253494")
+depth_shapes <- c("5" = 21,"10" = 22,"15" = 23,"20" = 24,"30" = 25)
+depth_alpha <- c("5" = 1.00,"10" = 0.85,"15" = 0.70,"20" = 0.50,"30" = 0.30)
+
+fig2_sites <- bind_rows(
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      Depth_Position = "Surface",
+      Parameter = "Temp",
+      Value = Surface_Temp_C
+    ),
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      Depth_Position = "Bottom",
+      Parameter = "Temp",
+      Value = Bottom_Temp_C
+    ),
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      Depth_Position = "Surface",
+      Parameter = "Salinity",
+      Value = Surface_Sal_psu
+    ),
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      Depth_Position = "Bottom",
+      Parameter = "Salinity",
+      Value = Bottom_Sal_psu
+    ),
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      Depth_Position = "Surface",
+      Parameter = "Density",
+      Value = Surface_rho_kg_m3
+    ),
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      Depth_Position = "Bottom",
+      Parameter = "Density",
+      Value = Bottom_rho_kg_m3
+    ),
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      Depth_Position = "Surface",
+      Parameter = "BOD",
+      Value = Surface_BOD_mg_L
+    ),
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      Depth_Position = "Bottom",
+      Parameter = "BOD",
+      Value = Bottom_BOD_mg_L
+    ),
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      Depth_Position = "Surface",
+      Parameter = "DO",
+      Value = Surface_DO_mg_L
+    ),
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      Depth_Position = "Bottom",
+      Parameter = "DO",
+      Value = Bottom_DO_mg_L
+    ),
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      Depth_Position = "Surface",
+      Parameter = "pH",
+      Value = Surface_pH_T
+    ),
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      Depth_Position = "Bottom",
+      Parameter = "pH",
+      Value = Bottom_pH_T
+    ),
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      Depth_Position = "Surface",
+      Parameter = "DIC",
+      Value = Surface_DIC_umol_kg
+    ),
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      Depth_Position = "Bottom",
+      Parameter = "DIC",
+      Value = Bottom_DIC_umol_kg
+    ),
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      Depth_Position = "Surface",
+      Parameter = "TA",
+      Value = Surface_TA_umol_kg
+    ),
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      Depth_Position = "Bottom",
+      Parameter = "TA",
+      Value = Bottom_TA_umol_kg
+    ),
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      Depth_Position = "Surface",
+      Parameter = "Omega",
+      Value = Surface_Omega_ar
+    ),
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      Depth_Position = "Bottom",
+      Parameter = "Omega",
+      Value = Bottom_Omega_ar
+    )
+) %>%
+  filter(!is.na(Value)) %>%
+  mutate(
+    Region = factor(Region, levels = c("West", "South", "Vieques/Culebra", "North/Northeast")),
+    Sampling_Cycle = factor(Sampling_Cycle, levels = c(1, 2, 3, 4, 5, 6, 7, 8)),
+    Site_Depth = factor(Site_Depth, levels = c("5", "10", "15", "20", "30"))
+  )
+
 
 #### Temperature plots ####
 
-Temp_plot_data <- fig2_sites %>%
+temp_plot_data <- fig2_sites %>%
   filter(Parameter == "Temp") %>%
   mutate(Region = factor(Region, levels = c("West", "South", "Vieques/Culebra", "North/Northeast")),
          Sampling_Cycle = factor(Sampling_Cycle, levels = c(1, 2, 3, 4, 5, 6, 7, 8)),
          Site_Depth = factor(Site_Depth, levels = c("5", "10", "15", "20", "30")))
 
 #Surface plot
-Temp_surface_plot <- ggplot(
+temp_surface_plot <- ggplot(
   temp_plot_data %>% filter(Depth_Position == "Surface"),
   aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
   geom_vline( xintercept = seq(1.5, 7.5, by = 1),color = "grey85",linewidth = 0.4) +
@@ -178,7 +373,7 @@ Temp_surface_plot <- ggplot(
   guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
                                                             size = 5,stroke = 1)),shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
                                                                                                                                       alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Temp - Surface",
+  labs(title = "Surface",
        x = "Sampling Quarter",
        y = "Temperature (°C)") +
   theme_tufte() +theme(
@@ -198,7 +393,7 @@ Temp_surface_plot <- ggplot(
 
 
 #Bottom plot
-Temp_bottom_plot <- ggplot(
+temp_bottom_plot <- ggplot(
   temp_plot_data %>% filter(Depth_Position == "Bottom"),
   aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
   geom_vline( xintercept = seq(1.5, 7.5, by = 1),
@@ -220,7 +415,7 @@ Temp_bottom_plot <- ggplot(
   guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
                                                             size = 5,stroke = 1)),shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
                                                                                                                                       alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Temp - Bottom",
+  labs(title = "Bottom",
        x = "Sampling Quarter",
        y = "Temperature (°C)") +
   theme_tufte() +theme(
@@ -242,16 +437,15 @@ Temp_bottom_plot <- ggplot(
 
 #### Salinity plots ####
 
-Sal_plot_data <- fig2_sites %>%
+sal_plot_data <- fig2_sites %>%
   filter(Parameter == "Salinity") %>%
   mutate(
     Region = factor(Region, levels = c("West", "South", "Vieques/Culebra", "North/Northeast")),
     Sampling_Cycle = factor(Sampling_Cycle, levels = c(1, 2, 3, 4, 5, 6, 7, 8)),
-    Site_Depth = factor(Site_Depth, levels = c("5", "10", "15", "20", "30"))
-  )
+    Site_Depth = factor(Site_Depth, levels = c("5", "10", "15", "20", "30")))
 
 #Surface plot
-Sal_surface_plot <- ggplot(
+sal_surface_plot <- ggplot(
   sal_plot_data %>% filter(Depth_Position == "Surface"),
   aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
   geom_vline( xintercept = seq(1.5, 7.5, by = 1),
@@ -277,7 +471,7 @@ Sal_surface_plot <- ggplot(
                                                             size = 5,stroke = 1)),
          shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
                                                              alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Salinity - Surface",
+  labs(title = "Surface",
        x = "Sampling Quarter",
        y = "Salinity (psu)") +
   theme_tufte() +theme(
@@ -296,7 +490,7 @@ Sal_surface_plot <- ggplot(
     panel.grid.major.y = element_blank())
 
 #Bottom plot
-Sal_bottom_plot <- ggplot(
+sal_bottom_plot <- ggplot(
   sal_plot_data %>% filter(Depth_Position == "Bottom"),
   aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
   geom_vline( xintercept = seq(1.5, 7.5, by = 1),
@@ -322,7 +516,7 @@ Sal_bottom_plot <- ggplot(
                                                             size = 5,stroke = 1)),
          shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
                                                              alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Salinity - Bottom",
+  labs(title = "Bottom",
        x = "Sampling Quarter",
        y = "Salinity (psu)") +
   theme_tufte() +theme(
@@ -341,8 +535,7 @@ Sal_bottom_plot <- ggplot(
     panel.grid.major.y = element_blank())
 
 #### Density plots ####
-
-Dens_plot_data <- fig2_sites %>%
+dens_plot_data <- fig2_sites %>%
   filter(Parameter == "Density") %>%
   mutate(
     Region = factor(Region, levels = c("West", "South", "Vieques/Culebra", "North/Northeast")),
@@ -350,7 +543,7 @@ Dens_plot_data <- fig2_sites %>%
     Site_Depth = factor(Site_Depth, levels = c("5", "10", "15", "20", "30")))
 
 #Surface plot
-Dens_surface_plot <- ggplot(
+dens_surface_plot <- ggplot(
   dens_plot_data %>% filter(Depth_Position == "Surface"),
   aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
   geom_vline( xintercept = seq(1.5, 7.5, by = 1),
@@ -376,7 +569,7 @@ Dens_surface_plot <- ggplot(
                                                             size = 5,stroke = 1)),
          shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
                                                              alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Density - Surface",
+  labs(title = "Surface",
        x = "Sampling Quarter",
        y = expression(bold(paste("Density (kg ", m^{-3}, ")")))) +
   theme_tufte() +theme(
@@ -395,7 +588,7 @@ Dens_surface_plot <- ggplot(
     panel.grid.major.y = element_blank())
 
 #Bottom plot
-Dens_bottom_plot <- ggplot(
+dens_bottom_plot <- ggplot(
   dens_plot_data %>% filter(Depth_Position == "Bottom"),
   aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
   geom_vline( xintercept = seq(1.5, 7.5, by = 1),
@@ -421,7 +614,7 @@ Dens_bottom_plot <- ggplot(
                                                             size = 5,stroke = 1)),
          shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
                                                              alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Density - Bottom",
+  labs(title = "Bottom",
        x = "Sampling Quarter",
        y = expression(bold(paste("Density (kg ", m^{-3}, ")")))) +
   theme_tufte() +theme(
@@ -441,8 +634,7 @@ Dens_bottom_plot <- ggplot(
 
 
 #### BOD plots ####
-
-BOD_plot_data <- fig2_sites %>%
+bod_plot_data <- fig2_sites %>%
   filter(Parameter == "BOD") %>%
   mutate(
     Region = factor(Region, levels = c("West", "South", "Vieques/Culebra", "North/Northeast")),
@@ -477,7 +669,7 @@ BOD_surface_plot <- ggplot(
                                                             size = 5,stroke = 1)),
          shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
                                                              alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "BOD - Surface",
+  labs(title = "Surface",
        x = "Sampling Quarter",
        y = expression(bold(paste("BOD (mg ", L^{-1}, ")")))) +
   theme_tufte() +theme(
@@ -522,7 +714,7 @@ BOD_bottom_plot <- ggplot(
                                                             size = 5,stroke = 1)),
          shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
                                                              alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "BOD - Bottom",
+  labs(title = "Bottom",
        x = "Sampling Quarter",
        y = expression(bold(paste("BOD (mg ", L^{-1}, ")")))) +
   theme_tufte() +theme(
@@ -542,8 +734,7 @@ BOD_bottom_plot <- ggplot(
 
 
 #### DO plots ####
-
-DO_plot_data <- fig2_sites %>%
+do_plot_data <- fig2_sites %>%
   filter(Parameter == "DO") %>%
   mutate(
     Region = factor(Region, levels = c("West", "South", "Vieques/Culebra", "North/Northeast")),
@@ -578,7 +769,7 @@ DO_surface_plot <- ggplot(
                                                             size = 5,stroke = 1)),
          shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
                                                              alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "DO - Surface",
+  labs(title = "Surface",
        x = "Sampling Quarter",
        y = expression(bold(paste("DO (mg ", L^{-1}, ")")))) +
   theme_tufte() +theme(
@@ -623,7 +814,7 @@ DO_bottom_plot <- ggplot(
                                                             size = 5,stroke = 1)),
          shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
                                                              alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "DO - Bottom",
+  labs(title = "Bottom",
        x = "Sampling Quarter",
        y = expression(bold(paste("DO (mg ", L^{-1}, ")")))) +
   theme_tufte() +theme(
@@ -642,8 +833,7 @@ DO_bottom_plot <- ggplot(
     panel.grid.major.y = element_blank())
 
 #### pH plots ####
-
-pH_plot_data <- fig2_sites %>%
+ph_plot_data <- fig2_sites %>%
   filter(Parameter == "pH") %>%
   mutate(
     Region = factor(Region, levels = c("West", "South", "Vieques/Culebra", "North/Northeast")),
@@ -678,7 +868,7 @@ pH_surface_plot <- ggplot(
                                                             size = 5,stroke = 1)),
          shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
                                                              alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "pH - Surface",
+  labs(title = "Surface",
        x = "Sampling Quarter",
        y = "pH (total scale)") +
   theme_tufte() +theme(
@@ -697,7 +887,7 @@ pH_surface_plot <- ggplot(
     panel.grid.major.y = element_blank())
 
 #Bottom plot
-pH_bottom_plot <- ggplot(
+ph_bottom_plot <- ggplot(
   ph_plot_data %>% filter(Depth_Position == "Bottom"),
   aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
   geom_vline( xintercept = seq(1.5, 7.5, by = 1),
@@ -723,7 +913,7 @@ pH_bottom_plot <- ggplot(
                                                             size = 5,stroke = 1)),
          shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
                                                              alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "pH - Bottom",
+  labs(title = "Bottom",
        x = "Sampling Quarter",
        y = "pH (total scale)") +
   theme_tufte() +theme(
@@ -743,8 +933,7 @@ pH_bottom_plot <- ggplot(
 
 
 #### DIC plots ####
-
-DIC_plot_data <- fig2_sites %>%
+dic_plot_data <- fig2_sites %>%
   filter(Parameter == "DIC") %>%
   mutate(
     Region = factor(Region, levels = c("West", "South", "Vieques/Culebra", "North/Northeast")),
@@ -779,7 +968,7 @@ DIC_surface_plot <- ggplot(
                                                             size = 5,stroke = 1)),
          shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
                                                              alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "DIC - Surface",
+  labs(title = "Surface",
        x = "Sampling Quarter",
        y = expression(bold(paste("DIC (", mu, "mol kg"^{-1}, ")")))) +
   theme_tufte() +theme(
@@ -824,7 +1013,7 @@ DIC_bottom_plot <- ggplot(
                                                             size = 5,stroke = 1)),
          shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
                                                              alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "DIC - Bottom",
+  labs(title = "Bottom",
        x = "Sampling Quarter",
        y = expression(bold(paste("DIC (", mu, "mol kg"^{-1}, ")")))) +
   theme_tufte() +theme(
@@ -844,8 +1033,7 @@ DIC_bottom_plot <- ggplot(
 
 
 #### TA plots ####
-
-TA_plot_data <- fig2_sites %>%
+ta_plot_data <- fig2_sites %>%
   filter(Parameter == "TA") %>%
   mutate(
     Region = factor(Region, levels = c("West", "South", "Vieques/Culebra", "North/Northeast")),
@@ -880,7 +1068,7 @@ TA_surface_plot <- ggplot(
                                                             size = 5,stroke = 1)),
          shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
                                                              alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "TA - Surface",
+  labs(title = "Surface",
        x = "Sampling Quarter",
        y = expression(bold(paste("TA (", mu, "mol kg"^{-1}, ")")))) +
   theme_tufte() +theme(
@@ -925,7 +1113,7 @@ TA_bottom_plot <- ggplot(
                                                             size = 5,stroke = 1)),
          shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
                                                              alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "TA - Bottom",
+  labs(title = "Bottom",
        x = "Sampling Quarter",
        y = expression(bold(paste("TA (", mu, "mol kg"^{-1}, ")")))) +
   theme_tufte() +theme(
@@ -945,8 +1133,7 @@ TA_bottom_plot <- ggplot(
 
 
 #### Omega plots ####
-
-Omega_plot_data <- fig2_sites %>%
+omega_plot_data <- fig2_sites %>%
   filter(Parameter == "Omega") %>%
   mutate(
     Region = factor(Region, levels = c("West", "South", "Vieques/Culebra", "North/Northeast")),
@@ -955,7 +1142,7 @@ Omega_plot_data <- fig2_sites %>%
   )
 
 #Surface plot
-Omega_surface_plot <- ggplot(
+omega_surface_plot <- ggplot(
   omega_plot_data %>% filter(Depth_Position == "Surface"),
   aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
   geom_vline( xintercept = seq(1.5, 7.5, by = 1),
@@ -981,7 +1168,7 @@ Omega_surface_plot <- ggplot(
                                                             size = 5,stroke = 1)),
          shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
                                                              alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Omega - Surface",
+  labs(title = "Surface",
        x = "Sampling Quarter",
        y = expression(bold(Omega[Aragonite]))) +
   theme_tufte() +theme(
@@ -1000,7 +1187,7 @@ Omega_surface_plot <- ggplot(
     panel.grid.major.y = element_blank())
 
 #Bottom plot
-Omega_bottom_plot <- ggplot(
+omega_bottom_plot <- ggplot(
   omega_plot_data %>% filter(Depth_Position == "Bottom"),
   aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
   geom_vline( xintercept = seq(1.5, 7.5, by = 1),
@@ -1026,7 +1213,7 @@ Omega_bottom_plot <- ggplot(
                                                             size = 5,stroke = 1)),
          shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
                                                              alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Omega - Bottom",
+  labs(title = "Bottom",
        x = "Sampling Quarter",
        y = expression(bold(Omega[Aragonite]))) +
   theme_tufte() +theme(
@@ -1043,7 +1230,6 @@ Omega_bottom_plot <- ggplot(
     legend.background = element_rect(fill = "white", color = NA),
     panel.grid.major.x = element_blank(),
     panel.grid.major.y = element_blank())
-
 
 
 ####Figure 3: Plot the distribution (points, box plot, violin colored by region) for the depth gradients for each parameter T, S, density, BOD, DO, pH, DIC, TA, Omega####
