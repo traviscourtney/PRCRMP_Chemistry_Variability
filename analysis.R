@@ -9,10 +9,11 @@ library(seacarb)
 library(tigris)
 library(ggthemes)
 library(ggspatial)
-install.packages("forstringr")
+library(reshape2)
 library(forstringr)
+library(patchwork)
 
-#####Import Data, Mutate columns for consistent regions, and Calculate Surface - Bottom (T, S, rho, DO, BOD, TA, DIC, pH, Omega)####
+#####Import Data, Mutate columns for consistent regions, and Calculate Surface - Bottom (T, S, rho, DO, pH, TA, DIC)####
 
 #Import data and calculate surface and bottom density and pressure
 data= 
@@ -64,18 +65,14 @@ data_seacarb=
 #merge na removed and seacarb calculated data into one data frame to calculate vertical variability for full dataset with no data points removed
 data_all = rbind(data_seacarb_removed_na,data_seacarb) %>% 
   mutate(depth=Bottom_Van_Dorn_Depth_m) %>% 
-  
   #surface-bottom differences  
   mutate(temp_difference=Surface_Temp_C-Bottom_Temp_C) %>% 
   mutate(sal_difference_gkg=Surface_sal_g_kg-Bottom_sal_g_kg) %>%
   mutate(do_difference_mgL=Surface_DO_mg_L-Bottom_DO_mg_L) %>% 
-  mutate(bod_difference_mgL=Surface_BOD_mg_L- Bottom_BOD_mg_L) %>% 
   mutate(density_difference=Surface_rho_kg_m3- Bottom_rho_kg_m3) %>% 
   mutate(dic_difference=Surface_DIC_umol_kg- Bottom_DIC_umol_kg) %>% 
   mutate(ta_difference=Surface_TA_umol_kg- Bottom_TA_umol_kg) %>% 
-  mutate(pH_difference=Surface_pH_T - Bottom_pH_T) %>% 
-  mutate(omega_arg_difference=Surface_Omega_ar- Bottom_Omega_ar)  
-
+  mutate(pH_difference=Surface_pH_T - Bottom_pH_T)
 
 ####Figure 1####
 options(tigris_class = "sf")
@@ -123,13 +120,7 @@ PRCRMP_map
 ggsave('Figure_1.jpg', PRCRMP_map, width = 7, height = 3, dpi = 300)
 
 ####Table 1: Decomposition of Variance####
-
-# Travis will do this
-
-library(vegan)
-library(reshape2)
-library(forstringr)
-
+#Create temperature data frame for decomposition of variance in PRIMER
 temperature=
   melt(melt(data_all,
             id.vars=c("Sampling_Cycle","Region","Location","Site_Code","Month","Day","Year","Date","Depth","Surface_Temp_C", "Bottom_Temp_C"),
@@ -142,14 +133,115 @@ temperature=
   mutate("Reef"=substr(Site_Code,1,4)) %>% 
   mutate("Year_2"=str_right(Year, 2)) %>% 
   rename(Quarter="Sampling_Cycle") %>% 
-  select("Quarter","Region","Location","Reef","Depth","Site_Code","Date","Month","Day","Year_2","Sample Depth","Temperature") %>% 
+  select("Quarter","Region","Location","Reef","Depth","Site_Code","Month","Day","Year_2","Sample Depth","Temperature") %>% 
   rename(Year="Year_2")
-
 write.csv(temperature,"temperature.csv",row.names=FALSE)
 
-####Figure 2: Plot the distribution (points, box plot, + violin colored by region) for surface and depth for each sampling quarter for each parameter T, S, density, BOD, DO, pH, DIC, TA, Omega####
+#Create salinity data frame for decomposition of variance in PRIMER
+salinity=
+  melt(melt(data_all,
+            id.vars=c("Sampling_Cycle","Region","Location","Site_Code","Month","Day","Year","Date","Depth","Surface_Sal_psu", "Bottom_Sal_psu"),
+            measure.vars=c("Surface_Sal_Depth_m", "Bottom_Sal_Depth_m" ),
+            variable.name="Depth",
+            value.name="Sample Depth"),
+       id.vars=c("Sampling_Cycle","Region","Location","Site_Code","Month","Day","Year","Date","Depth","Sample Depth"),
+       measure.vars=c("Surface_Sal_psu", "Bottom_Sal_psu"),
+       value.name="salinity") %>% 
+  mutate("Reef"=substr(Site_Code,1,4)) %>% 
+  mutate("Year_2"=str_right(Year, 2)) %>% 
+  rename(Quarter="Sampling_Cycle") %>% 
+  select("Quarter","Region","Location","Reef","Depth","Site_Code","Month","Day","Year_2","Sample Depth","salinity") %>% 
+  rename(Year="Year_2")
+write.csv(salinity,"salinity.csv",row.names=FALSE)
 
-# Catherine will do this
+#Create density data frame for decomposition of variance in PRIMER
+density=
+  melt(melt(data_all,
+            id.vars=c("Sampling_Cycle","Region","Location","Site_Code","Month","Day","Year","Date","Depth","Surface_rho_kg_m3", "Bottom_rho_kg_m3"),
+            measure.vars=c("Surface_Sal_Depth_m", "Bottom_Sal_Depth_m" ),
+            variable.name="Depth",
+            value.name="Sample Depth"),
+       id.vars=c("Sampling_Cycle","Region","Location","Site_Code","Month","Day","Year","Date","Depth","Sample Depth"),
+       measure.vars=c("Surface_rho_kg_m3", "Bottom_rho_kg_m3"),
+       value.name="density") %>% 
+  mutate("Reef"=substr(Site_Code,1,4)) %>% 
+  mutate("Year_2"=str_right(Year, 2)) %>% 
+  rename(Quarter="Sampling_Cycle") %>% 
+  select("Quarter","Region","Location","Reef","Depth","Site_Code","Month","Day","Year_2","Sample Depth","density") %>% 
+  rename(Year="Year_2")
+write.csv(density,"density.csv",row.names=FALSE)
+
+#Create do data frame for decomposition of variance in PRIMER
+do=
+  melt(melt(data_all,
+            id.vars=c("Sampling_Cycle","Region","Location","Site_Code","Month","Day","Year","Date","Depth","Surface_DO_mg_L", "Bottom_DO_mg_L"),
+            measure.vars=c("Surface_DO_Depth_m", "Bottom_DO_Depth_m" ),
+            variable.name="Depth",
+            value.name="Sample Depth"),
+       id.vars=c("Sampling_Cycle","Region","Location","Site_Code","Month","Day","Year","Date","Depth","Sample Depth"),
+       measure.vars=c("Surface_DO_mg_L", "Bottom_DO_mg_L"),
+       value.name="do") %>% 
+  mutate("Reef"=substr(Site_Code,1,4)) %>% 
+  mutate("Year_2"=str_right(Year, 2)) %>% 
+  rename(Quarter="Sampling_Cycle") %>% 
+  select("Quarter","Region","Location","Reef","Depth","Site_Code","Month","Day","Year_2","Sample Depth","do") %>% 
+  rename(Year="Year_2")
+write.csv(do,"do.csv",row.names=FALSE)
+
+#Create pH data frame for decomposition of variance in PRIMER
+pH=
+  melt(melt(data_all,
+            id.vars=c("Sampling_Cycle","Region","Location","Site_Code","Month","Day","Year","Date","Depth","Surface_pH_T", "Bottom_pH_T"),
+            measure.vars=c("Surface_Van_Dorn_Depth_m", "Bottom_Van_Dorn_Depth_m" ),
+            variable.name="Depth",
+            value.name="Sample Depth"),
+       id.vars=c("Sampling_Cycle","Region","Location","Site_Code","Month","Day","Year","Date","Depth","Sample Depth"),
+       measure.vars=c("Surface_pH_T", "Bottom_pH_T"),
+       value.name="pH") %>% 
+  mutate("Reef"=substr(Site_Code,1,4)) %>% 
+  mutate("Year_2"=str_right(Year, 2)) %>% 
+  rename(Quarter="Sampling_Cycle") %>% 
+  select("Quarter","Region","Location","Reef","Depth","Site_Code","Month","Day","Year_2","Sample Depth","pH") %>% 
+  rename(Year="Year_2")
+write.csv(pH,"pH.csv",row.names=FALSE)
+
+#Create DIC data frame for decomposition of variance in PRIMER
+DIC=
+  melt(melt(data_all,
+            id.vars=c("Sampling_Cycle","Region","Location","Site_Code","Month","Day","Year","Date","Depth","Surface_DIC_umol_kg", "Bottom_DIC_umol_kg"),
+            measure.vars=c("Surface_Van_Dorn_Depth_m", "Bottom_Van_Dorn_Depth_m" ),
+            variable.name="Depth",
+            value.name="Sample Depth"),
+       id.vars=c("Sampling_Cycle","Region","Location","Site_Code","Month","Day","Year","Date","Depth","Sample Depth"),
+       measure.vars=c("Surface_DIC_umol_kg", "Bottom_DIC_umol_kg"),
+       value.name="DIC") %>% 
+  mutate("Reef"=substr(Site_Code,1,4)) %>% 
+  mutate("Year_2"=str_right(Year, 2)) %>% 
+  rename(Quarter="Sampling_Cycle") %>% 
+  select("Quarter","Region","Location","Reef","Depth","Site_Code","Month","Day","Year_2","Sample Depth","DIC") %>% 
+  rename(Year="Year_2")
+write.csv(DIC,"DIC.csv",row.names=FALSE)
+
+#Create TA data frame for decomposition of variance in PRIMER
+TA=
+  melt(melt(data_all,
+            id.vars=c("Sampling_Cycle","Region","Location","Site_Code","Month","Day","Year","Date","Depth","Surface_TA_umol_kg", "Bottom_TA_umol_kg"),
+            measure.vars=c("Surface_Van_Dorn_Depth_m", "Bottom_Van_Dorn_Depth_m" ),
+            variable.name="Depth",
+            value.name="Sample Depth"),
+       id.vars=c("Sampling_Cycle","Region","Location","Site_Code","Month","Day","Year","Date","Depth","Sample Depth"),
+       measure.vars=c("Surface_TA_umol_kg", "Bottom_TA_umol_kg"),
+       value.name="TA") %>% 
+  mutate("Reef"=substr(Site_Code,1,4)) %>% 
+  mutate("Year_2"=str_right(Year, 2)) %>% 
+  rename(Quarter="Sampling_Cycle") %>% 
+  select("Quarter","Region","Location","Reef","Depth","Site_Code","Month","Day","Year_2","Sample Depth","TA") %>% 
+  rename(Year="Year_2")
+write.csv(TA,"TA.csv",row.names=FALSE)
+
+####Figure 2: Plot the distribution (points, box plot, + violin colored by region) for surface and depth for each sampling quarter for each parameter T, S, density, DO, pH, DIC, TA####
+
+#organize data to generate plots
 region_colors <- c("West" = "#a1dab4","South" = "#41b6c4","Vieques/Culebra" = "#2c7fb8","North/Northeast" = "#253494")
 depth_shapes <- c("5" = 21,"10" = 22,"15" = 23,"20" = 24,"30" = 25)
 depth_alpha <- c("5" = 1.00,"10" = 0.85,"15" = 0.70,"20" = 0.50,"30" = 0.30)
@@ -214,26 +306,6 @@ fig2_sites <- bind_rows(
       Depth_Position = "Bottom",
       Parameter = "Density",
       Value = Bottom_rho_kg_m3
-    ),
-  data_all %>%
-    transmute(
-      Sampling_Cycle,
-      Region,
-      Site_Code,
-      Site_Depth = as.character(Depth),
-      Depth_Position = "Surface",
-      Parameter = "BOD",
-      Value = Surface_BOD_mg_L
-    ),
-  data_all %>%
-    transmute(
-      Sampling_Cycle,
-      Region,
-      Site_Code,
-      Site_Depth = as.character(Depth),
-      Depth_Position = "Bottom",
-      Parameter = "BOD",
-      Value = Bottom_BOD_mg_L
     ),
   data_all %>%
     transmute(
@@ -314,26 +386,6 @@ fig2_sites <- bind_rows(
       Depth_Position = "Bottom",
       Parameter = "TA",
       Value = Bottom_TA_umol_kg
-    ),
-  data_all %>%
-    transmute(
-      Sampling_Cycle,
-      Region,
-      Site_Code,
-      Site_Depth = as.character(Depth),
-      Depth_Position = "Surface",
-      Parameter = "Omega",
-      Value = Surface_Omega_ar
-    ),
-  data_all %>%
-    transmute(
-      Sampling_Cycle,
-      Region,
-      Site_Code,
-      Site_Depth = as.character(Depth),
-      Depth_Position = "Bottom",
-      Parameter = "Omega",
-      Value = Bottom_Omega_ar
     )
 ) %>%
   filter(!is.na(Value)) %>%
@@ -343,99 +395,11 @@ fig2_sites <- bind_rows(
     Site_Depth = factor(Site_Depth, levels = c("5", "10", "15", "20", "30"))
   )
 
-
-#### Temperature plots ####
-
 temp_plot_data <- fig2_sites %>%
   filter(Parameter == "Temp") %>%
   mutate(Region = factor(Region, levels = c("West", "South", "Vieques/Culebra", "North/Northeast")),
          Sampling_Cycle = factor(Sampling_Cycle, levels = c(1, 2, 3, 4, 5, 6, 7, 8)),
          Site_Depth = factor(Site_Depth, levels = c("5", "10", "15", "20", "30")))
-
-#Surface plot
-temp_surface_plot <- ggplot(
-  temp_plot_data %>% filter(Depth_Position == "Surface"),
-  aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
-  geom_vline( xintercept = seq(1.5, 7.5, by = 1),color = "grey85",linewidth = 0.4) +
-  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),linewidth = 0.35) +
-  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,  position =        position_dodge(width = 0.75),linewidth = 0.65) +
-  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
-             position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
-  scale_color_manual(values = region_colors, name = "Region") +
-  scale_fill_manual(values = region_colors, guide = "none") +
-  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
-  scale_alpha_manual(values = depth_alpha, guide = "none") +
-  scale_x_discrete(labels = c("1" = "Q1", "2" = "Q2", "3" = "Q3", "4" = "Q4","5" = "Q5", "6" = "Q6", "7" = "Q7",     "8" = "Q8")) +
-  scale_y_continuous(
-    breaks = seq(floor(min(temp_plot_data$Value[temp_plot_data$Depth_Position == "Surface"], na.rm = TRUE)),
-                 ceiling(max(temp_plot_data$Value[temp_plot_data$Depth_Position == "Surface"], na.rm = TRUE)),by = 1)) +
-  coord_cartesian(ylim = c(floor(min(temp_plot_data$Value[temp_plot_data$Depth_Position == "Surface"], na.rm =      TRUE)),ceiling(max(temp_plot_data$Value[temp_plot_data$Depth_Position == "Surface"], na.rm = TRUE)))) +
-  guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
-                                                            size = 5,stroke = 1)),shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
-                                                                                                                                      alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Surface",
-       x = "Sampling Quarter",
-       y = "Temperature (°C)") +
-  theme_tufte() +theme(
-    text = element_text(size = 12, family = "sans", color = "black"),
-    plot.title = element_text(face = "bold", hjust = 0.5, color = "black"),
-    axis.title = element_text(face = "bold", color = "black"),
-    axis.text.x = element_text(color = "black"),
-    axis.text.y = element_text(color = "black"),
-    legend.position = "top",
-    legend.text = element_text(color = "black"),
-    legend.title = element_text(color = "black"),
-    panel.background = element_rect(fill = "white", color = NA),
-    plot.background = element_rect(fill = "white", color = NA),
-    legend.background = element_rect(fill = "white", color = NA),
-    panel.grid.major.x = element_blank(),
-    panel.grid.major.y = element_blank())
-
-
-#Bottom plot
-temp_bottom_plot <- ggplot(
-  temp_plot_data %>% filter(Depth_Position == "Bottom"),
-  aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
-  geom_vline( xintercept = seq(1.5, 7.5, by = 1),
-              color = "grey85",linewidth = 0.4) +
-  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),linewidth = 0.35) +
-  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,  
-               position =    position_dodge(width = 0.75),linewidth = 0.65) +
-  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
-             position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
-  scale_color_manual(values = region_colors, name = "Region") +
-  scale_fill_manual(values = region_colors, guide = "none") +
-  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
-  scale_alpha_manual(values = depth_alpha, guide = "none") +
-  scale_x_discrete(labels = c("1" = "Q1", "2" = "Q2", "3" = "Q3", "4" = "Q4","5" = "Q5", "6" = "Q6", "7" = "Q7",     "8" = "Q8")) +
-  scale_y_continuous(
-    breaks = seq(floor(min(temp_plot_data$Value[temp_plot_data$Depth_Position == "Bottom"], na.rm = TRUE)),
-                 ceiling(max(temp_plot_data$Value[temp_plot_data$Depth_Position == "Bottom"], na.rm = TRUE)),by = 1)) +
-  coord_cartesian(ylim = c(floor(min(temp_plot_data$Value[temp_plot_data$Depth_Position == "Bottom"], na.rm =      TRUE)),ceiling(max(temp_plot_data$Value[temp_plot_data$Depth_Position == "Bottom"], na.rm = TRUE)))) +
-  guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
-                                                            size = 5,stroke = 1)),shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
-                                                                                                                                      alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Bottom",
-       x = "Sampling Quarter",
-       y = "Temperature (°C)") +
-  theme_tufte() +theme(
-    text = element_text(size = 12, family = "sans", color = "black"),
-    plot.title = element_text(face = "bold", hjust = 0.5, color = "black"),
-    axis.title = element_text(face = "bold", color = "black"),
-    axis.text.x = element_text(color = "black"),
-    axis.text.y = element_text(color = "black"),
-    legend.position = "top",
-    legend.text = element_text(color = "black"),
-    legend.title = element_text(color = "black"),
-    panel.background = element_rect(fill = "white", color = NA),
-    plot.background = element_rect(fill = "white", color = NA),
-    legend.background = element_rect(fill = "white", color = NA),
-    panel.grid.major.x = element_blank(),
-    panel.grid.major.y = element_blank())
-
-
-
-#### Salinity plots ####
 
 sal_plot_data <- fig2_sites %>%
   filter(Parameter == "Salinity") %>%
@@ -444,97 +408,6 @@ sal_plot_data <- fig2_sites %>%
     Sampling_Cycle = factor(Sampling_Cycle, levels = c(1, 2, 3, 4, 5, 6, 7, 8)),
     Site_Depth = factor(Site_Depth, levels = c("5", "10", "15", "20", "30")))
 
-#Surface plot
-sal_surface_plot <- ggplot(
-  sal_plot_data %>% filter(Depth_Position == "Surface"),
-  aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
-  geom_vline( xintercept = seq(1.5, 7.5, by = 1),
-              color = "grey85",linewidth = 0.4) +
-  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),
-              linewidth = 0.35) +
-  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,
-               position =    position_dodge(width = 0.75),
-               linewidth = 0.65) +
-  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
-             position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
-  scale_color_manual(values = region_colors, name = "Region") +
-  scale_fill_manual(values = region_colors, guide = "none") +
-  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
-  scale_alpha_manual(values = depth_alpha, guide = "none") +
-  scale_x_discrete(labels = c("1" = "Q1", "2" = "Q2", "3" = "Q3", "4" = "Q4","5" = "Q5", "6" = "Q6", "7" = "Q7",     "8" = "Q8")) +
-  scale_y_continuous(
-    breaks = seq(floor(min(sal_plot_data$Value[sal_plot_data$Depth_Position == "Surface"], na.rm = TRUE)),
-                 ceiling(max(sal_plot_data$Value[sal_plot_data$Depth_Position == "Surface"], na.rm = TRUE)),
-                 by = 1)) +
-  coord_cartesian(ylim = c(floor(min(sal_plot_data$Value[sal_plot_data$Depth_Position == "Surface"], na.rm =      TRUE)),ceiling(max(sal_plot_data$Value[sal_plot_data$Depth_Position == "Surface"], na.rm = TRUE)))) +
-  guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
-                                                            size = 5,stroke = 1)),
-         shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
-                                                             alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Surface",
-       x = "Sampling Quarter",
-       y = "Salinity (psu)") +
-  theme_tufte() +theme(
-    text = element_text(size = 12, family = "sans", color = "black"),
-    plot.title = element_text(face = "bold", hjust = 0.5, color = "black"),
-    axis.title = element_text(face = "bold", color = "black"),
-    axis.text.x = element_text(color = "black"),
-    axis.text.y = element_text(color = "black"),
-    legend.position = "top",
-    legend.text = element_text(color = "black"),
-    legend.title = element_text(color = "black"),
-    panel.background = element_rect(fill = "white", color = NA),
-    plot.background = element_rect(fill = "white", color = NA),
-    legend.background = element_rect(fill = "white", color = NA),
-    panel.grid.major.x = element_blank(),
-    panel.grid.major.y = element_blank())
-
-#Bottom plot
-sal_bottom_plot <- ggplot(
-  sal_plot_data %>% filter(Depth_Position == "Bottom"),
-  aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
-  geom_vline( xintercept = seq(1.5, 7.5, by = 1),
-              color = "grey85",linewidth = 0.4) +
-  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),
-              linewidth = 0.35) +
-  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,
-               position =    position_dodge(width = 0.75),
-               linewidth = 0.65) +
-  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
-             position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
-  scale_color_manual(values = region_colors, name = "Region") +
-  scale_fill_manual(values = region_colors, guide = "none") +
-  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
-  scale_alpha_manual(values = depth_alpha, guide = "none") +
-  scale_x_discrete(labels = c("1" = "Q1", "2" = "Q2", "3" = "Q3", "4" = "Q4","5" = "Q5", "6" = "Q6", "7" = "Q7",     "8" = "Q8")) +
-  scale_y_continuous(
-    breaks = seq(floor(min(sal_plot_data$Value[sal_plot_data$Depth_Position == "Bottom"], na.rm = TRUE)),
-                 ceiling(max(sal_plot_data$Value[sal_plot_data$Depth_Position == "Bottom"], na.rm = TRUE)),
-                 by = 1)) +
-  coord_cartesian(ylim = c(floor(min(sal_plot_data$Value[sal_plot_data$Depth_Position == "Bottom"], na.rm =      TRUE)),ceiling(max(sal_plot_data$Value[sal_plot_data$Depth_Position == "Bottom"], na.rm = TRUE)))) +
-  guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
-                                                            size = 5,stroke = 1)),
-         shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
-                                                             alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Bottom",
-       x = "Sampling Quarter",
-       y = "Salinity (psu)") +
-  theme_tufte() +theme(
-    text = element_text(size = 12, family = "sans", color = "black"),
-    plot.title = element_text(face = "bold", hjust = 0.5, color = "black"),
-    axis.title = element_text(face = "bold", color = "black"),
-    axis.text.x = element_text(color = "black"),
-    axis.text.y = element_text(color = "black"),
-    legend.position = "top",
-    legend.text = element_text(color = "black"),
-    legend.title = element_text(color = "black"),
-    panel.background = element_rect(fill = "white", color = NA),
-    plot.background = element_rect(fill = "white", color = NA),
-    legend.background = element_rect(fill = "white", color = NA),
-    panel.grid.major.x = element_blank(),
-    panel.grid.major.y = element_blank())
-
-#### Density plots ####
 dens_plot_data <- fig2_sites %>%
   filter(Parameter == "Density") %>%
   mutate(
@@ -542,198 +415,6 @@ dens_plot_data <- fig2_sites %>%
     Sampling_Cycle = factor(Sampling_Cycle, levels = c(1, 2, 3, 4, 5, 6, 7, 8)),
     Site_Depth = factor(Site_Depth, levels = c("5", "10", "15", "20", "30")))
 
-#Surface plot
-dens_surface_plot <- ggplot(
-  dens_plot_data %>% filter(Depth_Position == "Surface"),
-  aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
-  geom_vline( xintercept = seq(1.5, 7.5, by = 1),
-              color = "grey85",linewidth = 0.4) +
-  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),
-              linewidth = 0.35) +
-  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,
-               position =    position_dodge(width = 0.75),
-               linewidth = 0.65) +
-  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
-             position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
-  scale_color_manual(values = region_colors, name = "Region") +
-  scale_fill_manual(values = region_colors, guide = "none") +
-  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
-  scale_alpha_manual(values = depth_alpha, guide = "none") +
-  scale_x_discrete(labels = c("1" = "Q1", "2" = "Q2", "3" = "Q3", "4" = "Q4","5" = "Q5", "6" = "Q6", "7" = "Q7",     "8" = "Q8")) +
-  scale_y_continuous(
-    breaks = seq(floor(min(dens_plot_data$Value[dens_plot_data$Depth_Position == "Surface"], na.rm = TRUE)),
-                 ceiling(max(dens_plot_data$Value[dens_plot_data$Depth_Position == "Surface"], na.rm = TRUE)),
-                 by = 1)) +
-  coord_cartesian(ylim = c(floor(min(dens_plot_data$Value[dens_plot_data$Depth_Position == "Surface"], na.rm =      TRUE)),ceiling(max(dens_plot_data$Value[dens_plot_data$Depth_Position == "Surface"], na.rm = TRUE)))) +
-  guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
-                                                            size = 5,stroke = 1)),
-         shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
-                                                             alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Surface",
-       x = "Sampling Quarter",
-       y = expression(bold(paste("Density (kg ", m^{-3}, ")")))) +
-  theme_tufte() +theme(
-    text = element_text(size = 12, family = "sans", color = "black"),
-    plot.title = element_text(face = "bold", hjust = 0.5, color = "black"),
-    axis.title = element_text(color = "black"),
-    axis.text.x = element_text(color = "black"),
-    axis.text.y = element_text(color = "black"),
-    legend.position = "top",
-    legend.text = element_text(color = "black"),
-    legend.title = element_text(color = "black"),
-    panel.background = element_rect(fill = "white", color = NA),
-    plot.background = element_rect(fill = "white", color = NA),
-    legend.background = element_rect(fill = "white", color = NA),
-    panel.grid.major.x = element_blank(),
-    panel.grid.major.y = element_blank())
-
-#Bottom plot
-dens_bottom_plot <- ggplot(
-  dens_plot_data %>% filter(Depth_Position == "Bottom"),
-  aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
-  geom_vline( xintercept = seq(1.5, 7.5, by = 1),
-              color = "grey85",linewidth = 0.4) +
-  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),
-              linewidth = 0.35) +
-  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,
-               position =    position_dodge(width = 0.75),
-               linewidth = 0.65) +
-  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
-             position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
-  scale_color_manual(values = region_colors, name = "Region") +
-  scale_fill_manual(values = region_colors, guide = "none") +
-  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
-  scale_alpha_manual(values = depth_alpha, guide = "none") +
-  scale_x_discrete(labels = c("1" = "Q1", "2" = "Q2", "3" = "Q3", "4" = "Q4","5" = "Q5", "6" = "Q6", "7" = "Q7",     "8" = "Q8")) +
-  scale_y_continuous(
-    breaks = seq(floor(min(dens_plot_data$Value[dens_plot_data$Depth_Position == "Bottom"], na.rm = TRUE)),
-                 ceiling(max(dens_plot_data$Value[dens_plot_data$Depth_Position == "Bottom"], na.rm = TRUE)),
-                 by = 1)) +
-  coord_cartesian(ylim = c(floor(min(dens_plot_data$Value[dens_plot_data$Depth_Position == "Bottom"], na.rm =      TRUE)),ceiling(max(dens_plot_data$Value[dens_plot_data$Depth_Position == "Bottom"], na.rm = TRUE)))) +
-  guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
-                                                            size = 5,stroke = 1)),
-         shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
-                                                             alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Bottom",
-       x = "Sampling Quarter",
-       y = expression(bold(paste("Density (kg ", m^{-3}, ")")))) +
-  theme_tufte() +theme(
-    text = element_text(size = 12, family = "sans", color = "black"),
-    plot.title = element_text(face = "bold", hjust = 0.5, color = "black"),
-    axis.title = element_text(color = "black"),
-    axis.text.x = element_text(color = "black"),
-    axis.text.y = element_text(color = "black"),
-    legend.position = "top",
-    legend.text = element_text(color = "black"),
-    legend.title = element_text(color = "black"),
-    panel.background = element_rect(fill = "white", color = NA),
-    plot.background = element_rect(fill = "white", color = NA),
-    legend.background = element_rect(fill = "white", color = NA),
-    panel.grid.major.x = element_blank(),
-    panel.grid.major.y = element_blank())
-
-
-#### BOD plots ####
-bod_plot_data <- fig2_sites %>%
-  filter(Parameter == "BOD") %>%
-  mutate(
-    Region = factor(Region, levels = c("West", "South", "Vieques/Culebra", "North/Northeast")),
-    Sampling_Cycle = factor(Sampling_Cycle, levels = c(1, 2, 3, 4, 5, 6, 7, 8)),
-    Site_Depth = factor(Site_Depth, levels = c("5", "10", "15", "20", "30"))
-  )
-
-#Surface plot
-BOD_surface_plot <- ggplot(
-  bod_plot_data %>% filter(Depth_Position == "Surface"),
-  aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
-  geom_vline( xintercept = seq(1.5, 7.5, by = 1),
-              color = "grey85",linewidth = 0.4) +
-  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),
-              linewidth = 0.35) +
-  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,
-               position =    position_dodge(width = 0.75),
-               linewidth = 0.65) +
-  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
-             position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
-  scale_color_manual(values = region_colors, name = "Region") +
-  scale_fill_manual(values = region_colors, guide = "none") +
-  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
-  scale_alpha_manual(values = depth_alpha, guide = "none") +
-  scale_x_discrete(labels = c("1" = "Q1", "2" = "Q2", "3" = "Q3", "4" = "Q4","5" = "Q5", "6" = "Q6", "7" = "Q7",     "8" = "Q8")) +
-  scale_y_continuous(
-    breaks = seq(floor(min(bod_plot_data$Value[bod_plot_data$Depth_Position == "Surface"], na.rm = TRUE)),
-                 ceiling(max(bod_plot_data$Value[bod_plot_data$Depth_Position == "Surface"], na.rm = TRUE)),
-                 by = 1)) +
-  coord_cartesian(ylim = c(floor(min(bod_plot_data$Value[bod_plot_data$Depth_Position == "Surface"], na.rm =      TRUE)),ceiling(max(bod_plot_data$Value[bod_plot_data$Depth_Position == "Surface"], na.rm = TRUE)))) +
-  guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
-                                                            size = 5,stroke = 1)),
-         shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
-                                                             alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Surface",
-       x = "Sampling Quarter",
-       y = expression(bold(paste("BOD (mg ", L^{-1}, ")")))) +
-  theme_tufte() +theme(
-    text = element_text(size = 12, family = "sans", color = "black"),
-    plot.title = element_text(face = "bold", hjust = 0.5, color = "black"),
-    axis.title = element_text(color = "black"),
-    axis.text.x = element_text(color = "black"),
-    axis.text.y = element_text(color = "black"),
-    legend.position = "top",
-    legend.text = element_text(color = "black"),
-    legend.title = element_text(color = "black"),
-    panel.background = element_rect(fill = "white", color = NA),
-    plot.background = element_rect(fill = "white", color = NA),
-    legend.background = element_rect(fill = "white", color = NA),
-    panel.grid.major.x = element_blank(),
-    panel.grid.major.y = element_blank())
-
-#Bottom plot
-BOD_bottom_plot <- ggplot(
-  bod_plot_data %>% filter(Depth_Position == "Bottom"),
-  aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
-  geom_vline( xintercept = seq(1.5, 7.5, by = 1),
-              color = "grey85",linewidth = 0.4) +
-  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),
-              linewidth = 0.35) +
-  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,
-               position =    position_dodge(width = 0.75),
-               linewidth = 0.65) +
-  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
-             position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
-  scale_color_manual(values = region_colors, name = "Region") +
-  scale_fill_manual(values = region_colors, guide = "none") +
-  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
-  scale_alpha_manual(values = depth_alpha, guide = "none") +
-  scale_x_discrete(labels = c("1" = "Q1", "2" = "Q2", "3" = "Q3", "4" = "Q4","5" = "Q5", "6" = "Q6", "7" = "Q7",     "8" = "Q8")) +
-  scale_y_continuous(
-    breaks = seq(floor(min(bod_plot_data$Value[bod_plot_data$Depth_Position == "Bottom"], na.rm = TRUE)),
-                 ceiling(max(bod_plot_data$Value[bod_plot_data$Depth_Position == "Bottom"], na.rm = TRUE)),
-                 by = 1)) +
-  coord_cartesian(ylim = c(floor(min(bod_plot_data$Value[bod_plot_data$Depth_Position == "Bottom"], na.rm =      TRUE)),ceiling(max(bod_plot_data$Value[bod_plot_data$Depth_Position == "Bottom"], na.rm = TRUE)))) +
-  guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
-                                                            size = 5,stroke = 1)),
-         shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
-                                                             alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Bottom",
-       x = "Sampling Quarter",
-       y = expression(bold(paste("BOD (mg ", L^{-1}, ")")))) +
-  theme_tufte() +theme(
-    text = element_text(size = 12, family = "sans", color = "black"),
-    plot.title = element_text(face = "bold", hjust = 0.5, color = "black"),
-    axis.title = element_text(color = "black"),
-    axis.text.x = element_text(color = "black"),
-    axis.text.y = element_text(color = "black"),
-    legend.position = "top",
-    legend.text = element_text(color = "black"),
-    legend.title = element_text(color = "black"),
-    panel.background = element_rect(fill = "white", color = NA),
-    plot.background = element_rect(fill = "white", color = NA),
-    legend.background = element_rect(fill = "white", color = NA),
-    panel.grid.major.x = element_blank(),
-    panel.grid.major.y = element_blank())
-
-
-#### DO plots ####
 do_plot_data <- fig2_sites %>%
   filter(Parameter == "DO") %>%
   mutate(
@@ -742,97 +423,6 @@ do_plot_data <- fig2_sites %>%
     Site_Depth = factor(Site_Depth, levels = c("5", "10", "15", "20", "30"))
   )
 
-#Surface plot
-DO_surface_plot <- ggplot(
-  do_plot_data %>% filter(Depth_Position == "Surface"),
-  aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
-  geom_vline( xintercept = seq(1.5, 7.5, by = 1),
-              color = "grey85",linewidth = 0.4) +
-  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),
-              linewidth = 0.35) +
-  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,
-               position =    position_dodge(width = 0.75),
-               linewidth = 0.65) +
-  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
-             position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
-  scale_color_manual(values = region_colors, name = "Region") +
-  scale_fill_manual(values = region_colors, guide = "none") +
-  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
-  scale_alpha_manual(values = depth_alpha, guide = "none") +
-  scale_x_discrete(labels = c("1" = "Q1", "2" = "Q2", "3" = "Q3", "4" = "Q4","5" = "Q5", "6" = "Q6", "7" = "Q7",     "8" = "Q8")) +
-  scale_y_continuous(
-    breaks = seq(floor(min(do_plot_data$Value[do_plot_data$Depth_Position == "Surface"], na.rm = TRUE)),
-                 ceiling(max(do_plot_data$Value[do_plot_data$Depth_Position == "Surface"], na.rm = TRUE)),
-                 by = 1)) +
-  coord_cartesian(ylim = c(floor(min(do_plot_data$Value[do_plot_data$Depth_Position == "Surface"], na.rm =      TRUE)),ceiling(max(do_plot_data$Value[do_plot_data$Depth_Position == "Surface"], na.rm = TRUE)))) +
-  guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
-                                                            size = 5,stroke = 1)),
-         shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
-                                                             alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Surface",
-       x = "Sampling Quarter",
-       y = expression(bold(paste("DO (mg ", L^{-1}, ")")))) +
-  theme_tufte() +theme(
-    text = element_text(size = 12, family = "sans", color = "black"),
-    plot.title = element_text(face = "bold", hjust = 0.5, color = "black"),
-    axis.title = element_text(color = "black"),
-    axis.text.x = element_text(color = "black"),
-    axis.text.y = element_text(color = "black"),
-    legend.position = "top",
-    legend.text = element_text(color = "black"),
-    legend.title = element_text(color = "black"),
-    panel.background = element_rect(fill = "white", color = NA),
-    plot.background = element_rect(fill = "white", color = NA),
-    legend.background = element_rect(fill = "white", color = NA),
-    panel.grid.major.x = element_blank(),
-    panel.grid.major.y = element_blank())
-
-#Bottom plot
-DO_bottom_plot <- ggplot(
-  do_plot_data %>% filter(Depth_Position == "Bottom"),
-  aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
-  geom_vline( xintercept = seq(1.5, 7.5, by = 1),
-              color = "grey85",linewidth = 0.4) +
-  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),
-              linewidth = 0.35) +
-  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,
-               position =    position_dodge(width = 0.75),
-               linewidth = 0.65) +
-  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
-             position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
-  scale_color_manual(values = region_colors, name = "Region") +
-  scale_fill_manual(values = region_colors, guide = "none") +
-  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
-  scale_alpha_manual(values = depth_alpha, guide = "none") +
-  scale_x_discrete(labels = c("1" = "Q1", "2" = "Q2", "3" = "Q3", "4" = "Q4","5" = "Q5", "6" = "Q6", "7" = "Q7",     "8" = "Q8")) +
-  scale_y_continuous(
-    breaks = seq(floor(min(do_plot_data$Value[do_plot_data$Depth_Position == "Bottom"], na.rm = TRUE)),
-                 ceiling(max(do_plot_data$Value[do_plot_data$Depth_Position == "Bottom"], na.rm = TRUE)),
-                 by = 1)) +
-  coord_cartesian(ylim = c(floor(min(do_plot_data$Value[do_plot_data$Depth_Position == "Bottom"], na.rm =      TRUE)),ceiling(max(do_plot_data$Value[do_plot_data$Depth_Position == "Bottom"], na.rm = TRUE)))) +
-  guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
-                                                            size = 5,stroke = 1)),
-         shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
-                                                             alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Bottom",
-       x = "Sampling Quarter",
-       y = expression(bold(paste("DO (mg ", L^{-1}, ")")))) +
-  theme_tufte() +theme(
-    text = element_text(size = 12, family = "sans", color = "black"),
-    plot.title = element_text(face = "bold", hjust = 0.5, color = "black"),
-    axis.title = element_text(color = "black"),
-    axis.text.x = element_text(color = "black"),
-    axis.text.y = element_text(color = "black"),
-    legend.position = "top",
-    legend.text = element_text(color = "black"),
-    legend.title = element_text(color = "black"),
-    panel.background = element_rect(fill = "white", color = NA),
-    plot.background = element_rect(fill = "white", color = NA),
-    legend.background = element_rect(fill = "white", color = NA),
-    panel.grid.major.x = element_blank(),
-    panel.grid.major.y = element_blank())
-
-#### pH plots ####
 ph_plot_data <- fig2_sites %>%
   filter(Parameter == "pH") %>%
   mutate(
@@ -841,98 +431,10 @@ ph_plot_data <- fig2_sites %>%
     Site_Depth = factor(Site_Depth, levels = c("5", "10", "15", "20", "30"))
   )
 
-#Surface plot
-pH_surface_plot <- ggplot(
-  ph_plot_data %>% filter(Depth_Position == "Surface"),
-  aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
-  geom_vline( xintercept = seq(1.5, 7.5, by = 1),
-              color = "grey85",linewidth = 0.4) +
-  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),
-              linewidth = 0.35) +
-  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,
-               position =    position_dodge(width = 0.75),
-               linewidth = 0.65) +
-  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
-             position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
-  scale_color_manual(values = region_colors, name = "Region") +
-  scale_fill_manual(values = region_colors, guide = "none") +
-  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
-  scale_alpha_manual(values = depth_alpha, guide = "none") +
-  scale_x_discrete(labels = c("1" = "Q1", "2" = "Q2", "3" = "Q3", "4" = "Q4","5" = "Q5", "6" = "Q6", "7" = "Q7",     "8" = "Q8")) +
-  scale_y_continuous(
-    breaks = seq(floor(min(ph_plot_data$Value[ph_plot_data$Depth_Position == "Surface"], na.rm = TRUE) * 10) / 10,
-                 ceiling(max(ph_plot_data$Value[ph_plot_data$Depth_Position == "Surface"], na.rm = TRUE) * 10) / 10,
-                 by = 0.1)) +
-  coord_cartesian(ylim = c(floor(min(ph_plot_data$Value[ph_plot_data$Depth_Position == "Surface"], na.rm =      TRUE) * 10) / 10,ceiling(max(ph_plot_data$Value[ph_plot_data$Depth_Position == "Surface"], na.rm = TRUE) * 10) / 10)) +
-  guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
-                                                            size = 5,stroke = 1)),
-         shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
-                                                             alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Surface",
-       x = "Sampling Quarter",
-       y = "pH (total scale)") +
-  theme_tufte() +theme(
-    text = element_text(size = 12, family = "sans", color = "black"),
-    plot.title = element_text(face = "bold", hjust = 0.5, color = "black"),
-    axis.title = element_text(face = "bold", color = "black"),
-    axis.text.x = element_text(color = "black"),
-    axis.text.y = element_text(color = "black"),
-    legend.position = "top",
-    legend.text = element_text(color = "black"),
-    legend.title = element_text(color = "black"),
-    panel.background = element_rect(fill = "white", color = NA),
-    plot.background = element_rect(fill = "white", color = NA),
-    legend.background = element_rect(fill = "white", color = NA),
-    panel.grid.major.x = element_blank(),
-    panel.grid.major.y = element_blank())
+ph_plot_q2_na <- data.frame("Sampling_Cycle"= c(2,2,2,2),"Region"= c("West", "South", "Vieques/Culebra", "North/Northeast"), "Site_Code"= c(NA,NA,NA,NA),"Site_Depth"= c("5", "10", "15", "20"),"Depth_Position"= c("Surface","Bottom"),"Parameter"= c("pH","pH","pH","pH"),"Value"= c(NA,NA,NA,NA))
 
-#Bottom plot
-ph_bottom_plot <- ggplot(
-  ph_plot_data %>% filter(Depth_Position == "Bottom"),
-  aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
-  geom_vline( xintercept = seq(1.5, 7.5, by = 1),
-              color = "grey85",linewidth = 0.4) +
-  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),
-              linewidth = 0.35) +
-  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,
-               position =    position_dodge(width = 0.75),
-               linewidth = 0.65) +
-  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
-             position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
-  scale_color_manual(values = region_colors, name = "Region") +
-  scale_fill_manual(values = region_colors, guide = "none") +
-  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
-  scale_alpha_manual(values = depth_alpha, guide = "none") +
-  scale_x_discrete(labels = c("1" = "Q1", "2" = "Q2", "3" = "Q3", "4" = "Q4","5" = "Q5", "6" = "Q6", "7" = "Q7",     "8" = "Q8")) +
-  scale_y_continuous(
-    breaks = seq(floor(min(ph_plot_data$Value[ph_plot_data$Depth_Position == "Bottom"], na.rm = TRUE) * 10) / 10,
-                 ceiling(max(ph_plot_data$Value[ph_plot_data$Depth_Position == "Bottom"], na.rm = TRUE) * 10) / 10,
-                 by = 0.1)) +
-  coord_cartesian(ylim = c(floor(min(ph_plot_data$Value[ph_plot_data$Depth_Position == "Bottom"], na.rm =      TRUE) * 10) / 10,ceiling(max(ph_plot_data$Value[ph_plot_data$Depth_Position == "Bottom"], na.rm = TRUE) * 10) / 10)) +
-  guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
-                                                            size = 5,stroke = 1)),
-         shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
-                                                             alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Bottom",
-       x = "Sampling Quarter",
-       y = "pH (total scale)") +
-  theme_tufte() +theme(
-    text = element_text(size = 12, family = "sans", color = "black"),
-    plot.title = element_text(face = "bold", hjust = 0.5, color = "black"),
-    axis.title = element_text(face = "bold", color = "black"),
-    axis.text.x = element_text(color = "black"),
-    axis.text.y = element_text(color = "black"),
-    legend.position = "top",
-    legend.text = element_text(color = "black"),
-    legend.title = element_text(color = "black"),
-    panel.background = element_rect(fill = "white", color = NA),
-    plot.background = element_rect(fill = "white", color = NA),
-    legend.background = element_rect(fill = "white", color = NA),
-    panel.grid.major.x = element_blank(),
-    panel.grid.major.y = element_blank())
+ph_plot_data_all = rbind(ph_plot_data,ph_plot_q2_na)
 
-
-#### DIC plots ####
 dic_plot_data <- fig2_sites %>%
   filter(Parameter == "DIC") %>%
   mutate(
@@ -941,98 +443,6 @@ dic_plot_data <- fig2_sites %>%
     Site_Depth = factor(Site_Depth, levels = c("5", "10", "15", "20", "30"))
   )
 
-#Surface plot
-DIC_surface_plot <- ggplot(
-  dic_plot_data %>% filter(Depth_Position == "Surface"),
-  aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
-  geom_vline( xintercept = seq(1.5, 7.5, by = 1),
-              color = "grey85",linewidth = 0.4) +
-  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),
-              linewidth = 0.35) +
-  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,
-               position =    position_dodge(width = 0.75),
-               linewidth = 0.65) +
-  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
-             position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
-  scale_color_manual(values = region_colors, name = "Region") +
-  scale_fill_manual(values = region_colors, guide = "none") +
-  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
-  scale_alpha_manual(values = depth_alpha, guide = "none") +
-  scale_x_discrete(labels = c("1" = "Q1", "2" = "Q2", "3" = "Q3", "4" = "Q4","5" = "Q5", "6" = "Q6", "7" = "Q7",     "8" = "Q8")) +
-  scale_y_continuous(
-    breaks = seq(floor(min(dic_plot_data$Value[dic_plot_data$Depth_Position == "Surface"], na.rm = TRUE) / 50) * 50,
-                 ceiling(max(dic_plot_data$Value[dic_plot_data$Depth_Position == "Surface"], na.rm = TRUE) / 50) * 50,
-                 by = 50)) +
-  coord_cartesian(ylim = c(floor(min(dic_plot_data$Value[dic_plot_data$Depth_Position == "Surface"], na.rm =      TRUE) / 50) * 50,ceiling(max(dic_plot_data$Value[dic_plot_data$Depth_Position == "Surface"], na.rm = TRUE) / 50) * 50)) +
-  guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
-                                                            size = 5,stroke = 1)),
-         shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
-                                                             alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Surface",
-       x = "Sampling Quarter",
-       y = expression(bold(paste("DIC (", mu, "mol kg"^{-1}, ")")))) +
-  theme_tufte() +theme(
-    text = element_text(size = 12, family = "sans", color = "black"),
-    plot.title = element_text(face = "bold", hjust = 0.5, color = "black"),
-    axis.title = element_text(color = "black"),
-    axis.text.x = element_text(color = "black"),
-    axis.text.y = element_text(color = "black"),
-    legend.position = "top",
-    legend.text = element_text(color = "black"),
-    legend.title = element_text(color = "black"),
-    panel.background = element_rect(fill = "white", color = NA),
-    plot.background = element_rect(fill = "white", color = NA),
-    legend.background = element_rect(fill = "white", color = NA),
-    panel.grid.major.x = element_blank(),
-    panel.grid.major.y = element_blank())
-
-#Bottom plot
-DIC_bottom_plot <- ggplot(
-  dic_plot_data %>% filter(Depth_Position == "Bottom"),
-  aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
-  geom_vline( xintercept = seq(1.5, 7.5, by = 1),
-              color = "grey85",linewidth = 0.4) +
-  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),
-              linewidth = 0.35) +
-  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,
-               position =    position_dodge(width = 0.75),
-               linewidth = 0.65) +
-  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
-             position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
-  scale_color_manual(values = region_colors, name = "Region") +
-  scale_fill_manual(values = region_colors, guide = "none") +
-  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
-  scale_alpha_manual(values = depth_alpha, guide = "none") +
-  scale_x_discrete(labels = c("1" = "Q1", "2" = "Q2", "3" = "Q3", "4" = "Q4","5" = "Q5", "6" = "Q6", "7" = "Q7",     "8" = "Q8")) +
-  scale_y_continuous(
-    breaks = seq(floor(min(dic_plot_data$Value[dic_plot_data$Depth_Position == "Bottom"], na.rm = TRUE) / 50) * 50,
-                 ceiling(max(dic_plot_data$Value[dic_plot_data$Depth_Position == "Bottom"], na.rm = TRUE) / 50) * 50,
-                 by = 50)) +
-  coord_cartesian(ylim = c(floor(min(dic_plot_data$Value[dic_plot_data$Depth_Position == "Bottom"], na.rm =      TRUE) / 50) * 50,ceiling(max(dic_plot_data$Value[dic_plot_data$Depth_Position == "Bottom"], na.rm = TRUE) / 50) * 50)) +
-  guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
-                                                            size = 5,stroke = 1)),
-         shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
-                                                             alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Bottom",
-       x = "Sampling Quarter",
-       y = expression(bold(paste("DIC (", mu, "mol kg"^{-1}, ")")))) +
-  theme_tufte() +theme(
-    text = element_text(size = 12, family = "sans", color = "black"),
-    plot.title = element_text(face = "bold", hjust = 0.5, color = "black"),
-    axis.title = element_text(color = "black"),
-    axis.text.x = element_text(color = "black"),
-    axis.text.y = element_text(color = "black"),
-    legend.position = "top",
-    legend.text = element_text(color = "black"),
-    legend.title = element_text(color = "black"),
-    panel.background = element_rect(fill = "white", color = NA),
-    plot.background = element_rect(fill = "white", color = NA),
-    legend.background = element_rect(fill = "white", color = NA),
-    panel.grid.major.x = element_blank(),
-    panel.grid.major.y = element_blank())
-
-
-#### TA plots ####
 ta_plot_data <- fig2_sites %>%
   filter(Parameter == "TA") %>%
   mutate(
@@ -1041,43 +451,321 @@ ta_plot_data <- fig2_sites %>%
     Site_Depth = factor(Site_Depth, levels = c("5", "10", "15", "20", "30"))
   )
 
-#Surface plot
-TA_surface_plot <- ggplot(
-  ta_plot_data %>% filter(Depth_Position == "Surface"),
-  aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
-  geom_vline( xintercept = seq(1.5, 7.5, by = 1),
-              color = "grey85",linewidth = 0.4) +
-  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),
-              linewidth = 0.35) +
-  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,
-               position =    position_dodge(width = 0.75),
-               linewidth = 0.65) +
+ta_plot_q2_na <- data.frame("Sampling_Cycle"= c(2,2,2,2),"Region"= c("West", "South", "Vieques/Culebra", "North/Northeast"), "Site_Code"= c(NA,NA,NA,NA),"Site_Depth"= c("5", "10", "15", "20"),"Depth_Position"= c("Surface","Bottom"),"Parameter"= c("TA","TA","TA","TA"),"Value"= c(NA,NA,NA,NA))
+
+ta_plot_data_all = rbind(ta_plot_data,ta_plot_q2_na)
+
+#generate plots
+
+temp_plot=
+  ggplot(
+    temp_plot_data,
+    aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Depth_Position))) +
+  geom_vline( xintercept = seq(1.5, 7.5, by = 1),color = "grey85",linewidth = 0.4) +
+  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),linewidth = 0.35) +
+  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,  position =        position_dodge(width = 0.75),linewidth = 0.65) +
   geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
              position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
+  geom_text(data = temp_plot_data,
+            aes(label = Depth_Position,
+                y = max(density(temp_plot_data$Value)[[1]])),
+            hjust = 0.5, vjust = 0, size = 5,position=position_dodge(width=1),family="sans")+
   scale_color_manual(values = region_colors, name = "Region") +
   scale_fill_manual(values = region_colors, guide = "none") +
   scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
   scale_alpha_manual(values = depth_alpha, guide = "none") +
-  scale_x_discrete(labels = c("1" = "Q1", "2" = "Q2", "3" = "Q3", "4" = "Q4","5" = "Q5", "6" = "Q6", "7" = "Q7",     "8" = "Q8")) +
+  scale_x_discrete(labels = c("1" = "May-June 2023", "2" = "Sept-Oct 2023", "3" = "Jan-Feb 2024", "4" = "April-May 2024","5" = "June-July 2024", "6" = "Aug-Sept 2024", "7" = "Nov-Feb 2024",     "8" = "Feb-April 2025")) +
   scale_y_continuous(
-    breaks = seq(floor(min(ta_plot_data$Value[ta_plot_data$Depth_Position == "Surface"], na.rm = TRUE) / 50) * 50,
-                 ceiling(max(ta_plot_data$Value[ta_plot_data$Depth_Position == "Surface"], na.rm = TRUE) / 50) * 50,
-                 by = 50)) +
-  coord_cartesian(ylim = c(floor(min(ta_plot_data$Value[ta_plot_data$Depth_Position == "Surface"], na.rm =      TRUE) / 50) * 50,ceiling(max(ta_plot_data$Value[ta_plot_data$Depth_Position == "Surface"], na.rm = TRUE) / 50) * 50)) +
+    breaks = seq(floor(min(temp_plot_data$Value, na.rm = TRUE)),
+                 ceiling(max(temp_plot_data$Value, na.rm = TRUE)),by = 1)) +
+  coord_cartesian(ylim = c(floor(min(temp_plot_data$Value, na.rm =TRUE)),ceiling(max(temp_plot_data$Value, na.rm = TRUE)+1))) +
   guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
-                                                            size = 5,stroke = 1)),
-         shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
-                                                             alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Surface",
+                                                            size = 5,stroke = 1)),shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
+                                                                                                                                      alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
+  labs(title= "(A)",
+       x = "Sampling Quarter",
+       y = "Temperature (°C)") +
+  theme_tufte() +theme(
+    text = element_text(size = 14, family = "sans", color = "black"),
+    plot.title = element_text(face = "bold", hjust = 0, color = "black"),
+    axis.title = element_text(face = "bold", color = "black"),
+    axis.title.x = element_blank(),
+    axis.text.x = element_text(color = "black"),
+    axis.text.y = element_text(color = "black"),
+    legend.position = "bottom",
+    legend.text = element_text(color = "black"),
+    legend.title = element_text(color = "black"),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.background = element_rect(fill = "white", color = NA),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_blank())
+temp_plot
+
+sal_plot=
+  ggplot(
+    sal_plot_data,
+    aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Depth_Position))) +
+  geom_vline( xintercept = seq(1.5, 7.5, by = 1),color = "grey85",linewidth = 0.4) +
+  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),linewidth = 0.35) +
+  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,  position =        position_dodge(width = 0.75),linewidth = 0.65) +
+  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
+             position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
+  geom_text(data = sal_plot_data,
+            aes(label = Depth_Position,
+                y = max(density(sal_plot_data$Value)[[1]])),
+            hjust = 0.5, vjust = 0, size = 5,position=position_dodge(width=1),family="sans")+
+  scale_color_manual(values = region_colors, name = "Region") +
+  scale_fill_manual(values = region_colors, guide = "none") +
+  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
+  scale_alpha_manual(values = depth_alpha, guide = "none") +
+  scale_x_discrete(labels = c("1" = "May-June 2023", "2" = "Sept-Oct 2023", "3" = "Jan-Feb 2024", "4" = "April-May 2024","5" = "June-July 2024", "6" = "Aug-Sept 2024", "7" = "Nov-Feb 2024",     "8" = "Feb-April 2025")) +
+  scale_y_continuous(
+    breaks = seq(floor(min(sal_plot_data$Value, na.rm = TRUE)),
+                 ceiling(max(sal_plot_data$Value, na.rm = TRUE)),by = 1)) +
+  coord_cartesian(ylim = c(floor(min(sal_plot_data$Value, na.rm = TRUE)),ceiling(max(sal_plot_data$Value, na.rm = TRUE)+1))) +
+  guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
+                                                            size = 5,stroke = 1)),shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
+                                                                                                                                      alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
+  labs(title= "(B)",
+       x = "Sampling Quarter",
+       y = "Salinity (psu)") +
+  theme_tufte() +theme(
+    text = element_text(size = 14, family = "sans", color = "black"),
+    plot.title = element_text(face = "bold", hjust = 0, color = "black"),
+    axis.title = element_text(face = "bold", color = "black"),
+    axis.title.x = element_blank(),
+    axis.text.x = element_text(color = "black"),
+    axis.text.y = element_text(color = "black"),
+    legend.position = "bottom",
+    legend.text = element_text(color = "black"),
+    legend.title = element_text(color = "black"),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.background = element_rect(fill = "white", color = NA),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_blank())
+sal_plot
+
+dens_plot=
+  ggplot(
+    dens_plot_data,
+    aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Depth_Position))) +
+  geom_vline( xintercept = seq(1.5, 7.5, by = 1),color = "grey85",linewidth = 0.4) +
+  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),linewidth = 0.35) +
+  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,  position =        position_dodge(width = 0.75),linewidth = 0.65) +
+  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
+             position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
+  geom_text(data = dens_plot_data,
+            aes(label = Depth_Position,
+                y = max(density(dens_plot_data$Value)[[1]])),
+            hjust = 0.5, vjust = 0, size = 5,position=position_dodge(width=1),family="sans")+
+  scale_color_manual(values = region_colors, name = "Region") +
+  scale_fill_manual(values = region_colors, guide = "none") +
+  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
+  scale_alpha_manual(values = depth_alpha, guide = "none") +
+  scale_x_discrete(labels = c("1" = "May-June 2023", "2" = "Sept-Oct 2023", "3" = "Jan-Feb 2024", "4" = "April-May 2024","5" = "June-July 2024", "6" = "Aug-Sept 2024", "7" = "Nov-Feb 2024",     "8" = "Feb-April 2025")) +
+  scale_y_continuous(
+    breaks = seq(floor(min(dens_plot_data$Value, na.rm = TRUE)),
+                 ceiling(max(dens_plot_data$Value, na.rm = TRUE)),by = 1)) +
+  coord_cartesian(ylim = c(floor(min(dens_plot_data$Value, na.rm =TRUE)),ceiling(max(dens_plot_data$Value, na.rm = TRUE)+1))) +
+  guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
+                                                            size = 5,stroke = 1)),shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
+                                                                                                                                      alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
+  labs(title= "(C)",
+       x = "Sampling Quarter",
+       y = expression(bold(paste("Density (kg ", m^{-3}, ")")))) +
+  theme_tufte() +theme(
+    text = element_text(size = 14, family = "sans", color = "black"),
+    plot.title = element_text(face = "bold", hjust = 0, color = "black"),
+    axis.title = element_text(face = "bold", color = "black"),
+    axis.title.x = element_blank(),
+    axis.text.x = element_text(color = "black"),
+    axis.text.y = element_text(color = "black"),
+    legend.position = "bottom",
+    legend.text = element_text(color = "black"),
+    legend.title = element_text(color = "black"),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.background = element_rect(fill = "white", color = NA),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_blank())
+dens_plot
+
+do_plot=
+  ggplot(
+    do_plot_data,
+    aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Depth_Position))) +
+  geom_vline( xintercept = seq(1.5, 7.5, by = 1),color = "grey85",linewidth = 0.4) +
+  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),linewidth = 0.35) +
+  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,  position =        position_dodge(width = 0.75),linewidth = 0.65) +
+  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
+             position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
+  geom_text(data = do_plot_data,
+            aes(label = Depth_Position,
+                y = max(density(do_plot_data$Value)[[1]])),
+            hjust = 0.5, vjust = 0, size = 5,position=position_dodge(width=1),family="sans")+
+  scale_color_manual(values = region_colors, name = "Region") +
+  scale_fill_manual(values = region_colors, guide = "none") +
+  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
+  scale_alpha_manual(values = depth_alpha, guide = "none") +
+  scale_x_discrete(labels = c("1" = "May-June 2023", "2" = "Sept-Oct 2023", "3" = "Jan-Feb 2024", "4" = "April-May 2024","5" = "June-July 2024", "6" = "Aug-Sept 2024", "7" = "Nov-Feb 2024",     "8" = "Feb-April 2025")) +
+  scale_y_continuous(
+    breaks = seq(floor(min(do_plot_data$Value, na.rm = TRUE)),
+                 ceiling(max(do_plot_data$Value, na.rm = TRUE)),by = 1)) +
+  coord_cartesian(ylim = c(floor(min(do_plot_data$Value, na.rm =      TRUE)),ceiling(max(do_plot_data$Value, na.rm = TRUE)))) +
+  guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
+                                                            size = 5,stroke = 1)),shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
+                                                                                                                                      alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
+  labs(title= "(D)",
+       x = "Sampling Quarter",
+       y = expression(bold(paste("DO (mg ", L^{-1}, ")")))) +
+  theme_tufte() +theme(
+    text = element_text(size = 14, family = "sans", color = "black"),
+    plot.title = element_text(face = "bold", hjust = 0, color = "black"),
+    axis.title = element_text(face = "bold", color = "black"),
+    axis.title.x = element_blank(),
+    axis.text.x = element_text(color = "black"),
+    axis.text.y = element_text(color = "black"),
+    legend.position = "bottom",
+    legend.text = element_text(color = "black"),
+    legend.title = element_text(color = "black"),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.background = element_rect(fill = "white", color = NA),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_blank())
+do_plot
+
+ph_plot=
+  ggplot(
+    ph_plot_data_all,
+    aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Depth_Position))) +
+  geom_vline( xintercept = seq(1.5, 7.5, by = 1),color = "grey85",linewidth = 0.4) +
+  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),linewidth = 0.35) +
+  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,  position =        position_dodge(width = 0.75),linewidth = 0.65) +
+  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
+             position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
+  geom_text(data = ph_plot_data,
+            aes(label = Depth_Position,
+                y = max(density(ph_plot_data$Value)[[1]])),
+            hjust = 0.5, vjust = 0, size = 5,position=position_dodge(width=1),family="sans")+
+  scale_color_manual(values = region_colors, name = "Region") +
+  scale_fill_manual(values = region_colors, guide = "none") +
+  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
+  scale_alpha_manual(values = depth_alpha, guide = "none") +
+  scale_x_discrete(labels = c("1" = "May-June 2023", "2" = "Sept-Oct 2023", "3" = "Jan-Feb 2024", "4" = "April-May 2024","5" = "June-July 2024", "6" = "Aug-Sept 2024", "7" = "Nov-Feb 2024",     "8" = "Feb-April 2025")) +
+  scale_y_continuous(
+    breaks = seq(floor(min(ph_plot_data$Value, na.rm = TRUE) * 10) / 10,
+                 ceiling(max(ph_plot_data$Value, na.rm = TRUE) * 10) / 10,
+                 by = 0.1)) +
+  coord_cartesian(ylim = c(floor(min(ph_plot_data$Value, na.rm =TRUE) * 10) / 10,(ceiling(max(ph_plot_data$Value, na.rm = TRUE) * 10) / 10)+0.05)) +
+  guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
+                                                            size = 5,stroke = 1)),shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
+                                                                                                                                      alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
+  labs(title= "(E)",
+       x = "Sampling Quarter",
+       y = expression(pH[T])) +
+  theme_tufte() +theme(
+    text = element_text(size = 14, family = "sans", color = "black"),
+    plot.title = element_text(face = "bold", hjust = 0, color = "black"),
+    axis.title = element_text(face = "bold", color = "black"),
+    axis.title.x = element_blank(),
+    axis.text.x = element_text(color = "black"),
+    axis.text.y = element_text(color = "black"),
+    legend.position = "bottom",
+    legend.text = element_text(color = "black"),
+    legend.title = element_text(color = "black"),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.background = element_rect(fill = "white", color = NA),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_blank())
+ph_plot
+
+dic_plot=
+  ggplot(
+    dic_plot_data,
+    aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Depth_Position))) +
+  geom_vline( xintercept = seq(1.5, 7.5, by = 1),color = "grey85",linewidth = 0.4) +
+  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),linewidth = 0.35) +
+  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,  position =        position_dodge(width = 0.75),linewidth = 0.65) +
+  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
+             position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
+  geom_text(data = dic_plot_data,
+            aes(label = Depth_Position,
+                y = max(density(dic_plot_data$Value)[[1]])),
+            hjust = 0.5, vjust = 0, size = 5,position=position_dodge(width=1),family="sans")+
+  scale_color_manual(values = region_colors, name = "Region") +
+  scale_fill_manual(values = region_colors, guide = "none") +
+  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
+  scale_alpha_manual(values = depth_alpha, guide = "none") +
+  scale_x_discrete(labels = c("1" = "May-June 2023", "2" = "Sept-Oct 2023", "3" = "Jan-Feb 2024", "4" = "April-May 2024","5" = "June-July 2024", "6" = "Aug-Sept 2024", "7" = "Nov-Feb 2024",     "8" = "Feb-April 2025")) +
+  scale_y_continuous(
+    breaks = seq(floor(min(dic_plot_data$Value, na.rm = TRUE) / 50) * 50,
+                 ceiling(max(dic_plot_data$Value, na.rm = TRUE) / 50) * 50,
+                 by = 50)) +
+  coord_cartesian(ylim = c(floor(min(dic_plot_data$Value, na.rm =      TRUE) / 50) * 50,(ceiling(max(dic_plot_data$Value, na.rm = TRUE) / 50) * 50)+50)) +
+  guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
+                                                            size = 5,stroke = 1)),shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
+                                                                                                                                      alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
+  labs(title= "(F)",
+       x = "Sampling Quarter",
+       y = expression(bold(paste("DIC (", mu, "mol kg"^{-1}, ")")))) +
+  theme_tufte() +theme(
+    text = element_text(size = 14, family = "sans", color = "black"),
+    plot.title = element_text(face = "bold", hjust = 0, color = "black"),
+    axis.title = element_text(face = "bold", color = "black"),
+    axis.title.x = element_blank(),
+    axis.text.x = element_text(color = "black"),
+    axis.text.y = element_text(color = "black"),
+    legend.position = "bottom",
+    legend.text = element_text(color = "black"),
+    legend.title = element_text(color = "black"),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.background = element_rect(fill = "white", color = NA),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_blank())
+dic_plot
+
+ta_plot=
+  ggplot(
+    ta_plot_data_all,
+    aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Depth_Position))) +
+  geom_vline( xintercept = seq(1.5, 7.5, by = 1),color = "grey85",linewidth = 0.4) +
+  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),linewidth = 0.35) +
+  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,  position =        position_dodge(width = 0.75),linewidth = 0.65) +
+  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
+             position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
+  geom_text(data = ta_plot_data,
+            aes(label = Depth_Position,
+                y = max(density(ta_plot_data$Value)[[1]])),
+            hjust = 0.5, vjust = 0, size = 5,position=position_dodge(width=1),family="sans")+
+  scale_color_manual(values = region_colors, name = "Region") +
+  scale_fill_manual(values = region_colors, guide = "none") +
+  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
+  scale_alpha_manual(values = depth_alpha, guide = "none") +
+  scale_x_discrete(labels = c("1" = "May-June 2023", "2" = "Sept-Oct 2023", "3" = "Jan-Feb 2024", "4" = "April-May 2024","5" = "June-July 2024", "6" = "Aug-Sept 2024", "7" = "Nov-Feb 2024",     "8" = "Feb-April 2025")) +
+  scale_y_continuous(
+    breaks = seq(floor(min(ta_plot_data$Value, na.rm = TRUE) / 50) * 50,
+                 ceiling(max(ta_plot_data$Value, na.rm = TRUE) / 50) * 50,
+                 by = 50)) +
+  coord_cartesian(ylim = c(floor(min(ta_plot_data$Value, na.rm =      TRUE) / 50) * 50,ceiling(max(ta_plot_data$Value+25, na.rm = TRUE) / 50) * 50)) +
+  guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
+                                                            size = 5,stroke = 1)),shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
+                                                                                                                                      alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
+  labs(title= "(G)",
        x = "Sampling Quarter",
        y = expression(bold(paste("TA (", mu, "mol kg"^{-1}, ")")))) +
   theme_tufte() +theme(
-    text = element_text(size = 12, family = "sans", color = "black"),
-    plot.title = element_text(face = "bold", hjust = 0.5, color = "black"),
-    axis.title = element_text(color = "black"),
+    text = element_text(size = 14, family = "sans", color = "black"),
+    plot.title = element_text(face = "bold", hjust = 0, color = "black"),
+    axis.title = element_text(face = "bold", color = "black"),
+    axis.title.x = element_blank(),
     axis.text.x = element_text(color = "black"),
     axis.text.y = element_text(color = "black"),
-    legend.position = "top",
+    legend.position = "bottom",
     legend.text = element_text(color = "black"),
     legend.title = element_text(color = "black"),
     panel.background = element_rect(fill = "white", color = NA),
@@ -1085,154 +773,12 @@ TA_surface_plot <- ggplot(
     legend.background = element_rect(fill = "white", color = NA),
     panel.grid.major.x = element_blank(),
     panel.grid.major.y = element_blank())
+ta_plot
 
-#Bottom plot
-TA_bottom_plot <- ggplot(
-  ta_plot_data %>% filter(Depth_Position == "Bottom"),
-  aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
-  geom_vline( xintercept = seq(1.5, 7.5, by = 1),
-              color = "grey85",linewidth = 0.4) +
-  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),
-              linewidth = 0.35) +
-  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,
-               position =    position_dodge(width = 0.75),
-               linewidth = 0.65) +
-  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
-             position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
-  scale_color_manual(values = region_colors, name = "Region") +
-  scale_fill_manual(values = region_colors, guide = "none") +
-  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
-  scale_alpha_manual(values = depth_alpha, guide = "none") +
-  scale_x_discrete(labels = c("1" = "Q1", "2" = "Q2", "3" = "Q3", "4" = "Q4","5" = "Q5", "6" = "Q6", "7" = "Q7",     "8" = "Q8")) +
-  scale_y_continuous(
-    breaks = seq(floor(min(ta_plot_data$Value[ta_plot_data$Depth_Position == "Bottom"], na.rm = TRUE) / 50) * 50,
-                 ceiling(max(ta_plot_data$Value[ta_plot_data$Depth_Position == "Bottom"], na.rm = TRUE) / 50) * 50,
-                 by = 50)) +
-  coord_cartesian(ylim = c(floor(min(ta_plot_data$Value[ta_plot_data$Depth_Position == "Bottom"], na.rm =      TRUE) / 50) * 50,ceiling(max(ta_plot_data$Value[ta_plot_data$Depth_Position == "Bottom"], na.rm = TRUE) / 50) * 50)) +
-  guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
-                                                            size = 5,stroke = 1)),
-         shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
-                                                             alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Bottom",
-       x = "Sampling Quarter",
-       y = expression(bold(paste("TA (", mu, "mol kg"^{-1}, ")")))) +
-  theme_tufte() +theme(
-    text = element_text(size = 12, family = "sans", color = "black"),
-    plot.title = element_text(face = "bold", hjust = 0.5, color = "black"),
-    axis.title = element_text(color = "black"),
-    axis.text.x = element_text(color = "black"),
-    axis.text.y = element_text(color = "black"),
-    legend.position = "top",
-    legend.text = element_text(color = "black"),
-    legend.title = element_text(color = "black"),
-    panel.background = element_rect(fill = "white", color = NA),
-    plot.background = element_rect(fill = "white", color = NA),
-    legend.background = element_rect(fill = "white", color = NA),
-    panel.grid.major.x = element_blank(),
-    panel.grid.major.y = element_blank())
+Figure2=temp_plot/sal_plot/dens_plot/do_plot/ph_plot/dic_plot/ta_plot + plot_layout(guides = 'collect')& theme(legend.position = 'bottom')
+ggsave("Figure_2.jpg",Figure2, width = 13, height = 16, dpi = 300)
 
-
-#### Omega plots ####
-omega_plot_data <- fig2_sites %>%
-  filter(Parameter == "Omega") %>%
-  mutate(
-    Region = factor(Region, levels = c("West", "South", "Vieques/Culebra", "North/Northeast")),
-    Sampling_Cycle = factor(Sampling_Cycle, levels = c(1, 2, 3, 4, 5, 6, 7, 8)),
-    Site_Depth = factor(Site_Depth, levels = c("5", "10", "15", "20", "30"))
-  )
-
-#Surface plot
-omega_surface_plot <- ggplot(
-  omega_plot_data %>% filter(Depth_Position == "Surface"),
-  aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
-  geom_vline( xintercept = seq(1.5, 7.5, by = 1),
-              color = "grey85",linewidth = 0.4) +
-  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),
-              linewidth = 0.35) +
-  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,
-               position =    position_dodge(width = 0.75),
-               linewidth = 0.65) +
-  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
-             position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
-  scale_color_manual(values = region_colors, name = "Region") +
-  scale_fill_manual(values = region_colors, guide = "none") +
-  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
-  scale_alpha_manual(values = depth_alpha, guide = "none") +
-  scale_x_discrete(labels = c("1" = "Q1", "2" = "Q2", "3" = "Q3", "4" = "Q4","5" = "Q5", "6" = "Q6", "7" = "Q7",     "8" = "Q8")) +
-  scale_y_continuous(
-    breaks = seq(floor(min(omega_plot_data$Value[omega_plot_data$Depth_Position == "Surface"], na.rm = TRUE) * 2) / 2,
-                 ceiling(max(omega_plot_data$Value[omega_plot_data$Depth_Position == "Surface"], na.rm = TRUE) * 2) / 2,
-                 by = 0.5)) +
-  coord_cartesian(ylim = c(floor(min(omega_plot_data$Value[omega_plot_data$Depth_Position == "Surface"], na.rm =      TRUE) * 2) / 2,ceiling(max(omega_plot_data$Value[omega_plot_data$Depth_Position == "Surface"], na.rm = TRUE) * 2) / 2)) +
-  guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
-                                                            size = 5,stroke = 1)),
-         shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
-                                                             alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Surface",
-       x = "Sampling Quarter",
-       y = expression(bold(Omega[Aragonite]))) +
-  theme_tufte() +theme(
-    text = element_text(size = 12, family = "sans", color = "black"),
-    plot.title = element_text(face = "bold", hjust = 0.5, color = "black"),
-    axis.title = element_text(color = "black"),
-    axis.text.x = element_text(color = "black"),
-    axis.text.y = element_text(color = "black"),
-    legend.position = "top",
-    legend.text = element_text(color = "black"),
-    legend.title = element_text(color = "black"),
-    panel.background = element_rect(fill = "white", color = NA),
-    plot.background = element_rect(fill = "white", color = NA),
-    legend.background = element_rect(fill = "white", color = NA),
-    panel.grid.major.x = element_blank(),
-    panel.grid.major.y = element_blank())
-
-#Bottom plot
-omega_bottom_plot <- ggplot(
-  omega_plot_data %>% filter(Depth_Position == "Bottom"),
-  aes(x = Sampling_Cycle, y = Value, group = interaction(Sampling_Cycle, Region))) +
-  geom_vline( xintercept = seq(1.5, 7.5, by = 1),
-              color = "grey85",linewidth = 0.4) +
-  geom_violin(aes(fill = Region, color = Region), alpha = 0.14, trim = FALSE, position = position_dodge(width =     0.75),
-              linewidth = 0.35) +
-  geom_boxplot(aes(fill = Region, color = Region),width = 0.17, outlier.shape = NA,alpha = 0.45,
-               position =    position_dodge(width = 0.75),
-               linewidth = 0.65) +
-  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),size = 3.0,stroke = 1.0,
-             position = position_jitterdodge(jitter.width = 0.05,dodge.width = 0.75)) +
-  scale_color_manual(values = region_colors, name = "Region") +
-  scale_fill_manual(values = region_colors, guide = "none") +
-  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
-  scale_alpha_manual(values = depth_alpha, guide = "none") +
-  scale_x_discrete(labels = c("1" = "Q1", "2" = "Q2", "3" = "Q3", "4" = "Q4","5" = "Q5", "6" = "Q6", "7" = "Q7",     "8" = "Q8")) +
-  scale_y_continuous(
-    breaks = seq(floor(min(omega_plot_data$Value[omega_plot_data$Depth_Position == "Bottom"], na.rm = TRUE) * 2) / 2,
-                 ceiling(max(omega_plot_data$Value[omega_plot_data$Depth_Position == "Bottom"], na.rm = TRUE) * 2) / 2,
-                 by = 0.5)) +
-  coord_cartesian(ylim = c(floor(min(omega_plot_data$Value[omega_plot_data$Depth_Position == "Bottom"], na.rm =      TRUE) * 2) / 2,ceiling(max(omega_plot_data$Value[omega_plot_data$Depth_Position == "Bottom"], na.rm = TRUE) * 2) / 2)) +
-  guides(color = guide_legend(order = 1,override.aes = list(shape = 22,fill = unname(region_colors),alpha = 1,
-                                                            size = 5,stroke = 1)),
-         shape = guide_legend(order = 2, override.aes = list(color = "grey35",fill = "white",
-                                                             alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),size = 5,stroke = 1))) +
-  labs(title = "Bottom",
-       x = "Sampling Quarter",
-       y = expression(bold(Omega[Aragonite]))) +
-  theme_tufte() +theme(
-    text = element_text(size = 12, family = "sans", color = "black"),
-    plot.title = element_text(face = "bold", hjust = 0.5, color = "black"),
-    axis.title = element_text(color = "black"),
-    axis.text.x = element_text(color = "black"),
-    axis.text.y = element_text(color = "black"),
-    legend.position = "top",
-    legend.text = element_text(color = "black"),
-    legend.title = element_text(color = "black"),
-    panel.background = element_rect(fill = "white", color = NA),
-    plot.background = element_rect(fill = "white", color = NA),
-    legend.background = element_rect(fill = "white", color = NA),
-    panel.grid.major.x = element_blank(),
-    panel.grid.major.y = element_blank())
-
-
-####Figure 3: Plot the distribution (points, box plot, violin colored by region) for the depth gradients for each parameter T, S, density, BOD, DO, pH, DIC, TA, Omega####
+####Figure 3: Plot the distribution (points, box plot, violin colored by region) for the depth gradients for each parameter T, S, density, DO, pH, DIC, TA####
 
 # Catherine will do this, I recommend adding mutate lines to the above main coding script to calculate the depth gradients for each parameter as a new variable
 
@@ -1249,7 +795,7 @@ omega_bottom_plot <- ggplot(
 
 
 
-####Figure 4: Plot the distribution (points, box plot, violin colored by region) for the gradients for each parameter T, S, BOD, DO, pH, DIC, TA, Omega vs density gradients####
+####Figure 4: Plot the distribution (points, box plot, violin colored by region) for the gradients for each parameter T, S, DO, pH, DIC, TA vs density gradients####
 
 # Catherine will do this
 

@@ -1,0 +1,1513 @@
+"Quarter","Region","Location","Reef","Depth","Site_Code","Month","Day","Year","Sample Depth","do"
+1,"West","Cabo Rojo","TOUR",10,"TOUR10",5,24,"23",0.53,5.9
+1,"South","Guayanilla","MLAN",10,"MLAN10",5,22,"23",0.7,5.28
+1,"West","Cabo Rojo","TOUR",20,"TOUR20",5,24,"23",0.6,5.77
+1,"West","Mayaguez","RODR",5,"RODR05",5,24,"23",0.52,6
+1,"South","Guayanilla","MLAN",20,"MLAN20",5,22,"23",0.8,5.42
+1,"West","Mayaguez","GUAN",20,"GUAN20",5,24,"23",0.53,5.73
+1,"West","Cabo Rojo","TOUR",30,"TOUR30",5,24,"23",0.52,5.71
+1,"West","Cabo Rojo","NEGR",10,"NEGR10",5,24,"23",0.5,6.4
+1,"West","Cabo Rojo","NEGR",5,"NEGR05",5,24,"23",0.5,6.1
+1,"West","Mayaguez","MEXT",20,"MEXT20",5,24,"23",0.5,5.9
+1,"West","Mayaguez","MEXT",10,"MEXT10",5,24,"23",0.54,5.94
+1,"South","Guanica","AURO",5,"AURO05",5,25,"23",0.49,5.85
+1,"South","Guanica","CORA",10,"CORA10",5,25,"23",0.69,5.63
+1,"South","Guayanilla","MLAN",5,"MLAN05",5,25,"23",0.57,4.97
+1,"South","Salinas","RATO",5,"RATO05-R",6,12,"23",NA,NA
+1,"West","Isla Desecheo","BOTE",15,"BOTE15",6,14,"23",0.65,6.48
+1,"South","La Parguera","BOYA",20,"BOYA20",5,12,"23",2.33,6.57
+1,"West","Rincon","TRES",10,"TRES10",6,15,"23",NA,NA
+1,"West","Rincon","TRES",20,"TRES20",6,15,"23",NA,NA
+1,"West","Rincon","TRES",5,"TRES05",6,15,"23",NA,NA
+1,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",6,28,"23",NA,NA
+1,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",6,27,"23",1.05,5.72
+1,"North/Northeast","Vega Baja","CIBU",10,"CIBU10",6,29,"23",1,6.58
+1,"North/Northeast","Vega Baja","CIBU",10,"CIBU10-R",6,29,"23",1,5.99
+1,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15-R",6,26,"23",NA,NA
+1,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",6,26,"23",0.82,6.38
+1,"North/Northeast","San Juan","DOMI",5,"DOMI05",6,28,"23",1.08,5.69
+1,"West","Cabo Rojo","RESU",10,"RESU10",5,19,"23",0.61,6.13
+1,"South","La Parguera","MLUN",5,"MLUN05",5,18,"23",0.54,6.24
+1,"West","Cabo Rojo","GALL",5,"GALL05",5,19,"23",0.68,5.68
+1,"South","La Parguera","MLUN",10,"MLUN10",5,18,"23",0.76,6.15
+1,"South","La Parguera","EWAL",20,"EWAL20",5,18,"23",0.68,6.27
+1,"West","Rincon","TRES",10,"TRES10",6,20,"23",0.94,6.17
+1,"West","Rincon","TRES",5,"TRES05",6,20,"23",0.99,5.89
+1,"West","Rincon","TRES",20,"TRES20",6,20,"23",1.37,6.24
+2,"South","La Parguera","MLUN",5,"MLUN05",9,19,"23",0.57,5.89
+2,"South","La Parguera","BOYA",20,"BOYA20",9,19,"23",0.61,6.22
+2,"South","La Parguera","MLUN",10,"MLUN10",9,19,"23",0.56,6.11
+2,"South","La Parguera","EWAL",20,"EWAL20",9,19,"23",0.62,6.35
+2,"South","Salinas","CARI",10,"CARI10",9,21,"23",0.56,6.1
+2,"West","Cabo Rojo","GALL",5,"GALL05",9,20,"23",0.62,5.77
+2,"South","Salinas","RATO",5,"RATO05",9,21,"23",0.63,5.8
+2,"South","Ponce","DERR",20,"DERR20",9,21,"23",0.7,6.32
+2,"West","Cabo Rojo","RESU",10,"RESU10",9,20,"23",0.55,6.38
+2,"West","Cabo Rojo","RESU",10,"RESU10-R",9,20,"23",0.6,6.5
+2,"South","Ponce","CDMU",10,"CDMU10",9,21,"23",0.62,6.52
+2,"West","Cabo Rojo","TOUR",20,"TOUR20",10,5,"23",0.54,6.79
+2,"West","Cabo Rojo","TOUR",10,"TOUR10",10,5,"23",0.56,6.38
+2,"West","Cabo Rojo","TOUR",30,"TOUR30",10,5,"23",0.58,6.19
+2,"South","Guayanilla","MLAN",20,"MLAN20",10,4,"23",0.58,5.05
+2,"South","Guayanilla","MLAN",10,"MLAN10",10,4,"23",0.57,5.51
+2,"South","Guayanilla","MLAN",5,"MLAN05",10,4,"23",0.54,5.11
+2,"South","Guayanilla","MLAN",5,"MLAN05-R",10,4,"23",0.6,4.37
+2,"South","Guanica","CORA",10,"CORA10",10,4,"23",0.49,5.77
+2,"South","Guanica","AURO",5,"AURO05",10,4,"23",0.53,4.73
+2,"North/Northeast","San Juan","DOMI",5,"DOMI05",10,6,"23",0.44,6.67
+2,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20-R",10,13,"23",0.49,6.13
+2,"North/Northeast","Vega Baja","CIBU",10,"CIBU10",10,6,"23",0.45,5.79
+2,"North/Northeast","Vega Baja","CIBU",10,"CIBU10-R",10,6,"23",0.51,5.88
+2,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",10,14,"23",0.54,6.36
+2,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",10,13,"23",0.5,6.11
+2,"West","Mayaguez","RODR",5,"RODR05",10,25,"23",0.54,6.34
+2,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",10,13,"23",0.52,5.84
+2,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",10,13,"23",0.55,6.26
+2,"North/Northeast","Fajardo","CABE",5,"CABE05",10,15,"23",0.52,5.76
+2,"North/Northeast","Fajardo","DIAB",5,"DIAB05",10,15,"23",0.43,6.01
+2,"North/Northeast","Fajardo","PALT",10,"PALT10",10,15,"23",0.54,6.3
+2,"North/Northeast","Fajardo","PALN",20,"PALN20",10,15,"23",NA,NA
+2,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",10,14,"23",0.5,6.35
+2,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",10,14,"23",0.55,6.55
+2,"West","Isla Desecheo","BOTE",20,"BOTE20",10,23,"23",0.65,6.2
+2,"West","Cabo Rojo","NEGR",5,"NEGR05",10,25,"23",0.55,6.03
+2,"West","Mayaguez","MEXT",10,"MEXT10",10,23,"23",0.51,6.21
+2,"West","Isla Desecheo","CANO",30,"CANO30-R",10,23,"23",0.57,6.27
+2,"West","Isla Desecheo","CANO",30,"CANO30",10,23,"23",0.56,6.33
+2,"West","Isla Desecheo","BOTE",15,"BOTE15",10,23,"23",0.52,6.38
+2,"West","Rincon","TRES",5,"TRES05",10,24,"23",0.62,6
+2,"West","Rincon","TRES",10,"TRES10",10,24,"23",0.66,6.2
+2,"West","Rincon","TRES",20,"TRES20",10,24,"23",0.79,6.14
+2,"West","Mayaguez","MEXT",20,"MEXT20",10,24,"23",0.74,6.22
+2,"West","Mayaguez","GUAN",20,"GUAN20",10,25,"23",0.34,6.12
+2,"West","Cabo Rojo","NEGR",10,"NEGR10",10,25,"23",0.47,6.29
+4,"North/Northeast","Fajardo","PALN",20,"PALN20",5,5,"24",0.54,6.35
+6,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",9,7,"24",0.56,6.2
+6,"South","La Parguera","EWAL",20,"EWAL20",8,28,"24",0.52,6.32
+6,"South","La Parguera","MLUN",5,"MLUN05",8,28,"24",0.51,6
+6,"South","La Parguera","MLUN",10,"MLUN10",8,28,"24",0.57,6.15
+6,"South","La Parguera","EWAL",20,"EWAL20-R",8,28,"24",0.54,6.26
+6,"South","La Parguera","BOYA",20,"BOYA20",8,28,"24",0.54,6.28
+6,"South","La Parguera","BOYA",20,"BOYA20-R",8,28,"24",0.52,6.22
+6,"West","Mayaguez","GUAN",20,"GUAN20",9,10,"24",0.54,6.07
+6,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",9,16,"24",0.54,6.18
+6,"South","Guayanilla","MLAN",5,"MLAN05-R",9,12,"24",0.54,5.47
+6,"South","Guayanilla","MLAN",5,"MLAN05",9,12,"24",0.65,5.35
+6,"North/Northeast","Vega Baja","CIBU",10,"CIBU05-R",9,16,"24",0.5,5.57
+6,"North/Northeast","Vega Baja","CIBU",10,"CIBU05",9,16,"24",0.5,5.36
+6,"North/Northeast","San Juan","DOMI",5,"DOMI05",9,16,"24",0.5,6.11
+7,"South","La Parguera","MLUN",5,"MLUN05",11,14,"24",0.5,6.34
+7,"West","Mayaguez","MEXT",10,"MEXT10",1,9,"25",0.57,6.23
+7,"South","Salinas","RATO",5,"RATO05-R",1,16,"25",0.64,6.46
+8,"South","Guayanilla","MLAN",5,"MLAN05",3,6,"25",0.53,6.23
+8,"West","Cabo Rojo","TOUR",10,"TOUR10",3,10,"25",0.5,6.35
+8,"North/Northeast","San Juan","DOMI",5,"DOMI05",4,8,"25",0.55,6.8
+8,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",4,8,"25",0.52,6.96
+1,"South","Ponce","DERR",20,"DERR20-R",6,12,"23",0.6,6.52
+1,"South","Ponce","DERR",20,"DERR20",6,12,"23",0.73,6.44
+1,"South","Salinas","CARI",10,"CARI10",6,12,"23",0.68,6.24
+1,"West","Isla Desecheo","BOTE",20,"BOTE20",6,14,"23",0.74,6.51
+1,"South","Salinas","RATO",5,"RATO05",6,12,"23",0.77,6.41
+1,"South","Ponce","CDMU",10,"CDMU10",6,12,"23",0.68,6.61
+1,"North/Northeast","Fajardo","DIAB",5,"DIAB05",6,21,"23",1.05,8.24
+1,"West","Isla Desecheo","CANO",30,"CANO30",6,14,"23",0.78,6.5
+1,"North/Northeast","Fajardo","PALN",20,"PALN20",6,21,"23",0.76,6.3
+1,"North/Northeast","Fajardo","PALT",10,"PALT10",6,21,"23",0.76,7.51
+1,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",6,27,"23",1.28,6.19
+1,"North/Northeast","Fajardo","CABE",5,"CABE05",6,21,"23",0.77,6.37
+1,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",6,27,"23",1.31,6.16
+1,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",6,26,"23",1.2,6.31
+1,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",6,26,"23",0.91,6.18
+3,"West","Cabo Rojo","NEGR",10,"NEGR10",1,23,"24",0.48,6.3
+3,"West","Cabo Rojo","TOUR",10,"TOUR10",1,23,"24",0.42,6.37
+3,"South","Guanica","AURO",5,"AURO05",1,22,"24",0.48,6.31
+3,"South","Guanica","CORA",10,"CORA10",1,22,"24",0.51,6.32
+3,"West","Cabo Rojo","NEGR",5,"NEGR05",1,23,"24",0.49,6.2
+3,"West","Cabo Rojo","TOUR",20,"TOUR20",1,23,"24",0.51,6.37
+3,"West","Cabo Rojo","TOUR",30,"TOUR30",1,23,"24",0.43,6.44
+3,"South","Guayanilla","MLAN",10,"MLAN10-R",1,25,"24",0.58,6.48
+3,"South","Guayanilla","MLAN",10,"MLAN10",1,25,"24",0.51,6.46
+3,"South","Guayanilla","MLAN",5,"MLAN05",1,25,"24",0.62,6.43
+3,"South","La Parguera","MLUN",10,"MLUN10",1,29,"24",0.56,6.51
+3,"South","Guayanilla","MLAN",20,"MLAN20",1,25,"24",0.49,6.43
+3,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",2,1,"24",0.49,6.58
+3,"West","Cabo Rojo","RESU",10,"RESU10",2,14,"24",0.55,6.59
+3,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",1,30,"24",0.46,6.29
+3,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10-R",1,30,"24",0.5,6.4
+3,"South","La Parguera","MLUN",5,"MLUN05",1,29,"24",0.49,6.65
+3,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",2,1,"24",0.55,6.58
+3,"South","La Parguera","BOYA",20,"BOYA20",1,29,"24",0.53,6.55
+3,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",1,30,"24",0.52,6.45
+3,"North/Northeast","Fajardo","DIAB",5,"DIAB05",1,31,"24",0.55,6.27
+3,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",1,30,"24",0.53,6.31
+3,"North/Northeast","Fajardo","PALT",10,"PALT10",1,31,"24",0.56,6.66
+3,"North/Northeast","Fajardo","CABE",5,"CABE05",1,31,"24",0.54,6.67
+3,"North/Northeast","Fajardo","PALN",20,"PALN20",1,31,"24",0.57,6.45
+3,"South","La Parguera","EWAL",20,"EWAL20",1,29,"24",0.45,6.61
+3,"West","Cabo Rojo","GALL",5,"GALL05",2,14,"24",0.45,6.26
+3,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",2,1,"24",0.41,6.53
+3,"South","Ponce","DERR",20,"DERR20",2,2,"24",0.48,6.52
+3,"South","Salinas","CARI",10,"CARI10",2,2,"24",0.5,6.68
+3,"South","Salinas","RATO",5,"RATO05",2,2,"24",0.49,6.71
+3,"West","Mayaguez","GUAN",20,"GUAN20",2,16,"24",0.51,6.33
+3,"South","Ponce","CDMU",10,"CDMU10",2,2,"24",0.51,6.74
+3,"West","Mayaguez","RODR",5,"RODR05",2,14,"24",0.49,6.68
+3,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",2,15,"24",0.61,6.57
+3,"West","Mayaguez","MEXT",20,"MEXT20",2,16,"24",0.46,6.75
+3,"West","Cabo Rojo","GALL",5,"GALL05-R",2,14,"24",0.73,6.57
+3,"North/Northeast","San Juan","DOMI",5,"DOMI05",2,15,"24",0.56,6.54
+3,"North/Northeast","Vega Baja","CIBU",10,"CIBU10",2,15,"24",0.49,6.39
+3,"West","Mayaguez","GUAN",20,"GUAN20-R",2,16,"24",0.49,6.45
+3,"West","Rincon","TRES",5,"TRES05",2,21,"24",0.45,6.16
+3,"West","Mayaguez","MEXT",10,"MEXT10",2,16,"24",0.5,6.59
+3,"West","Isla Desecheo","CANO",30,"CANO30",2,21,"24",0.46,6.67
+3,"West","Isla Desecheo","BOTE",20,"BOTE20",2,21,"24",0.44,6.5
+3,"West","Rincon","TRES",20,"TRES20",2,21,"24",0.5,6.3
+3,"West","Rincon","TRES",10,"TRES10",2,21,"24",0.5,6.27
+3,"West","Isla Desecheo","BOTE",15,"BOTE15",2,21,"24",0.5,6.61
+4,"South","Guayanilla","MLAN",10,"MLAN10",4,8,"24",0.5,5.87
+4,"South","Guayanilla","MLAN",5,"MLAN05",4,8,"24",0.57,5.92
+4,"South","Guanica","CORA",10,"CORA10",4,9,"24",0.49,6.13
+4,"South","Guayanilla","MLAN",20,"MLAN20",4,8,"24",0.52,6.22
+4,"South","La Parguera","BOYA",20,"BOYA20",4,18,"24",0.45,6.32
+4,"South","Guanica","AURO",5,"AURO05",4,9,"24",0.59,5.56
+4,"South","La Parguera","EWAL",20,"EWAL20",4,9,"24",0.55,6.51
+4,"South","Guanica","AURO",5,"AURO05-R",4,9,"24",0.38,5.68
+4,"West","Rincon","TRES",20,"TRES20",4,23,"24",0.46,6.47
+4,"West","Mayaguez","RODR",5,"RODR05",4,10,"24",0.53,6.47
+4,"South","La Parguera","MLUN",10,"MLUN10",4,10,"24",0.46,6.06
+4,"West","Cabo Rojo","RESU",10,"RESU10",4,10,"24",0.48,6.42
+4,"West","Mayaguez","RODR",5,"RODR05-R",4,10,"24",0.53,6.4
+4,"West","Mayaguez","GUAN",20,"GUAN20",4,25,"24",0.51,6.21
+4,"South","La Parguera","MLUN",5,"MLUN05",4,10,"24",0.46,7.14
+4,"West","Cabo Rojo","TOUR",30,"TOUR30",4,25,"24",0.55,6.29
+4,"South","Salinas","CARI",10,"CARI10",4,18,"24",0.64,6.5
+4,"South","Ponce","CDMU",10,"CDMU10",4,18,"24",0.54,6.38
+4,"South","Ponce","DERR",20,"DERR20",4,18,"24",0.55,6.3
+4,"West","Isla Desecheo","CANO",30,"CANO30",4,23,"24",0.51,6.49
+4,"West","Isla Desecheo","BOTE",20,"BOTE20",4,23,"24",0.57,6.53
+4,"West","Isla Desecheo","BOTE",15,"BOTE15",4,23,"24",0.51,6.51
+4,"West","Mayaguez","MEXT",20,"MEXT20",4,25,"24",0.53,6.51
+4,"West","Rincon","TRES",10,"TRES10",4,23,"24",0.48,6.54
+4,"West","Rincon","TRES",5,"TRES05",4,23,"24",0.47,6.47
+4,"West","Mayaguez","MEXT",10,"MEXT10",4,25,"24",0.51,6.27
+4,"West","Cabo Rojo","TOUR",10,"TOUR10",4,25,"24",0.56,6.2
+4,"West","Cabo Rojo","NEGR",5,"NEGR05",4,25,"24",0.43,6.33
+4,"South","Salinas","RATO",5,"RATO05",4,18,"24",0.5,6.1
+4,"North/Northeast","Fajardo","CABE",5,"CABE05",5,5,"24",0.43,6.58
+4,"North/Northeast","Vega Baja","CIBU",5,"CIBU10-R",5,3,"24",0.46,6.44
+4,"North/Northeast","Fajardo","DIAB",5,"DIAB05",5,5,"24",0.52,6.14
+4,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",5,5,"24",0.5,6.31
+4,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",5,3,"24",0.48,6.34
+4,"West","Cabo Rojo","TOUR",20,"TOUR20",4,25,"24",0.5,6.27
+4,"West","Cabo Rojo","NEGR",10,"NEGR10",4,25,"24",0.54,6.33
+4,"West","Cabo Rojo","NEGR",10,"NEGR20",4,25,"24",0.5,6.27
+4,"North/Northeast","San Juan","DOMI",5,"DOMI05",5,3,"24",0.51,6.26
+4,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",5,5,"24",0.47,6.34
+4,"North/Northeast","Fajardo","PALT",10,"PALT10",5,4,"24",0.48,6.32
+4,"North/Northeast","Vega Baja","CIBU",10,"CIBU10",5,3,"24",0.51,6.49
+4,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",5,5,"24",0.54,6.4
+4,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",5,4,"24",0.48,6.32
+4,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",5,4,"24",0.48,6.58
+4,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",5,4,"24",0.51,6.32
+4,"North/Northeast","Fajardo","DIAB",5,"DIAB05-R",5,5,"24",0.43,6.26
+5,"West","Isla Desecheo","CANO",30,"CANO30",6,18,"24",0.68,6.19
+5,"West","Rincon","TRES",20,"TRES05",6,18,"24",0.56,6.22
+5,"South","La Parguera","MLUN",5,"MLUN05-R",6,21,"24",0.5,6.58
+5,"West","Cabo Rojo","GALL",5,"GALL05",6,21,"24",0.47,5.75
+5,"West","Mayaguez","MEXT",10,"MEXT10",6,18,"24",0.51,6.15
+5,"West","Rincon","TRES",10,"TRES20",6,18,"24",0.5,6.12
+5,"West","Rincon","TRES",5,"TRES10",6,18,"24",0.59,6.34
+5,"West","Mayaguez","MEXT",20,"MEXT20",6,18,"24",0.57,6.1
+5,"West","Isla Desecheo","BOTE",20,"BOTE20",6,18,"24",0.63,6.22
+5,"West","Isla Desecheo","BOTE",15,"BOTE15",6,18,"24",0.61,6.22
+5,"South","La Parguera","MLUN",5,"MLUN05",6,21,"24",0.51,6.47
+5,"West","Cabo Rojo","RESU",10,"RESU10",6,21,"24",0.5,5.78
+5,"West","Cabo Rojo","RESU",10,"RESU10-R",6,21,"24",0.5,5.71
+5,"West","Cabo Rojo","TOUR",30,"TOUR30",6,25,"24",0.65,6.15
+5,"West","Mayaguez","GUAN",20,"GUAN20",6,25,"24",0.57,6.18
+5,"South","Guanica","AURO",5,"AURO05",6,28,"24",0.52,5.58
+5,"West","Cabo Rojo","TOUR",10,"TOUR10",6,25,"24",0.66,6.01
+5,"West","Cabo Rojo","NEGR",5,"NEGR05-R",6,25,"24",0.56,6.44
+5,"West","Cabo Rojo","NEGR",5,"NEGR05",6,25,"24",0.5,6.42
+5,"South","La Parguera","BOYA",20,"BOYA20",6,28,"24",0.52,6.17
+5,"West","Mayaguez","RODR",5,"RODR05",6,25,"24",0.54,6.07
+5,"West","Cabo Rojo","NEGR",10,"NEGR10",6,25,"24",0.54,6.44
+5,"West","Cabo Rojo","TOUR",20,"TOUR20",6,25,"24",0.5,5.99
+5,"South","Guanica","CORA",10,"CORA10",6,28,"24",0.56,5.54
+5,"South","La Parguera","MLUN",10,"MLUN10",6,28,"24",0.54,5.92
+5,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",7,10,"24",0.5,6.02
+5,"South","La Parguera","EWAL",20,"EWAL20",6,28,"24",0.56,5.84
+5,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",7,10,"24",0.5,6.28
+5,"North/Northeast","Fajardo","PALT",10,"PALT10",7,10,"24",0.5,6.31
+5,"North/Northeast","Fajardo","CABE",5,"CABE05",7,11,"24",0.52,5.95
+5,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",7,10,"24",0.5,5.89
+5,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",7,11,"24",0.5,6.08
+5,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",7,11,"24",0.5,6.05
+5,"South","Salinas","CARI",10,"CARI10",7,16,"24",0.52,6.27
+5,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",7,11,"24",0.5,6.28
+5,"North/Northeast","Fajardo","DIAB",5,"DIAB05",7,11,"24",0.5,6.13
+5,"South","Ponce","DERR",20,"DERR20",7,16,"24",0.57,6.21
+5,"North/Northeast","Fajardo","PALN",20,"PALN20",7,11,"24",0.5,5.82
+5,"South","Guayanilla","MLAN",10,"MLAN10",7,16,"24",0.53,6.13
+5,"South","Ponce","CDMU",10,"CDMU10",7,16,"24",0.6,6.22
+5,"South","Guayanilla","MLAN",20,"MLAN20",7,16,"24",0.5,6.17
+5,"South","Salinas","RATO",5,"RATO05",7,16,"24",0.51,5.76
+5,"North/Northeast","Vega Baja","CIBU",5,"CIBU10-R",7,30,"24",0.52,6.31
+5,"South","Guayanilla","MLAN",5,"MLAN05",7,16,"24",0.57,6.12
+5,"North/Northeast","San Juan","DOMI",5,"DOMI05",7,18,"24",0.5,6.21
+5,"North/Northeast","Vega Baja","CIBU",5,"CIBU10",7,30,"24",0.55,6.37
+5,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",7,18,"24",0.5,5.96
+6,"West","Isla Desecheo","BOTE",15,"BOTE15",8,27,"24",0.52,6.32
+6,"West","Isla Desecheo","BOTE",20,"BOTE20",8,27,"24",0.57,6.28
+6,"West","Isla Desecheo","CANO",30,"CANO30",8,27,"24",0.51,6.34
+6,"West","Rincon","TRES",5,"TRES05",8,27,"24",0.47,6.35
+6,"West","Rincon","TRES",10,"TRES10",8,27,"24",0.5,6.38
+6,"West","Rincon","TRES",20,"TRES20",8,27,"24",0.52,6.4
+6,"West","Mayaguez","MEXT",20,"MEXT20",8,27,"24",0.57,6.36
+6,"West","Mayaguez","MEXT",10,"MEXT10",8,27,"24",0.5,6.44
+6,"South","Guanica","CORA",10,"CORA10",8,28,"24",0.52,6.36
+6,"South","Guanica","AURO",5,"AURO05",8,28,"24",0.51,5.7
+6,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",9,7,"24",0.5,6.12
+6,"North/Northeast","Fajardo","PALN",20,"PALN20",9,8,"24",0.6,5.89
+6,"North/Northeast","Fajardo","PALT",10,"PALT10",9,7,"24",0.57,6.46
+6,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",9,7,"24",0.52,5.81
+6,"North/Northeast","Fajardo","DIAB",5,"DIAB05",9,8,"24",0.52,6.25
+6,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",9,8,"24",0.46,6.17
+6,"North/Northeast","Fajardo","CABE",5,"CABE05",9,8,"24",0.51,6.24
+6,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",9,8,"24",0.51,5.96
+6,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",9,8,"24",0.5,5.93
+6,"West","Cabo Rojo","TOUR",10,"TOUR10",9,10,"24",0.5,6.06
+6,"West","Cabo Rojo","NEGR",10,"NEGR10",9,10,"24",0.54,5.81
+6,"West","Cabo Rojo","GALL",5,"GALL05",9,10,"24",0.56,5.84
+6,"South","Guayanilla","MLAN",10,"MLAN10",9,12,"24",0.47,6.02
+6,"West","Cabo Rojo","TOUR",20,"TOUR20",9,10,"24",0.46,6.27
+6,"West","Cabo Rojo","TOUR",30,"TOUR30",9,10,"24",0.47,6.22
+6,"West","Cabo Rojo","NEGR",5,"NEGR05",9,10,"24",0.54,5.81
+6,"South","Ponce","CDMU",10,"CDMU10",9,12,"24",0.57,6.14
+6,"West","Mayaguez","RODR",5,"RODR05",9,10,"24",0.5,5.79
+6,"South","Guayanilla","MLAN",20,"MLAN20",9,12,"24",0.6,5.96
+6,"South","Ponce","DERR",20,"DERR20",9,12,"24",0.52,6.26
+6,"South","Salinas","RATO",5,"RATO05",9,12,"24",0.55,6.14
+6,"South","Salinas","CARI",10,"CARI10",9,12,"24",0.51,6.25
+7,"South","Guanica","AURO",5,"AURO05",11,14,"24",0.5,5.41
+7,"South","Guanica","CORA",10,"CORA10",11,14,"24",0.47,6.11
+7,"South","La Parguera","MLUN",10,"MLUN10",11,14,"24",0.56,5.79
+7,"South","La Parguera","EWAL",20,"EWAL20",11,14,"24",0.59,6.49
+7,"South","La Parguera","BOYA",20,"BOYA20",11,14,"24",0.59,5.78
+7,"South","La Parguera","MLUN",10,"MLUN20",11,14,"24",0.56,6.49
+7,"South","Guayanilla","MLAN",5,"MLAN05",11,14,"24",0.49,5.41
+7,"South","Guayanilla","MLAN",10,"MLAN10",11,14,"24",0.51,6.33
+7,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",11,19,"24",0.89,6.15
+7,"North/Northeast","Fajardo","PALT",10,"PALT10",11,19,"24",0.5,6.35
+7,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",11,20,"24",0.63,6.33
+7,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",11,19,"24",0.76,6.23
+7,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",11,19,"24",0.58,6.14
+7,"North/Northeast","Fajardo","CABE",5,"CABE05",11,20,"24",0.47,6.21
+7,"North/Northeast","Fajardo","DIAB",5,"DIAB05",11,20,"24",0.57,6.67
+7,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",11,20,"24",0.59,6.01
+7,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",11,20,"24",0.56,6.42
+7,"North/Northeast","Fajardo","PALN",20,"PALN20",11,20,"24",0.51,6.35
+7,"West","Cabo Rojo","NEGR",5,"NEGR05",12,3,"24",0.62,6.16
+7,"West","Cabo Rojo","TOUR",20,"TOUR20",12,3,"24",0.66,6.31
+7,"West","Cabo Rojo","NEGR",10,"NEGR10",12,3,"24",0.77,6.11
+7,"West","Cabo Rojo","TOUR",10,"TOUR10",12,3,"24",0.65,6.31
+7,"West","Mayaguez","RODR",5,"RODR05",12,3,"24",0.61,6.08
+7,"West","Isla Desecheo","BOTE",15,"BOTE15",1,9,"25",0.76,6.49
+7,"West","Rincon","TRES",10,"TRES10",1,9,"25",0.5,6.48
+7,"West","Cabo Rojo","TOUR",30,"TOUR30",12,3,"24",0.71,6.35
+7,"West","Cabo Rojo","RESU",10,"RESU10",12,3,"24",0.44,6.44
+7,"West","Rincon","TRES",20,"TRES05",1,9,"25",0.46,6.6
+7,"West","Isla Desecheo","CANO",30,"CANO30",1,9,"25",0.66,6.43
+7,"West","Cabo Rojo","GALL",5,"GALL05",12,3,"24",0.74,6.16
+7,"West","Mayaguez","GUAN",20,"GUAN20",12,3,"24",0.65,6.52
+7,"West","Mayaguez","MEXT",20,"MEXT20",1,9,"25",0.61,6.29
+7,"West","Rincon","TRES",20,"TRES20",1,9,"25",0.53,6.56
+7,"West","Isla Desecheo","BOTE",20,"BOTE20",1,9,"25",0.59,6.53
+7,"South","Salinas","CARI",10,"CARI10-R",1,16,"25",0.6,6.19
+7,"South","Salinas","RATO",5,"RATO05",1,16,"25",0.52,6.43
+7,"South","Ponce","CDMU",10,"CDMU10-R",1,16,"25",0.57,6.48
+7,"South","Ponce","CDMU",10,"CDMU10",1,16,"25",0.48,6.35
+7,"South","Salinas","CARI",10,"CARI10",1,16,"25",0.53,6.16
+7,"South","Ponce","DERR",20,"DERR20",1,16,"25",0.56,6.5
+7,"North/Northeast","Vega Baja","CIBU",10,"CIBU05",2,20,"25",0.47,6.39
+7,"North/Northeast","Vega Baja","CIBU",10,"CIBU05-R",2,20,"25",0.67,6.39
+7,"North/Northeast","San Juan","DOMI",5,"DOMI05",2,20,"25",0.7,6.59
+7,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",2,20,"25",0.54,6.6
+8,"West","Isla Desecheo","BOTE",20,"BOTE20",2,21,"25",0.69,6.61
+8,"West","Rincon","TRES",20,"TRES20",2,21,"25",0.58,6.31
+8,"West","Isla Desecheo","CANO",30,"CANO30",2,21,"25",0.5,6.54
+8,"West","Mayaguez","MEXT",10,"MEXT10",2,21,"25",0.54,6.48
+8,"West","Mayaguez","MEXT",20,"MEXT20",2,21,"25",0.5,6.52
+8,"West","Rincon","TRES",10,"TRES10",2,21,"25",0.51,6.14
+8,"West","Rincon","TRES",5,"TRES05",2,21,"25",0.61,6.12
+8,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",3,4,"25",0.63,6.4
+8,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",3,4,"25",0.61,6.5
+8,"North/Northeast","Fajardo","CABE",5,"CABE05",3,4,"25",0.69,6.7
+8,"West","Isla Desecheo","BOTE",15,"BOTE15",2,21,"25",0.73,6.47
+8,"West","Mayaguez","RODR",5,"RODR05",3,10,"25",0.52,6.48
+8,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",3,4,"25",0.65,6.53
+8,"West","Cabo Rojo","NEGR",5,"NEGR05",3,10,"25",0.56,6.16
+8,"West","Cabo Rojo","RESU",10,"RESU10",3,10,"25",0.67,6.3
+8,"West","Cabo Rojo","TOUR",30,"TOUR30",3,10,"25",0.53,6.49
+8,"West","Mayaguez","GUAN",20,"GUAN20",3,10,"25",0.55,6.49
+8,"South","Guayanilla","MLAN",10,"MLAN10",3,6,"25",0.5,6.23
+8,"South","Ponce","DERR",20,"DERR20",3,6,"25",0.55,6.52
+8,"West","Cabo Rojo","NEGR",10,"NEGR10",3,10,"25",0.61,6.29
+8,"West","Cabo Rojo","GALL",5,"GALL05",3,10,"25",0.59,6.37
+8,"West","Cabo Rojo","TOUR",20,"TOUR20",3,10,"25",0.58,6.42
+8,"South","Guayanilla","MLAN",20,"MLAN20",3,6,"25",0.53,6.47
+8,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",3,3,"25",0.56,6.42
+8,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",3,3,"25",0.7,6.29
+8,"North/Northeast","Vega Baja","CIBU",5,"CIBU05-R",4,8,"25",0.55,6.37
+8,"South","Salinas","CARI",10,"CARI10",3,6,"25",0.58,6.42
+8,"South","Guanica","AURO",5,"AURO05-R",3,12,"25",0.46,6.2
+8,"North/Northeast","Fajardo","PALN",20,"PALN20",3,4,"25",0.61,6.49
+8,"South","Ponce","CDMU",10,"CDMU10",3,6,"25",0.59,6.38
+8,"South","La Parguera","BOYA",20,"BOYA20",3,12,"25",0.55,6.44
+8,"South","Guanica","CORA",10,"CORA10-R",3,12,"25",0.69,6.32
+8,"South","Salinas","RATO",5,"RATO05",3,6,"25",0.51,6.24
+8,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",3,3,"25",0.75,6.6
+8,"North/Northeast","Fajardo","DIAB",5,"DIAB05",3,4,"25",0.7,6.59
+8,"North/Northeast","Fajardo","PALT",10,"PALT10",3,3,"25",0.79,6.52
+8,"South","La Parguera","EWAL",20,"EWAL20",3,12,"25",0.75,6.42
+8,"South","La Parguera","MLUN",10,"MLUN10",3,12,"25",0.64,6.43
+8,"South","Guanica","CORA",10,"CORA10",3,12,"25",0.55,6.32
+8,"South","Guanica","AURO",5,"AURO05",3,12,"25",0.61,6.02
+8,"South","La Parguera","EWAL",20,"EWAL20-R",3,12,"25",0.59,6.36
+8,"South","La Parguera","MLUN",5,"MLUN05",3,12,"25",0.62,6.6
+8,"North/Northeast","Vega Baja","CIBU",5,"CIBU05",4,8,"25",0.51,6.37
+1,"West","Cabo Rojo","TOUR",10,"TOUR10",5,24,"23",9.27,5.9
+1,"South","Guayanilla","MLAN",10,"MLAN10",5,22,"23",9.08,5.28
+1,"West","Cabo Rojo","TOUR",20,"TOUR20",5,24,"23",19.42,5.77
+1,"West","Mayaguez","RODR",5,"RODR05",5,24,"23",3.68,6
+1,"South","Guayanilla","MLAN",20,"MLAN20",5,22,"23",17.06,5.42
+1,"West","Mayaguez","GUAN",20,"GUAN20",5,24,"23",16.59,5.73
+1,"West","Cabo Rojo","TOUR",30,"TOUR30",5,24,"23",25.35,5.71
+1,"West","Cabo Rojo","NEGR",10,"NEGR10",5,24,"23",16.34,6.4
+1,"West","Cabo Rojo","NEGR",5,"NEGR05",5,24,"23",2.8,6.1
+1,"West","Mayaguez","MEXT",20,"MEXT20",5,24,"23",9.06,5.9
+1,"West","Mayaguez","MEXT",10,"MEXT10",5,24,"23",6.5,5.94
+1,"South","Guanica","AURO",5,"AURO05",5,25,"23",3.69,5.85
+1,"South","Guanica","CORA",10,"CORA10",5,25,"23",9.44,5.63
+1,"South","Guayanilla","MLAN",5,"MLAN05",5,25,"23",5.36,4.97
+1,"South","Salinas","RATO",5,"RATO05-R",6,12,"23",NA,NA
+1,"West","Isla Desecheo","BOTE",15,"BOTE15",6,14,"23",12.68,6.48
+1,"South","La Parguera","BOYA",20,"BOYA20",5,12,"23",21.55,6.57
+1,"West","Rincon","TRES",10,"TRES10",6,15,"23",NA,NA
+1,"West","Rincon","TRES",20,"TRES20",6,15,"23",NA,NA
+1,"West","Rincon","TRES",5,"TRES05",6,15,"23",NA,NA
+1,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",6,28,"23",NA,NA
+1,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",6,27,"23",4.49,5.72
+1,"North/Northeast","Vega Baja","CIBU",10,"CIBU10",6,29,"23",3,6.58
+1,"North/Northeast","Vega Baja","CIBU",10,"CIBU10-R",6,29,"23",3,5.99
+1,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15-R",6,26,"23",NA,NA
+1,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",6,26,"23",30.3,6.38
+1,"North/Northeast","San Juan","DOMI",5,"DOMI05",6,28,"23",3.87,5.69
+1,"West","Cabo Rojo","RESU",10,"RESU10",5,19,"23",5.7,6.13
+1,"South","La Parguera","MLUN",5,"MLUN05",5,18,"23",3.74,6.24
+1,"West","Cabo Rojo","GALL",5,"GALL05",5,19,"23",6.12,5.68
+1,"South","La Parguera","MLUN",10,"MLUN10",5,18,"23",9.4,6.15
+1,"South","La Parguera","EWAL",20,"EWAL20",5,18,"23",18.5,6.27
+1,"West","Rincon","TRES",10,"TRES10",6,20,"23",13.57,6.17
+1,"West","Rincon","TRES",5,"TRES05",6,20,"23",2.33,5.89
+1,"West","Rincon","TRES",20,"TRES20",6,20,"23",22.89,6.24
+2,"South","La Parguera","MLUN",5,"MLUN05",9,19,"23",3.09,5.89
+2,"South","La Parguera","BOYA",20,"BOYA20",9,19,"23",19.1,6.22
+2,"South","La Parguera","MLUN",10,"MLUN10",9,19,"23",5.64,6.11
+2,"South","La Parguera","EWAL",20,"EWAL20",9,19,"23",17.51,6.35
+2,"South","Salinas","CARI",10,"CARI10",9,21,"23",9.62,6.1
+2,"West","Cabo Rojo","GALL",5,"GALL05",9,20,"23",6.58,5.77
+2,"South","Salinas","RATO",5,"RATO05",9,21,"23",4.37,5.8
+2,"South","Ponce","DERR",20,"DERR20",9,21,"23",17.3,6.32
+2,"West","Cabo Rojo","RESU",10,"RESU10",9,20,"23",13.67,6.38
+2,"West","Cabo Rojo","RESU",10,"RESU10-R",9,20,"23",5.45,6.5
+2,"South","Ponce","CDMU",10,"CDMU10",9,21,"23",7.77,6.52
+2,"West","Cabo Rojo","TOUR",20,"TOUR20",10,5,"23",21.69,6.79
+2,"West","Cabo Rojo","TOUR",10,"TOUR10",10,5,"23",9.51,6.38
+2,"West","Cabo Rojo","TOUR",30,"TOUR30",10,5,"23",27.39,6.19
+2,"South","Guayanilla","MLAN",20,"MLAN20",10,4,"23",18.05,5.05
+2,"South","Guayanilla","MLAN",10,"MLAN10",10,4,"23",8.86,5.51
+2,"South","Guayanilla","MLAN",5,"MLAN05",10,4,"23",4.02,5.11
+2,"South","Guayanilla","MLAN",5,"MLAN05-R",10,4,"23",3.14,4.37
+2,"South","Guanica","CORA",10,"CORA10",10,4,"23",8.99,5.77
+2,"South","Guanica","AURO",5,"AURO05",10,4,"23",3.03,4.73
+2,"North/Northeast","San Juan","DOMI",5,"DOMI05",10,6,"23",4.04,6.67
+2,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20-R",10,13,"23",19.98,6.13
+2,"North/Northeast","Vega Baja","CIBU",10,"CIBU10",10,6,"23",2.01,5.79
+2,"North/Northeast","Vega Baja","CIBU",10,"CIBU10-R",10,6,"23",2.5,5.88
+2,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",10,14,"23",12.03,6.36
+2,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",10,13,"23",9.97,6.11
+2,"West","Mayaguez","RODR",5,"RODR05",10,25,"23",9.86,6.34
+2,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",10,13,"23",4.53,5.84
+2,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",10,13,"23",20.06,6.26
+2,"North/Northeast","Fajardo","CABE",5,"CABE05",10,15,"23",7.44,5.76
+2,"North/Northeast","Fajardo","DIAB",5,"DIAB05",10,15,"23",3.3,6.01
+2,"North/Northeast","Fajardo","PALT",10,"PALT10",10,15,"23",8.1,6.3
+2,"North/Northeast","Fajardo","PALN",20,"PALN20",10,15,"23",NA,NA
+2,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",10,14,"23",15,6.35
+2,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",10,14,"23",35.52,6.55
+2,"West","Isla Desecheo","BOTE",20,"BOTE20",10,23,"23",18.89,6.2
+2,"West","Cabo Rojo","NEGR",5,"NEGR05",10,25,"23",8.76,6.03
+2,"West","Mayaguez","MEXT",10,"MEXT10",10,23,"23",10.96,6.21
+2,"West","Isla Desecheo","CANO",30,"CANO30-R",10,23,"23",29.12,6.27
+2,"West","Isla Desecheo","CANO",30,"CANO30",10,23,"23",26.52,6.33
+2,"West","Isla Desecheo","BOTE",15,"BOTE15",10,23,"23",16.46,6.38
+2,"West","Rincon","TRES",5,"TRES05",10,24,"23",4.9,6
+2,"West","Rincon","TRES",10,"TRES10",10,24,"23",10.85,6.2
+2,"West","Rincon","TRES",20,"TRES20",10,24,"23",18.05,6.14
+2,"West","Mayaguez","MEXT",20,"MEXT20",10,24,"23",18.66,6.22
+2,"West","Mayaguez","GUAN",20,"GUAN20",10,25,"23",11.18,6.12
+2,"West","Cabo Rojo","NEGR",10,"NEGR10",10,25,"23",19.01,6.29
+4,"North/Northeast","Fajardo","PALN",20,"PALN20",5,5,"24",13.48,6.35
+6,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",9,7,"24",20.13,6.2
+6,"South","La Parguera","EWAL",20,"EWAL20",8,28,"24",17.03,6.32
+6,"South","La Parguera","MLUN",5,"MLUN05",8,28,"24",5.03,6
+6,"South","La Parguera","MLUN",10,"MLUN10",8,28,"24",6.22,6.15
+6,"South","La Parguera","EWAL",20,"EWAL20-R",8,28,"24",17.3,6.26
+6,"South","La Parguera","BOYA",20,"BOYA20",8,28,"24",18.27,6.28
+6,"South","La Parguera","BOYA",20,"BOYA20-R",8,28,"24",18.48,6.22
+6,"West","Mayaguez","GUAN",20,"GUAN20",9,10,"24",12.23,6.07
+6,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",9,16,"24",4.06,6.18
+6,"South","Guayanilla","MLAN",5,"MLAN05-R",9,12,"24",2.16,5.47
+6,"South","Guayanilla","MLAN",5,"MLAN05",9,12,"24",3.13,5.35
+6,"North/Northeast","Vega Baja","CIBU",10,"CIBU05-R",9,16,"24",5.02,5.57
+6,"North/Northeast","Vega Baja","CIBU",10,"CIBU05",9,16,"24",3,5.36
+6,"North/Northeast","San Juan","DOMI",5,"DOMI05",9,16,"24",3.06,6.11
+7,"South","La Parguera","MLUN",5,"MLUN05",11,14,"24",3.71,6.34
+7,"West","Mayaguez","MEXT",10,"MEXT10",1,9,"25",7.11,6.23
+7,"South","Salinas","RATO",5,"RATO05-R",1,16,"25",3.05,6.46
+8,"South","Guayanilla","MLAN",5,"MLAN05",3,6,"25",3.29,6.23
+8,"West","Cabo Rojo","TOUR",10,"TOUR10",3,10,"25",8.61,6.35
+8,"North/Northeast","San Juan","DOMI",5,"DOMI05",4,8,"25",NA,6.8
+8,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",4,8,"25",NA,6.96
+1,"South","Ponce","DERR",20,"DERR20-R",6,12,"23",16.3,6.52
+1,"South","Ponce","DERR",20,"DERR20",6,12,"23",16.65,6.44
+1,"South","Salinas","CARI",10,"CARI10",6,12,"23",9.14,6.24
+1,"West","Isla Desecheo","BOTE",20,"BOTE20",6,14,"23",19.48,6.51
+1,"South","Salinas","RATO",5,"RATO05",6,12,"23",4.84,6.41
+1,"South","Ponce","CDMU",10,"CDMU10",6,12,"23",7.86,6.61
+1,"North/Northeast","Fajardo","DIAB",5,"DIAB05",6,21,"23",6.7,8.24
+1,"West","Isla Desecheo","CANO",30,"CANO30",6,14,"23",25.51,6.5
+1,"North/Northeast","Fajardo","PALN",20,"PALN20",6,21,"23",12.75,6.3
+1,"North/Northeast","Fajardo","PALT",10,"PALT10",6,21,"23",1.82,7.51
+1,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",6,27,"23",8.72,6.19
+1,"North/Northeast","Fajardo","CABE",5,"CABE05",6,21,"23",5.31,6.37
+1,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",6,27,"23",19.5,6.16
+1,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",6,26,"23",15.24,6.31
+1,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",6,26,"23",8.35,6.18
+3,"West","Cabo Rojo","NEGR",10,"NEGR10",1,23,"24",16.04,6.3
+3,"West","Cabo Rojo","TOUR",10,"TOUR10",1,23,"24",9.55,6.37
+3,"South","Guanica","AURO",5,"AURO05",1,22,"24",4.12,6.31
+3,"South","Guanica","CORA",10,"CORA10",1,22,"24",8.69,6.32
+3,"West","Cabo Rojo","NEGR",5,"NEGR05",1,23,"24",3.08,6.2
+3,"West","Cabo Rojo","TOUR",20,"TOUR20",1,23,"24",14.23,6.37
+3,"West","Cabo Rojo","TOUR",30,"TOUR30",1,23,"24",23.46,6.44
+3,"South","Guayanilla","MLAN",10,"MLAN10-R",1,25,"24",8.89,6.48
+3,"South","Guayanilla","MLAN",10,"MLAN10",1,25,"24",8.84,6.46
+3,"South","Guayanilla","MLAN",5,"MLAN05",1,25,"24",4.56,6.43
+3,"South","La Parguera","MLUN",10,"MLUN10",1,29,"24",5.24,6.51
+3,"South","Guayanilla","MLAN",20,"MLAN20",1,25,"24",15.07,6.43
+3,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",2,1,"24",10.42,6.58
+3,"West","Cabo Rojo","RESU",10,"RESU10",2,14,"24",6.58,6.59
+3,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",1,30,"24",29.18,6.29
+3,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10-R",1,30,"24",9.07,6.4
+3,"South","La Parguera","MLUN",5,"MLUN05",1,29,"24",3.07,6.65
+3,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",2,1,"24",22.23,6.58
+3,"South","La Parguera","BOYA",20,"BOYA20",1,29,"24",18,6.55
+3,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",1,30,"24",9.43,6.45
+3,"North/Northeast","Fajardo","DIAB",5,"DIAB05",1,31,"24",8.5,6.27
+3,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",1,30,"24",14.55,6.31
+3,"North/Northeast","Fajardo","PALT",10,"PALT10",1,31,"24",8.5,6.66
+3,"North/Northeast","Fajardo","CABE",5,"CABE05",1,31,"24",6.01,6.67
+3,"North/Northeast","Fajardo","PALN",20,"PALN20",1,31,"24",16.28,6.45
+3,"South","La Parguera","EWAL",20,"EWAL20",1,29,"24",18.08,6.61
+3,"West","Cabo Rojo","GALL",5,"GALL05",2,14,"24",6.12,6.26
+3,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",2,1,"24",4.49,6.53
+3,"South","Ponce","DERR",20,"DERR20",2,2,"24",18.23,6.52
+3,"South","Salinas","CARI",10,"CARI10",2,2,"24",9.97,6.68
+3,"South","Salinas","RATO",5,"RATO05",2,2,"24",3.55,6.71
+3,"West","Mayaguez","GUAN",20,"GUAN20",2,16,"24",17.62,6.33
+3,"South","Ponce","CDMU",10,"CDMU10",2,2,"24",7.96,6.74
+3,"West","Mayaguez","RODR",5,"RODR05",2,14,"24",4.08,6.68
+3,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",2,15,"24",2.1,6.57
+3,"West","Mayaguez","MEXT",20,"MEXT20",2,16,"24",16.46,6.75
+3,"West","Cabo Rojo","GALL",5,"GALL05-R",2,14,"24",6.18,6.57
+3,"North/Northeast","San Juan","DOMI",5,"DOMI05",2,15,"24",2.01,6.54
+3,"North/Northeast","Vega Baja","CIBU",10,"CIBU10",2,15,"24",2.95,6.39
+3,"West","Mayaguez","GUAN",20,"GUAN20-R",2,16,"24",17.43,6.45
+3,"West","Rincon","TRES",5,"TRES05",2,21,"24",2.57,6.16
+3,"West","Mayaguez","MEXT",10,"MEXT10",2,16,"24",7.57,6.59
+3,"West","Isla Desecheo","CANO",30,"CANO30",2,21,"24",30.1,6.67
+3,"West","Isla Desecheo","BOTE",20,"BOTE20",2,21,"24",18.14,6.5
+3,"West","Rincon","TRES",20,"TRES20",2,21,"24",19.5,6.3
+3,"West","Rincon","TRES",10,"TRES10",2,21,"24",8.41,6.27
+3,"West","Isla Desecheo","BOTE",15,"BOTE15",2,21,"24",16.92,6.61
+4,"South","Guayanilla","MLAN",10,"MLAN10",4,8,"24",8.5,5.87
+4,"South","Guayanilla","MLAN",5,"MLAN05",4,8,"24",3.59,5.92
+4,"South","Guanica","CORA",10,"CORA10",4,9,"24",16,6.13
+4,"South","Guayanilla","MLAN",20,"MLAN20",4,8,"24",22.02,6.22
+4,"South","La Parguera","BOYA",20,"BOYA20",4,18,"24",17.48,6.32
+4,"South","Guanica","AURO",5,"AURO05",4,9,"24",3.03,5.56
+4,"South","La Parguera","EWAL",20,"EWAL20",4,9,"24",17.88,6.51
+4,"South","Guanica","AURO",5,"AURO05-R",4,9,"24",3.58,5.68
+4,"West","Rincon","TRES",20,"TRES20",4,23,"24",16.05,6.47
+4,"West","Mayaguez","RODR",5,"RODR05",4,10,"24",8.92,6.47
+4,"South","La Parguera","MLUN",10,"MLUN10",4,10,"24",9.92,6.06
+4,"West","Cabo Rojo","RESU",10,"RESU10",4,10,"24",8.41,6.42
+4,"West","Mayaguez","RODR",5,"RODR05-R",4,10,"24",8.99,6.4
+4,"West","Mayaguez","GUAN",20,"GUAN20",4,25,"24",16.55,6.21
+4,"South","La Parguera","MLUN",5,"MLUN05",4,10,"24",2.54,7.14
+4,"West","Cabo Rojo","TOUR",30,"TOUR30",4,25,"24",30.3,6.29
+4,"South","Salinas","CARI",10,"CARI10",4,18,"24",8.46,6.5
+4,"South","Ponce","CDMU",10,"CDMU10",4,18,"24",13.96,6.38
+4,"South","Ponce","DERR",20,"DERR20",4,18,"24",16.22,6.3
+4,"West","Isla Desecheo","CANO",30,"CANO30",4,23,"24",21.1,6.49
+4,"West","Isla Desecheo","BOTE",20,"BOTE20",4,23,"24",18.05,6.53
+4,"West","Isla Desecheo","BOTE",15,"BOTE15",4,23,"24",15.54,6.51
+4,"West","Mayaguez","MEXT",20,"MEXT20",4,25,"24",21.94,6.51
+4,"West","Rincon","TRES",10,"TRES10",4,23,"24",11.58,6.54
+4,"West","Rincon","TRES",5,"TRES05",4,23,"24",3.01,6.47
+4,"West","Mayaguez","MEXT",10,"MEXT10",4,25,"24",7.06,6.27
+4,"West","Cabo Rojo","TOUR",10,"TOUR10",4,25,"24",9.9,6.2
+4,"West","Cabo Rojo","NEGR",5,"NEGR05",4,25,"24",3.81,6.33
+4,"South","Salinas","RATO",5,"RATO05",4,18,"24",4.48,6.1
+4,"North/Northeast","Fajardo","CABE",5,"CABE05",5,5,"24",4.01,6.58
+4,"North/Northeast","Vega Baja","CIBU",5,"CIBU10-R",5,3,"24",8.96,6.44
+4,"North/Northeast","Fajardo","DIAB",5,"DIAB05",5,5,"24",5.45,6.14
+4,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",5,5,"24",4.99,6.31
+4,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",5,3,"24",3.97,6.34
+4,"West","Cabo Rojo","TOUR",20,"TOUR20",4,25,"24",18.94,6.27
+4,"West","Cabo Rojo","NEGR",10,"NEGR10",4,25,"24",8.38,6.33
+4,"West","Cabo Rojo","NEGR",10,"NEGR20",4,25,"24",15.82,6.27
+4,"North/Northeast","San Juan","DOMI",5,"DOMI05",5,3,"24",4.07,6.26
+4,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",5,5,"24",10.52,6.34
+4,"North/Northeast","Fajardo","PALT",10,"PALT10",5,4,"24",5.45,6.32
+4,"North/Northeast","Vega Baja","CIBU",10,"CIBU10",5,3,"24",9.51,6.49
+4,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",5,5,"24",17.09,6.4
+4,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",5,4,"24",14.77,6.32
+4,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",5,4,"24",29.83,6.58
+4,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",5,4,"24",7.91,6.32
+4,"North/Northeast","Fajardo","DIAB",5,"DIAB05-R",5,5,"24",5.5,6.26
+5,"West","Isla Desecheo","CANO",30,"CANO30",6,18,"24",20.5,6.19
+5,"West","Rincon","TRES",20,"TRES05",6,18,"24",1.56,6.22
+5,"South","La Parguera","MLUN",5,"MLUN05-R",6,21,"24",3.22,6.58
+5,"West","Cabo Rojo","GALL",5,"GALL05",6,21,"24",8.41,5.75
+5,"West","Mayaguez","MEXT",10,"MEXT10",6,18,"24",15.2,6.15
+5,"West","Rincon","TRES",10,"TRES20",6,18,"24",15.94,6.12
+5,"West","Rincon","TRES",5,"TRES10",6,18,"24",10.1,6.34
+5,"West","Mayaguez","MEXT",20,"MEXT20",6,18,"24",7.9,6.1
+5,"West","Isla Desecheo","BOTE",20,"BOTE20",6,18,"24",16,6.22
+5,"West","Isla Desecheo","BOTE",15,"BOTE15",6,18,"24",15.04,6.22
+5,"South","La Parguera","MLUN",5,"MLUN05",6,21,"24",2.9,6.47
+5,"West","Cabo Rojo","RESU",10,"RESU10",6,21,"24",9.14,5.78
+5,"West","Cabo Rojo","RESU",10,"RESU10-R",6,21,"24",9.17,5.71
+5,"West","Cabo Rojo","TOUR",30,"TOUR30",6,25,"24",30.26,6.15
+5,"West","Mayaguez","GUAN",20,"GUAN20",6,25,"24",14.09,6.18
+5,"South","Guanica","AURO",5,"AURO05",6,28,"24",3,5.58
+5,"West","Cabo Rojo","TOUR",10,"TOUR10",6,25,"24",10.81,6.01
+5,"West","Cabo Rojo","NEGR",5,"NEGR05-R",6,25,"24",4.51,6.44
+5,"West","Cabo Rojo","NEGR",5,"NEGR05",6,25,"24",4.06,6.42
+5,"South","La Parguera","BOYA",20,"BOYA20",6,28,"24",18.56,6.17
+5,"West","Mayaguez","RODR",5,"RODR05",6,25,"24",6.2,6.07
+5,"West","Cabo Rojo","NEGR",10,"NEGR10",6,25,"24",20.05,6.44
+5,"West","Cabo Rojo","TOUR",20,"TOUR20",6,25,"24",17.74,5.99
+5,"South","Guanica","CORA",10,"CORA10",6,28,"24",7.95,5.54
+5,"South","La Parguera","MLUN",10,"MLUN10",6,28,"24",5.05,5.92
+5,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",7,10,"24",13,6.02
+5,"South","La Parguera","EWAL",20,"EWAL20",6,28,"24",8.1,5.84
+5,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",7,10,"24",28,6.28
+5,"North/Northeast","Fajardo","PALT",10,"PALT10",7,10,"24",8,6.31
+5,"North/Northeast","Fajardo","CABE",5,"CABE05",7,11,"24",4.02,5.95
+5,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",7,10,"24",8,5.89
+5,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",7,11,"24",8,6.08
+5,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",7,11,"24",4,6.05
+5,"South","Salinas","CARI",10,"CARI10",7,16,"24",8.78,6.27
+5,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",7,11,"24",18,6.28
+5,"North/Northeast","Fajardo","DIAB",5,"DIAB05",7,11,"24",4,6.13
+5,"South","Ponce","DERR",20,"DERR20",7,16,"24",17.33,6.21
+5,"North/Northeast","Fajardo","PALN",20,"PALN20",7,11,"24",8,5.82
+5,"South","Guayanilla","MLAN",10,"MLAN10",7,16,"24",8.5,6.13
+5,"South","Ponce","CDMU",10,"CDMU10",7,16,"24",8.51,6.22
+5,"South","Guayanilla","MLAN",20,"MLAN20",7,16,"24",11.45,6.17
+5,"South","Salinas","RATO",5,"RATO05",7,16,"24",4.02,5.76
+5,"North/Northeast","Vega Baja","CIBU",5,"CIBU10-R",7,30,"24",8.41,6.31
+5,"South","Guayanilla","MLAN",5,"MLAN05",7,16,"24",4.1,6.12
+5,"North/Northeast","San Juan","DOMI",5,"DOMI05",7,18,"24",3.74,6.21
+5,"North/Northeast","Vega Baja","CIBU",5,"CIBU10",7,30,"24",8.47,6.37
+5,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",7,18,"24",4.36,5.96
+6,"West","Isla Desecheo","BOTE",15,"BOTE15",8,27,"24",15.57,6.32
+6,"West","Isla Desecheo","BOTE",20,"BOTE20",8,27,"24",17.49,6.28
+6,"West","Isla Desecheo","CANO",30,"CANO30",8,27,"24",26.6,6.34
+6,"West","Rincon","TRES",5,"TRES05",8,27,"24",2.18,6.35
+6,"West","Rincon","TRES",10,"TRES10",8,27,"24",8.74,6.38
+6,"West","Rincon","TRES",20,"TRES20",8,27,"24",17.68,6.4
+6,"West","Mayaguez","MEXT",20,"MEXT20",8,27,"24",12.1,6.36
+6,"West","Mayaguez","MEXT",10,"MEXT10",8,27,"24",5.28,6.44
+6,"South","Guanica","CORA",10,"CORA10",8,28,"24",8.67,6.36
+6,"South","Guanica","AURO",5,"AURO05",8,28,"24",3.47,5.7
+6,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",9,7,"24",13.01,6.12
+6,"North/Northeast","Fajardo","PALN",20,"PALN20",9,8,"24",15.28,5.89
+6,"North/Northeast","Fajardo","PALT",10,"PALT10",9,7,"24",7.04,6.46
+6,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",9,7,"24",5.93,5.81
+6,"North/Northeast","Fajardo","DIAB",5,"DIAB05",9,8,"24",5.48,6.25
+6,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",9,8,"24",20.92,6.17
+6,"North/Northeast","Fajardo","CABE",5,"CABE05",9,8,"24",4.26,6.24
+6,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",9,8,"24",4.33,5.96
+6,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",9,8,"24",3.29,5.93
+6,"West","Cabo Rojo","TOUR",10,"TOUR10",9,10,"24",8.07,6.06
+6,"West","Cabo Rojo","NEGR",10,"NEGR10",9,10,"24",8.35,5.81
+6,"West","Cabo Rojo","GALL",5,"GALL05",9,10,"24",4.34,5.84
+6,"South","Guayanilla","MLAN",10,"MLAN10",9,12,"24",8.25,6.02
+6,"West","Cabo Rojo","TOUR",20,"TOUR20",9,10,"24",18.18,6.27
+6,"West","Cabo Rojo","TOUR",30,"TOUR30",9,10,"24",27.92,6.22
+6,"West","Cabo Rojo","NEGR",5,"NEGR05",9,10,"24",3.93,5.81
+6,"South","Ponce","CDMU",10,"CDMU10",9,12,"24",7.92,6.14
+6,"West","Mayaguez","RODR",5,"RODR05",9,10,"24",4.22,5.79
+6,"South","Guayanilla","MLAN",20,"MLAN20",9,12,"24",14.7,5.96
+6,"South","Ponce","DERR",20,"DERR20",9,12,"24",16.83,6.26
+6,"South","Salinas","RATO",5,"RATO05",9,12,"24",2.82,6.14
+6,"South","Salinas","CARI",10,"CARI10",9,12,"24",8.06,6.25
+7,"South","Guanica","AURO",5,"AURO05",11,14,"24",3.49,5.41
+7,"South","Guanica","CORA",10,"CORA10",11,14,"24",8.09,6.11
+7,"South","La Parguera","MLUN",10,"MLUN10",11,14,"24",9.43,5.79
+7,"South","La Parguera","EWAL",20,"EWAL20",11,14,"24",18.48,6.49
+7,"South","La Parguera","BOYA",20,"BOYA20",11,14,"24",18.12,5.78
+7,"South","La Parguera","MLUN",10,"MLUN20",11,14,"24",9.22,6.49
+7,"South","Guayanilla","MLAN",5,"MLAN05",11,14,"24",3.81,5.41
+7,"South","Guayanilla","MLAN",10,"MLAN10",11,14,"24",8.56,6.33
+7,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",11,19,"24",13.5,6.15
+7,"North/Northeast","Fajardo","PALT",10,"PALT10",11,19,"24",7.81,6.35
+7,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",11,20,"24",4.31,6.33
+7,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",11,19,"24",27.04,6.23
+7,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",11,19,"24",9.23,6.14
+7,"North/Northeast","Fajardo","CABE",5,"CABE05",11,20,"24",4.14,6.21
+7,"North/Northeast","Fajardo","DIAB",5,"DIAB05",11,20,"24",5.03,6.67
+7,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",11,20,"24",18.21,6.01
+7,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",11,20,"24",8.67,6.42
+7,"North/Northeast","Fajardo","PALN",20,"PALN20",11,20,"24",17.17,6.35
+7,"West","Cabo Rojo","NEGR",5,"NEGR05",12,3,"24",4.39,6.16
+7,"West","Cabo Rojo","TOUR",20,"TOUR20",12,3,"24",8.92,6.31
+7,"West","Cabo Rojo","NEGR",10,"NEGR10",12,3,"24",7.74,6.11
+7,"West","Cabo Rojo","TOUR",10,"TOUR10",12,3,"24",7.79,6.31
+7,"West","Mayaguez","RODR",5,"RODR05",12,3,"24",4.95,6.08
+7,"West","Isla Desecheo","BOTE",15,"BOTE15",1,9,"25",14.88,6.49
+7,"West","Rincon","TRES",10,"TRES10",1,9,"25",6.91,6.48
+7,"West","Cabo Rojo","TOUR",30,"TOUR30",12,3,"24",24.08,6.35
+7,"West","Cabo Rojo","RESU",10,"RESU10",12,3,"24",7.11,6.44
+7,"West","Rincon","TRES",20,"TRES05",1,9,"25",3.12,6.6
+7,"West","Isla Desecheo","CANO",30,"CANO30",1,9,"25",26.99,6.43
+7,"West","Cabo Rojo","GALL",5,"GALL05",12,3,"24",2.76,6.16
+7,"West","Mayaguez","GUAN",20,"GUAN20",12,3,"24",9.96,6.52
+7,"West","Mayaguez","MEXT",20,"MEXT20",1,9,"25",13.66,6.29
+7,"West","Rincon","TRES",20,"TRES20",1,9,"25",17.32,6.56
+7,"West","Isla Desecheo","BOTE",20,"BOTE20",1,9,"25",15.22,6.53
+7,"South","Salinas","CARI",10,"CARI10-R",1,16,"25",8.37,6.19
+7,"South","Salinas","RATO",5,"RATO05",1,16,"25",2.93,6.43
+7,"South","Ponce","CDMU",10,"CDMU10-R",1,16,"25",6.18,6.48
+7,"South","Ponce","CDMU",10,"CDMU10",1,16,"25",6.83,6.35
+7,"South","Salinas","CARI",10,"CARI10",1,16,"25",8.11,6.16
+7,"South","Ponce","DERR",20,"DERR20",1,16,"25",18.66,6.5
+7,"North/Northeast","Vega Baja","CIBU",10,"CIBU05",2,20,"25",5.12,6.39
+7,"North/Northeast","Vega Baja","CIBU",10,"CIBU05-R",2,20,"25",4.97,6.39
+7,"North/Northeast","San Juan","DOMI",5,"DOMI05",2,20,"25",4.41,6.59
+7,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",2,20,"25",4.59,6.6
+8,"West","Isla Desecheo","BOTE",20,"BOTE20",2,21,"25",18.1,6.61
+8,"West","Rincon","TRES",20,"TRES20",2,21,"25",18.09,6.31
+8,"West","Isla Desecheo","CANO",30,"CANO30",2,21,"25",27.88,6.54
+8,"West","Mayaguez","MEXT",10,"MEXT10",2,21,"25",8.06,6.48
+8,"West","Mayaguez","MEXT",20,"MEXT20",2,21,"25",17.33,6.52
+8,"West","Rincon","TRES",10,"TRES10",2,21,"25",8.02,6.14
+8,"West","Rincon","TRES",5,"TRES05",2,21,"25",4.05,6.12
+8,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",3,4,"25",3.18,6.4
+8,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",3,4,"25",18.72,6.5
+8,"North/Northeast","Fajardo","CABE",5,"CABE05",3,4,"25",3.2,6.7
+8,"West","Isla Desecheo","BOTE",15,"BOTE15",2,21,"25",13.11,6.47
+8,"West","Mayaguez","RODR",5,"RODR05",3,10,"25",4.37,6.48
+8,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",3,4,"25",2.9,6.53
+8,"West","Cabo Rojo","NEGR",5,"NEGR05",3,10,"25",3.03,6.16
+8,"West","Cabo Rojo","RESU",10,"RESU10",3,10,"25",8.41,6.3
+8,"West","Cabo Rojo","TOUR",30,"TOUR30",3,10,"25",25.62,6.49
+8,"West","Mayaguez","GUAN",20,"GUAN20",3,10,"25",15.39,6.49
+8,"South","Guayanilla","MLAN",10,"MLAN10",3,6,"25",8.36,6.23
+8,"South","Ponce","DERR",20,"DERR20",3,6,"25",15.18,6.52
+8,"West","Cabo Rojo","NEGR",10,"NEGR10",3,10,"25",8.33,6.29
+8,"West","Cabo Rojo","GALL",5,"GALL05",3,10,"25",3.3,6.37
+8,"West","Cabo Rojo","TOUR",20,"TOUR20",3,10,"25",18.04,6.42
+8,"South","Guayanilla","MLAN",20,"MLAN20",3,6,"25",18.23,6.47
+8,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",3,3,"25",12.55,6.42
+8,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",3,3,"25",8.41,6.29
+8,"North/Northeast","Vega Baja","CIBU",5,"CIBU05-R",4,8,"25",3.18,6.37
+8,"South","Salinas","CARI",10,"CARI10",3,6,"25",8.6,6.42
+8,"South","Guanica","AURO",5,"AURO05-R",3,12,"25",2.92,6.2
+8,"North/Northeast","Fajardo","PALN",20,"PALN20",3,4,"25",16.9,6.49
+8,"South","Ponce","CDMU",10,"CDMU10",3,6,"25",8.07,6.38
+8,"South","La Parguera","BOYA",20,"BOYA20",3,12,"25",17.93,6.44
+8,"South","Guanica","CORA",10,"CORA10-R",3,12,"25",8.88,6.32
+8,"South","Salinas","RATO",5,"RATO05",3,6,"25",3.57,6.24
+8,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",3,3,"25",28.1,6.6
+8,"North/Northeast","Fajardo","DIAB",5,"DIAB05",3,4,"25",3.22,6.59
+8,"North/Northeast","Fajardo","PALT",10,"PALT10",3,3,"25",8.8,6.52
+8,"South","La Parguera","EWAL",20,"EWAL20",3,12,"25",18.2,6.42
+8,"South","La Parguera","MLUN",10,"MLUN10",3,12,"25",5.02,6.43
+8,"South","Guanica","CORA",10,"CORA10",3,12,"25",8.47,6.32
+8,"South","Guanica","AURO",5,"AURO05",3,12,"25",3.16,6.02
+8,"South","La Parguera","EWAL",20,"EWAL20-R",3,12,"25",17.62,6.36
+8,"South","La Parguera","MLUN",5,"MLUN05",3,12,"25",3.5,6.6
+8,"North/Northeast","Vega Baja","CIBU",5,"CIBU05",4,8,"25",3.12,6.37
+1,"West","Cabo Rojo","TOUR",10,"TOUR10",5,24,"23",0.53,5.9
+1,"South","Guayanilla","MLAN",10,"MLAN10",5,22,"23",0.7,5.28
+1,"West","Cabo Rojo","TOUR",20,"TOUR20",5,24,"23",0.6,5.77
+1,"West","Mayaguez","RODR",5,"RODR05",5,24,"23",0.52,6.15
+1,"South","Guayanilla","MLAN",20,"MLAN20",5,22,"23",0.8,5.36
+1,"West","Mayaguez","GUAN",20,"GUAN20",5,24,"23",0.53,5.75
+1,"West","Cabo Rojo","TOUR",30,"TOUR30",5,24,"23",0.52,5.73
+1,"West","Cabo Rojo","NEGR",10,"NEGR10",5,24,"23",0.5,5.96
+1,"West","Cabo Rojo","NEGR",5,"NEGR05",5,24,"23",0.5,6.11
+1,"West","Mayaguez","MEXT",20,"MEXT20",5,24,"23",0.5,6.04
+1,"West","Mayaguez","MEXT",10,"MEXT10",5,24,"23",0.54,6.34
+1,"South","Guanica","AURO",5,"AURO05",5,25,"23",0.49,5.95
+1,"South","Guanica","CORA",10,"CORA10",5,25,"23",0.69,5.78
+1,"South","Guayanilla","MLAN",5,"MLAN05",5,25,"23",0.57,5.47
+1,"South","Salinas","RATO",5,"RATO05-R",6,12,"23",NA,NA
+1,"West","Isla Desecheo","BOTE",15,"BOTE15",6,14,"23",0.65,6.37
+1,"South","La Parguera","BOYA",20,"BOYA20",5,12,"23",2.33,6.58
+1,"West","Rincon","TRES",10,"TRES10",6,15,"23",NA,NA
+1,"West","Rincon","TRES",20,"TRES20",6,15,"23",NA,NA
+1,"West","Rincon","TRES",5,"TRES05",6,15,"23",NA,NA
+1,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",6,28,"23",NA,NA
+1,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",6,27,"23",1.05,5.55
+1,"North/Northeast","Vega Baja","CIBU",10,"CIBU10",6,29,"23",1,7.13
+1,"North/Northeast","Vega Baja","CIBU",10,"CIBU10-R",6,29,"23",1,4
+1,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15-R",6,26,"23",NA,NA
+1,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",6,26,"23",0.82,6.11
+1,"North/Northeast","San Juan","DOMI",5,"DOMI05",6,28,"23",1.08,5.47
+1,"West","Cabo Rojo","RESU",10,"RESU10",5,19,"23",0.61,6.27
+1,"South","La Parguera","MLUN",5,"MLUN05",5,18,"23",0.54,6.13
+1,"West","Cabo Rojo","GALL",5,"GALL05",5,19,"23",0.68,5.69
+1,"South","La Parguera","MLUN",10,"MLUN10",5,18,"23",0.76,6.1
+1,"South","La Parguera","EWAL",20,"EWAL20",5,18,"23",0.68,6.1
+1,"West","Rincon","TRES",10,"TRES10",6,20,"23",0.94,6.12
+1,"West","Rincon","TRES",5,"TRES05",6,20,"23",0.99,5.91
+1,"West","Rincon","TRES",20,"TRES20",6,20,"23",1.37,6.21
+2,"South","La Parguera","MLUN",5,"MLUN05",9,19,"23",0.57,5.89
+2,"South","La Parguera","BOYA",20,"BOYA20",9,19,"23",0.61,6.18
+2,"South","La Parguera","MLUN",10,"MLUN10",9,19,"23",0.56,6.12
+2,"South","La Parguera","EWAL",20,"EWAL20",9,19,"23",0.62,5.73
+2,"South","Salinas","CARI",10,"CARI10",9,21,"23",0.56,6.05
+2,"West","Cabo Rojo","GALL",5,"GALL05",9,20,"23",0.62,5.75
+2,"South","Salinas","RATO",5,"RATO05",9,21,"23",0.63,5.23
+2,"South","Ponce","DERR",20,"DERR20",9,21,"23",0.7,6.2
+2,"West","Cabo Rojo","RESU",10,"RESU10",9,20,"23",0.55,6.4
+2,"West","Cabo Rojo","RESU",10,"RESU10-R",9,20,"23",0.6,6.33
+2,"South","Ponce","CDMU",10,"CDMU10",9,21,"23",0.62,6.64
+2,"West","Cabo Rojo","TOUR",20,"TOUR20",10,5,"23",0.54,6.78
+2,"West","Cabo Rojo","TOUR",10,"TOUR10",10,5,"23",0.56,6.31
+2,"West","Cabo Rojo","TOUR",30,"TOUR30",10,5,"23",0.58,6.36
+2,"South","Guayanilla","MLAN",20,"MLAN20",10,4,"23",0.58,6.04
+2,"South","Guayanilla","MLAN",10,"MLAN10",10,4,"23",0.57,5.41
+2,"South","Guayanilla","MLAN",5,"MLAN05",10,4,"23",0.54,5.05
+2,"South","Guayanilla","MLAN",5,"MLAN05-R",10,4,"23",0.6,5.01
+2,"South","Guanica","CORA",10,"CORA10",10,4,"23",0.49,3.87
+2,"South","Guanica","AURO",5,"AURO05",10,4,"23",0.53,4.87
+2,"North/Northeast","San Juan","DOMI",5,"DOMI05",10,6,"23",0.44,7.02
+2,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20-R",10,13,"23",0.49,5.72
+2,"North/Northeast","Vega Baja","CIBU",10,"CIBU10",10,6,"23",0.45,5.73
+2,"North/Northeast","Vega Baja","CIBU",10,"CIBU10-R",10,6,"23",0.51,6.72
+2,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",10,14,"23",0.54,6.2
+2,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",10,13,"23",0.5,6.06
+2,"West","Mayaguez","RODR",5,"RODR05",10,25,"23",0.54,5.72
+2,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",10,13,"23",0.52,5.82
+2,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",10,13,"23",0.55,5.52
+2,"North/Northeast","Fajardo","CABE",5,"CABE05",10,15,"23",0.52,5.74
+2,"North/Northeast","Fajardo","DIAB",5,"DIAB05",10,15,"23",0.43,5.79
+2,"North/Northeast","Fajardo","PALT",10,"PALT10",10,15,"23",0.54,6.12
+2,"North/Northeast","Fajardo","PALN",20,"PALN20",10,15,"23",NA,NA
+2,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",10,14,"23",0.5,5.48
+2,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",10,14,"23",0.55,6.15
+2,"West","Isla Desecheo","BOTE",20,"BOTE20",10,23,"23",0.65,6.19
+2,"West","Cabo Rojo","NEGR",5,"NEGR05",10,25,"23",0.55,5.88
+2,"West","Mayaguez","MEXT",10,"MEXT10",10,23,"23",0.51,6.22
+2,"West","Isla Desecheo","CANO",30,"CANO30-R",10,23,"23",0.57,6.3
+2,"West","Isla Desecheo","CANO",30,"CANO30",10,23,"23",0.56,6.22
+2,"West","Isla Desecheo","BOTE",15,"BOTE15",10,23,"23",0.52,6.2
+2,"West","Rincon","TRES",5,"TRES05",10,24,"23",0.62,5.99
+2,"West","Rincon","TRES",10,"TRES10",10,24,"23",0.66,6.15
+2,"West","Rincon","TRES",20,"TRES20",10,24,"23",0.79,6.14
+2,"West","Mayaguez","MEXT",20,"MEXT20",10,24,"23",0.74,6.07
+2,"West","Mayaguez","GUAN",20,"GUAN20",10,25,"23",0.34,6.09
+2,"West","Cabo Rojo","NEGR",10,"NEGR10",10,25,"23",0.47,5.99
+4,"North/Northeast","Fajardo","PALN",20,"PALN20",5,5,"24",0.54,6.16
+6,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",9,7,"24",0.56,6.03
+6,"South","La Parguera","EWAL",20,"EWAL20",8,28,"24",0.52,6.07
+6,"South","La Parguera","MLUN",5,"MLUN05",8,28,"24",0.51,5.4
+6,"South","La Parguera","MLUN",10,"MLUN10",8,28,"24",0.57,6.08
+6,"South","La Parguera","EWAL",20,"EWAL20-R",8,28,"24",0.54,6.11
+6,"South","La Parguera","BOYA",20,"BOYA20",8,28,"24",0.54,6.03
+6,"South","La Parguera","BOYA",20,"BOYA20-R",8,28,"24",0.52,6.09
+6,"West","Mayaguez","GUAN",20,"GUAN20",9,10,"24",0.54,5.78
+6,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",9,16,"24",0.54,6.14
+6,"South","Guayanilla","MLAN",5,"MLAN05-R",9,12,"24",0.54,5.25
+6,"South","Guayanilla","MLAN",5,"MLAN05",9,12,"24",0.65,5.18
+6,"North/Northeast","Vega Baja","CIBU",10,"CIBU05-R",9,16,"24",0.5,5.24
+6,"North/Northeast","Vega Baja","CIBU",10,"CIBU05",9,16,"24",0.5,5.41
+6,"North/Northeast","San Juan","DOMI",5,"DOMI05",9,16,"24",0.5,5.99
+7,"South","La Parguera","MLUN",5,"MLUN05",11,14,"24",0.5,6.13
+7,"West","Mayaguez","MEXT",10,"MEXT10",1,9,"25",0.57,6.07
+7,"South","Salinas","RATO",5,"RATO05-R",1,16,"25",0.64,6.22
+8,"South","Guayanilla","MLAN",5,"MLAN05",3,6,"25",0.53,6.1
+8,"West","Cabo Rojo","TOUR",10,"TOUR10",3,10,"25",0.5,6.4
+8,"North/Northeast","San Juan","DOMI",5,"DOMI05",4,8,"25",0.55,NA
+8,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",4,8,"25",0.52,NA
+1,"South","Ponce","DERR",20,"DERR20-R",6,12,"23",0.6,6.47
+1,"South","Ponce","DERR",20,"DERR20",6,12,"23",0.73,6.58
+1,"South","Salinas","CARI",10,"CARI10",6,12,"23",0.68,6.2
+1,"West","Isla Desecheo","BOTE",20,"BOTE20",6,14,"23",0.74,6.31
+1,"South","Salinas","RATO",5,"RATO05",6,12,"23",0.77,6.18
+1,"South","Ponce","CDMU",10,"CDMU10",6,12,"23",0.68,6.71
+1,"North/Northeast","Fajardo","DIAB",5,"DIAB05",6,21,"23",1.05,6.72
+1,"West","Isla Desecheo","CANO",30,"CANO30",6,14,"23",0.78,6.41
+1,"North/Northeast","Fajardo","PALN",20,"PALN20",6,21,"23",0.76,6.45
+1,"North/Northeast","Fajardo","PALT",10,"PALT10",6,21,"23",0.76,7.51
+1,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",6,27,"23",1.28,6.19
+1,"North/Northeast","Fajardo","CABE",5,"CABE05",6,21,"23",0.77,6.52
+1,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",6,27,"23",1.31,6.14
+1,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",6,26,"23",1.2,5.8
+1,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",6,26,"23",0.91,6.1
+3,"West","Cabo Rojo","NEGR",10,"NEGR10",1,23,"24",0.48,6.1
+3,"West","Cabo Rojo","TOUR",10,"TOUR10",1,23,"24",0.42,6.3
+3,"South","Guanica","AURO",5,"AURO05",1,22,"24",0.48,6.2
+3,"South","Guanica","CORA",10,"CORA10",1,22,"24",0.51,6.25
+3,"West","Cabo Rojo","NEGR",5,"NEGR05",1,23,"24",0.49,6.18
+3,"West","Cabo Rojo","TOUR",20,"TOUR20",1,23,"24",0.51,6.29
+3,"West","Cabo Rojo","TOUR",30,"TOUR30",1,23,"24",0.43,6.25
+3,"South","Guayanilla","MLAN",10,"MLAN10-R",1,25,"24",0.58,6.26
+3,"South","Guayanilla","MLAN",10,"MLAN10",1,25,"24",0.51,6.19
+3,"South","Guayanilla","MLAN",5,"MLAN05",1,25,"24",0.62,6.38
+3,"South","La Parguera","MLUN",10,"MLUN10",1,29,"24",0.56,6.31
+3,"South","Guayanilla","MLAN",20,"MLAN20",1,25,"24",0.49,6.21
+3,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",2,1,"24",0.49,6.45
+3,"West","Cabo Rojo","RESU",10,"RESU10",2,14,"24",0.55,6.8
+3,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",1,30,"24",0.46,6.11
+3,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10-R",1,30,"24",0.5,6.08
+3,"South","La Parguera","MLUN",5,"MLUN05",1,29,"24",0.49,6.47
+3,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",2,1,"24",0.55,6.23
+3,"South","La Parguera","BOYA",20,"BOYA20",1,29,"24",0.53,6.12
+3,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",1,30,"24",0.52,5.91
+3,"North/Northeast","Fajardo","DIAB",5,"DIAB05",1,31,"24",0.55,6.07
+3,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",1,30,"24",0.53,6.3
+3,"North/Northeast","Fajardo","PALT",10,"PALT10",1,31,"24",0.56,6.51
+3,"North/Northeast","Fajardo","CABE",5,"CABE05",1,31,"24",0.54,6.39
+3,"North/Northeast","Fajardo","PALN",20,"PALN20",1,31,"24",0.57,6.22
+3,"South","La Parguera","EWAL",20,"EWAL20",1,29,"24",0.45,6.27
+3,"West","Cabo Rojo","GALL",5,"GALL05",2,14,"24",0.45,6.13
+3,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",2,1,"24",0.41,6
+3,"South","Ponce","DERR",20,"DERR20",2,2,"24",0.48,6.54
+3,"South","Salinas","CARI",10,"CARI10",2,2,"24",0.5,6.44
+3,"South","Salinas","RATO",5,"RATO05",2,2,"24",0.49,6.76
+3,"West","Mayaguez","GUAN",20,"GUAN20",2,16,"24",0.51,6.11
+3,"South","Ponce","CDMU",10,"CDMU10",2,2,"24",0.51,6.58
+3,"West","Mayaguez","RODR",5,"RODR05",2,14,"24",0.49,6.55
+3,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",2,15,"24",0.61,6.63
+3,"West","Mayaguez","MEXT",20,"MEXT20",2,16,"24",0.46,6.3
+3,"West","Cabo Rojo","GALL",5,"GALL05-R",2,14,"24",0.73,6.19
+3,"North/Northeast","San Juan","DOMI",5,"DOMI05",2,15,"24",0.56,6.57
+3,"North/Northeast","Vega Baja","CIBU",10,"CIBU10",2,15,"24",0.49,5.85
+3,"West","Mayaguez","GUAN",20,"GUAN20-R",2,16,"24",0.49,6.21
+3,"West","Rincon","TRES",5,"TRES05",2,21,"24",0.45,6.41
+3,"West","Mayaguez","MEXT",10,"MEXT10",2,16,"24",0.5,6.38
+3,"West","Isla Desecheo","CANO",30,"CANO30",2,21,"24",0.46,6.54
+3,"West","Isla Desecheo","BOTE",20,"BOTE20",2,21,"24",0.44,8.39
+3,"West","Rincon","TRES",20,"TRES20",2,21,"24",0.5,6.45
+3,"West","Rincon","TRES",10,"TRES10",2,21,"24",0.5,6.49
+3,"West","Isla Desecheo","BOTE",15,"BOTE15",2,21,"24",0.5,6.91
+4,"South","Guayanilla","MLAN",10,"MLAN10",4,8,"24",0.5,6.18
+4,"South","Guayanilla","MLAN",5,"MLAN05",4,8,"24",0.57,5.96
+4,"South","Guanica","CORA",10,"CORA10",4,9,"24",0.49,5.98
+4,"South","Guayanilla","MLAN",20,"MLAN20",4,8,"24",0.52,6.23
+4,"South","La Parguera","BOYA",20,"BOYA20",4,18,"24",0.45,6.16
+4,"South","Guanica","AURO",5,"AURO05",4,9,"24",0.59,5.23
+4,"South","La Parguera","EWAL",20,"EWAL20",4,9,"24",0.55,6.46
+4,"South","Guanica","AURO",5,"AURO05-R",4,9,"24",0.38,5.32
+4,"West","Rincon","TRES",20,"TRES20",4,23,"24",0.46,6.51
+4,"West","Mayaguez","RODR",5,"RODR05",4,10,"24",0.53,6.19
+4,"South","La Parguera","MLUN",10,"MLUN10",4,10,"24",0.46,6.33
+4,"West","Cabo Rojo","RESU",10,"RESU10",4,10,"24",0.48,6.48
+4,"West","Mayaguez","RODR",5,"RODR05-R",4,10,"24",0.53,6.17
+4,"West","Mayaguez","GUAN",20,"GUAN20",4,25,"24",0.51,5.7
+4,"South","La Parguera","MLUN",5,"MLUN05",4,10,"24",0.46,7.19
+4,"West","Cabo Rojo","TOUR",30,"TOUR30",4,25,"24",0.55,6.12
+4,"South","Salinas","CARI",10,"CARI10",4,18,"24",0.64,6.42
+4,"South","Ponce","CDMU",10,"CDMU10",4,18,"24",0.54,6.5
+4,"South","Ponce","DERR",20,"DERR20",4,18,"24",0.55,6.5
+4,"West","Isla Desecheo","CANO",30,"CANO30",4,23,"24",0.51,6.31
+4,"West","Isla Desecheo","BOTE",20,"BOTE20",4,23,"24",0.57,6.3
+4,"West","Isla Desecheo","BOTE",15,"BOTE15",4,23,"24",0.51,6.33
+4,"West","Mayaguez","MEXT",20,"MEXT20",4,25,"24",0.53,6.2
+4,"West","Rincon","TRES",10,"TRES10",4,23,"24",0.48,6.53
+4,"West","Rincon","TRES",5,"TRES05",4,23,"24",0.47,6.5
+4,"West","Mayaguez","MEXT",10,"MEXT10",4,25,"24",0.51,6.15
+4,"West","Cabo Rojo","TOUR",10,"TOUR10",4,25,"24",0.56,6.27
+4,"West","Cabo Rojo","NEGR",5,"NEGR05",4,25,"24",0.43,6.35
+4,"South","Salinas","RATO",5,"RATO05",4,18,"24",0.5,6.07
+4,"North/Northeast","Fajardo","CABE",5,"CABE05",5,5,"24",0.43,6.76
+4,"North/Northeast","Vega Baja","CIBU",5,"CIBU10-R",5,3,"24",0.46,6.27
+4,"North/Northeast","Fajardo","DIAB",5,"DIAB05",5,5,"24",0.52,6.09
+4,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",5,5,"24",0.5,5.99
+4,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",5,3,"24",0.48,6.4
+4,"West","Cabo Rojo","TOUR",20,"TOUR20",4,25,"24",0.5,6.12
+4,"West","Cabo Rojo","NEGR",10,"NEGR10",4,25,"24",0.54,6.33
+4,"West","Cabo Rojo","NEGR",10,"NEGR20",4,25,"24",0.5,6.15
+4,"North/Northeast","San Juan","DOMI",5,"DOMI05",5,3,"24",0.51,6.3
+4,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",5,5,"24",0.47,6.27
+4,"North/Northeast","Fajardo","PALT",10,"PALT10",5,4,"24",0.48,6.44
+4,"North/Northeast","Vega Baja","CIBU",10,"CIBU10",5,3,"24",0.51,6.17
+4,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",5,5,"24",0.54,6.08
+4,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",5,4,"24",0.48,6.15
+4,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",5,4,"24",0.48,5.91
+4,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",5,4,"24",0.51,6.4
+4,"North/Northeast","Fajardo","DIAB",5,"DIAB05-R",5,5,"24",0.43,6.15
+5,"West","Isla Desecheo","CANO",30,"CANO30",6,18,"24",0.68,6.5
+5,"West","Rincon","TRES",20,"TRES05",6,18,"24",0.56,6.29
+5,"South","La Parguera","MLUN",5,"MLUN05-R",6,21,"24",0.5,6.81
+5,"West","Cabo Rojo","GALL",5,"GALL05",6,21,"24",0.47,5.54
+5,"West","Mayaguez","MEXT",10,"MEXT10",6,18,"24",0.51,6.06
+5,"West","Rincon","TRES",10,"TRES20",6,18,"24",0.5,6.34
+5,"West","Rincon","TRES",5,"TRES10",6,18,"24",0.59,6.46
+5,"West","Mayaguez","MEXT",20,"MEXT20",6,18,"24",0.57,6.06
+5,"West","Isla Desecheo","BOTE",20,"BOTE20",6,18,"24",0.63,6.06
+5,"West","Isla Desecheo","BOTE",15,"BOTE15",6,18,"24",0.61,6.18
+5,"South","La Parguera","MLUN",5,"MLUN05",6,21,"24",0.51,6.7
+5,"West","Cabo Rojo","RESU",10,"RESU10",6,21,"24",0.5,5.51
+5,"West","Cabo Rojo","RESU",10,"RESU10-R",6,21,"24",0.5,5.57
+5,"West","Cabo Rojo","TOUR",30,"TOUR30",6,25,"24",0.65,5.85
+5,"West","Mayaguez","GUAN",20,"GUAN20",6,25,"24",0.57,5.85
+5,"South","Guanica","AURO",5,"AURO05",6,28,"24",0.52,5.47
+5,"West","Cabo Rojo","TOUR",10,"TOUR10",6,25,"24",0.66,5.95
+5,"West","Cabo Rojo","NEGR",5,"NEGR05-R",6,25,"24",0.56,6.4
+5,"West","Cabo Rojo","NEGR",5,"NEGR05",6,25,"24",0.5,6.43
+5,"South","La Parguera","BOYA",20,"BOYA20",6,28,"24",0.52,5.76
+5,"West","Mayaguez","RODR",5,"RODR05",6,25,"24",0.54,6.07
+5,"West","Cabo Rojo","NEGR",10,"NEGR10",6,25,"24",0.54,5.88
+5,"West","Cabo Rojo","TOUR",20,"TOUR20",6,25,"24",0.5,5.94
+5,"South","Guanica","CORA",10,"CORA10",6,28,"24",0.56,5.23
+5,"South","La Parguera","MLUN",10,"MLUN10",6,28,"24",0.54,6.03
+5,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",7,10,"24",0.5,5.83
+5,"South","La Parguera","EWAL",20,"EWAL20",6,28,"24",0.56,5.8
+5,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",7,10,"24",0.5,6.24
+5,"North/Northeast","Fajardo","PALT",10,"PALT10",7,10,"24",0.5,6.24
+5,"North/Northeast","Fajardo","CABE",5,"CABE05",7,11,"24",0.52,5.94
+5,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",7,10,"24",0.5,5.65
+5,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",7,11,"24",0.5,5.8
+5,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",7,11,"24",0.5,5.88
+5,"South","Salinas","CARI",10,"CARI10",7,16,"24",0.52,6.06
+5,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",7,11,"24",0.5,6.04
+5,"North/Northeast","Fajardo","DIAB",5,"DIAB05",7,11,"24",0.5,6.14
+5,"South","Ponce","DERR",20,"DERR20",7,16,"24",0.57,6.13
+5,"North/Northeast","Fajardo","PALN",20,"PALN20",7,11,"24",0.5,5.81
+5,"South","Guayanilla","MLAN",10,"MLAN10",7,16,"24",0.53,6.11
+5,"South","Ponce","CDMU",10,"CDMU10",7,16,"24",0.6,6.19
+5,"South","Guayanilla","MLAN",20,"MLAN20",7,16,"24",0.5,5.88
+5,"South","Salinas","RATO",5,"RATO05",7,16,"24",0.51,5.43
+5,"North/Northeast","Vega Baja","CIBU",5,"CIBU10-R",7,30,"24",0.52,6.07
+5,"South","Guayanilla","MLAN",5,"MLAN05",7,16,"24",0.57,6.13
+5,"North/Northeast","San Juan","DOMI",5,"DOMI05",7,18,"24",0.5,5.83
+5,"North/Northeast","Vega Baja","CIBU",5,"CIBU10",7,30,"24",0.55,6.12
+5,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",7,18,"24",0.5,5.83
+6,"West","Isla Desecheo","BOTE",15,"BOTE15",8,27,"24",0.52,6.13
+6,"West","Isla Desecheo","BOTE",20,"BOTE20",8,27,"24",0.57,6.16
+6,"West","Isla Desecheo","CANO",30,"CANO30",8,27,"24",0.51,6.04
+6,"West","Rincon","TRES",5,"TRES05",8,27,"24",0.47,6.29
+6,"West","Rincon","TRES",10,"TRES10",8,27,"24",0.5,6.41
+6,"West","Rincon","TRES",20,"TRES20",8,27,"24",0.52,6.39
+6,"West","Mayaguez","MEXT",20,"MEXT20",8,27,"24",0.57,6.67
+6,"West","Mayaguez","MEXT",10,"MEXT10",8,27,"24",0.5,6.31
+6,"South","Guanica","CORA",10,"CORA10",8,28,"24",0.52,5.7
+6,"South","Guanica","AURO",5,"AURO05",8,28,"24",0.51,5.39
+6,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",9,7,"24",0.5,6.1
+6,"North/Northeast","Fajardo","PALN",20,"PALN20",9,8,"24",0.6,5.89
+6,"North/Northeast","Fajardo","PALT",10,"PALT10",9,7,"24",0.57,6.69
+6,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",9,7,"24",0.52,5.82
+6,"North/Northeast","Fajardo","DIAB",5,"DIAB05",9,8,"24",0.52,6.21
+6,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",9,8,"24",0.46,6.03
+6,"North/Northeast","Fajardo","CABE",5,"CABE05",9,8,"24",0.51,6.01
+6,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",9,8,"24",0.51,5.28
+6,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",9,8,"24",0.5,5.44
+6,"West","Cabo Rojo","TOUR",10,"TOUR10",9,10,"24",0.5,5.9
+6,"West","Cabo Rojo","NEGR",10,"NEGR10",9,10,"24",0.54,5.59
+6,"West","Cabo Rojo","GALL",5,"GALL05",9,10,"24",0.56,5.65
+6,"South","Guayanilla","MLAN",10,"MLAN10",9,12,"24",0.47,5.78
+6,"West","Cabo Rojo","TOUR",20,"TOUR20",9,10,"24",0.46,5.85
+6,"West","Cabo Rojo","TOUR",30,"TOUR30",9,10,"24",0.47,6.17
+6,"West","Cabo Rojo","NEGR",5,"NEGR05",9,10,"24",0.54,5.45
+6,"South","Ponce","CDMU",10,"CDMU10",9,12,"24",0.57,6.06
+6,"West","Mayaguez","RODR",5,"RODR05",9,10,"24",0.5,5.68
+6,"South","Guayanilla","MLAN",20,"MLAN20",9,12,"24",0.6,5.9
+6,"South","Ponce","DERR",20,"DERR20",9,12,"24",0.52,6.11
+6,"South","Salinas","RATO",5,"RATO05",9,12,"24",0.55,5.89
+6,"South","Salinas","CARI",10,"CARI10",9,12,"24",0.51,6.11
+7,"South","Guanica","AURO",5,"AURO05",11,14,"24",0.5,5.33
+7,"South","Guanica","CORA",10,"CORA10",11,14,"24",0.47,5.94
+7,"South","La Parguera","MLUN",10,"MLUN10",11,14,"24",0.56,5.71
+7,"South","La Parguera","EWAL",20,"EWAL20",11,14,"24",0.59,5.86
+7,"South","La Parguera","BOYA",20,"BOYA20",11,14,"24",0.59,5.87
+7,"South","La Parguera","MLUN",10,"MLUN20",11,14,"24",0.56,6.21
+7,"South","Guayanilla","MLAN",5,"MLAN05",11,14,"24",0.49,5.27
+7,"South","Guayanilla","MLAN",10,"MLAN10",11,14,"24",0.51,6.16
+7,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",11,19,"24",0.89,6.16
+7,"North/Northeast","Fajardo","PALT",10,"PALT10",11,19,"24",0.5,6.45
+7,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",11,20,"24",0.63,5.99
+7,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",11,19,"24",0.76,5.68
+7,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",11,19,"24",0.58,6.05
+7,"North/Northeast","Fajardo","CABE",5,"CABE05",11,20,"24",0.47,6.12
+7,"North/Northeast","Fajardo","DIAB",5,"DIAB05",11,20,"24",0.57,6.67
+7,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",11,20,"24",0.59,5.82
+7,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",11,20,"24",0.56,6.06
+7,"North/Northeast","Fajardo","PALN",20,"PALN20",11,20,"24",0.51,6.05
+7,"West","Cabo Rojo","NEGR",5,"NEGR05",12,3,"24",0.62,6.29
+7,"West","Cabo Rojo","TOUR",20,"TOUR20",12,3,"24",0.66,6.29
+7,"West","Cabo Rojo","NEGR",10,"NEGR10",12,3,"24",0.77,6.2
+7,"West","Cabo Rojo","TOUR",10,"TOUR10",12,3,"24",0.65,6.28
+7,"West","Mayaguez","RODR",5,"RODR05",12,3,"24",0.61,6.06
+7,"West","Isla Desecheo","BOTE",15,"BOTE15",1,9,"25",0.76,6.16
+7,"West","Rincon","TRES",10,"TRES10",1,9,"25",0.5,6.3
+7,"West","Cabo Rojo","TOUR",30,"TOUR30",12,3,"24",0.71,6.22
+7,"West","Cabo Rojo","RESU",10,"RESU10",12,3,"24",0.44,6.41
+7,"West","Rincon","TRES",20,"TRES05",1,9,"25",0.46,6.6
+7,"West","Isla Desecheo","CANO",30,"CANO30",1,9,"25",0.66,6.37
+7,"West","Cabo Rojo","GALL",5,"GALL05",12,3,"24",0.74,6.08
+7,"West","Mayaguez","GUAN",20,"GUAN20",12,3,"24",0.65,6.01
+7,"West","Mayaguez","MEXT",20,"MEXT20",1,9,"25",0.61,6.2
+7,"West","Rincon","TRES",20,"TRES20",1,9,"25",0.53,6.16
+7,"West","Isla Desecheo","BOTE",20,"BOTE20",1,9,"25",0.59,6.4
+7,"South","Salinas","CARI",10,"CARI10-R",1,16,"25",0.6,6.06
+7,"South","Salinas","RATO",5,"RATO05",1,16,"25",0.52,6.29
+7,"South","Ponce","CDMU",10,"CDMU10-R",1,16,"25",0.57,6.43
+7,"South","Ponce","CDMU",10,"CDMU10",1,16,"25",0.48,6.38
+7,"South","Salinas","CARI",10,"CARI10",1,16,"25",0.53,5.8
+7,"South","Ponce","DERR",20,"DERR20",1,16,"25",0.56,6.37
+7,"North/Northeast","Vega Baja","CIBU",10,"CIBU05",2,20,"25",0.47,6.36
+7,"North/Northeast","Vega Baja","CIBU",10,"CIBU05-R",2,20,"25",0.67,6.34
+7,"North/Northeast","San Juan","DOMI",5,"DOMI05",2,20,"25",0.7,6.75
+7,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",2,20,"25",0.54,6.69
+8,"West","Isla Desecheo","BOTE",20,"BOTE20",2,21,"25",0.69,6.45
+8,"West","Rincon","TRES",20,"TRES20",2,21,"25",0.58,5.98
+8,"West","Isla Desecheo","CANO",30,"CANO30",2,21,"25",0.5,6.43
+8,"West","Mayaguez","MEXT",10,"MEXT10",2,21,"25",0.54,6.45
+8,"West","Mayaguez","MEXT",20,"MEXT20",2,21,"25",0.5,6.28
+8,"West","Rincon","TRES",10,"TRES10",2,21,"25",0.51,5.9
+8,"West","Rincon","TRES",5,"TRES05",2,21,"25",0.61,5.85
+8,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",3,4,"25",0.63,6.05
+8,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",3,4,"25",0.61,6.39
+8,"North/Northeast","Fajardo","CABE",5,"CABE05",3,4,"25",0.69,6.75
+8,"West","Isla Desecheo","BOTE",15,"BOTE15",2,21,"25",0.73,6.39
+8,"West","Mayaguez","RODR",5,"RODR05",3,10,"25",0.52,6.45
+8,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",3,4,"25",0.65,6.27
+8,"West","Cabo Rojo","NEGR",5,"NEGR05",3,10,"25",0.56,6.05
+8,"West","Cabo Rojo","RESU",10,"RESU10",3,10,"25",0.67,6.24
+8,"West","Cabo Rojo","TOUR",30,"TOUR30",3,10,"25",0.53,6.38
+8,"West","Mayaguez","GUAN",20,"GUAN20",3,10,"25",0.55,6.49
+8,"South","Guayanilla","MLAN",10,"MLAN10",3,6,"25",0.5,6.3
+8,"South","Ponce","DERR",20,"DERR20",3,6,"25",0.55,6.36
+8,"West","Cabo Rojo","NEGR",10,"NEGR10",3,10,"25",0.61,6.16
+8,"West","Cabo Rojo","GALL",5,"GALL05",3,10,"25",0.59,6.04
+8,"West","Cabo Rojo","TOUR",20,"TOUR20",3,10,"25",0.58,6.43
+8,"South","Guayanilla","MLAN",20,"MLAN20",3,6,"25",0.53,6.35
+8,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",3,3,"25",0.56,6.43
+8,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",3,3,"25",0.7,6.32
+8,"North/Northeast","Vega Baja","CIBU",5,"CIBU05-R",4,8,"25",0.55,6.29
+8,"South","Salinas","CARI",10,"CARI10",3,6,"25",0.58,5.99
+8,"South","Guanica","AURO",5,"AURO05-R",3,12,"25",0.46,5.97
+8,"North/Northeast","Fajardo","PALN",20,"PALN20",3,4,"25",0.61,6.55
+8,"South","Ponce","CDMU",10,"CDMU10",3,6,"25",0.59,6.39
+8,"South","La Parguera","BOYA",20,"BOYA20",3,12,"25",0.55,6.43
+8,"South","Guanica","CORA",10,"CORA10-R",3,12,"25",0.69,6.14
+8,"South","Salinas","RATO",5,"RATO05",3,6,"25",0.51,6.13
+8,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",3,3,"25",0.75,6.41
+8,"North/Northeast","Fajardo","DIAB",5,"DIAB05",3,4,"25",0.7,6.65
+8,"North/Northeast","Fajardo","PALT",10,"PALT10",3,3,"25",0.79,6.61
+8,"South","La Parguera","EWAL",20,"EWAL20",3,12,"25",0.75,6.25
+8,"South","La Parguera","MLUN",10,"MLUN10",3,12,"25",0.64,6.8
+8,"South","Guanica","CORA",10,"CORA10",3,12,"25",0.55,6.17
+8,"South","Guanica","AURO",5,"AURO05",3,12,"25",0.61,5.81
+8,"South","La Parguera","EWAL",20,"EWAL20-R",3,12,"25",0.59,6.37
+8,"South","La Parguera","MLUN",5,"MLUN05",3,12,"25",0.62,6.74
+8,"North/Northeast","Vega Baja","CIBU",5,"CIBU05",4,8,"25",0.51,6.36
+1,"West","Cabo Rojo","TOUR",10,"TOUR10",5,24,"23",9.27,5.9
+1,"South","Guayanilla","MLAN",10,"MLAN10",5,22,"23",9.08,5.28
+1,"West","Cabo Rojo","TOUR",20,"TOUR20",5,24,"23",19.42,5.77
+1,"West","Mayaguez","RODR",5,"RODR05",5,24,"23",3.68,6.15
+1,"South","Guayanilla","MLAN",20,"MLAN20",5,22,"23",17.06,5.36
+1,"West","Mayaguez","GUAN",20,"GUAN20",5,24,"23",16.59,5.75
+1,"West","Cabo Rojo","TOUR",30,"TOUR30",5,24,"23",25.35,5.73
+1,"West","Cabo Rojo","NEGR",10,"NEGR10",5,24,"23",16.34,5.96
+1,"West","Cabo Rojo","NEGR",5,"NEGR05",5,24,"23",2.8,6.11
+1,"West","Mayaguez","MEXT",20,"MEXT20",5,24,"23",9.06,6.04
+1,"West","Mayaguez","MEXT",10,"MEXT10",5,24,"23",6.5,6.34
+1,"South","Guanica","AURO",5,"AURO05",5,25,"23",3.69,5.95
+1,"South","Guanica","CORA",10,"CORA10",5,25,"23",9.44,5.78
+1,"South","Guayanilla","MLAN",5,"MLAN05",5,25,"23",5.36,5.47
+1,"South","Salinas","RATO",5,"RATO05-R",6,12,"23",NA,NA
+1,"West","Isla Desecheo","BOTE",15,"BOTE15",6,14,"23",12.68,6.37
+1,"South","La Parguera","BOYA",20,"BOYA20",5,12,"23",21.55,6.58
+1,"West","Rincon","TRES",10,"TRES10",6,15,"23",NA,NA
+1,"West","Rincon","TRES",20,"TRES20",6,15,"23",NA,NA
+1,"West","Rincon","TRES",5,"TRES05",6,15,"23",NA,NA
+1,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",6,28,"23",NA,NA
+1,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",6,27,"23",4.49,5.55
+1,"North/Northeast","Vega Baja","CIBU",10,"CIBU10",6,29,"23",3,7.13
+1,"North/Northeast","Vega Baja","CIBU",10,"CIBU10-R",6,29,"23",3,4
+1,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15-R",6,26,"23",NA,NA
+1,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",6,26,"23",30.3,6.11
+1,"North/Northeast","San Juan","DOMI",5,"DOMI05",6,28,"23",3.87,5.47
+1,"West","Cabo Rojo","RESU",10,"RESU10",5,19,"23",5.7,6.27
+1,"South","La Parguera","MLUN",5,"MLUN05",5,18,"23",3.74,6.13
+1,"West","Cabo Rojo","GALL",5,"GALL05",5,19,"23",6.12,5.69
+1,"South","La Parguera","MLUN",10,"MLUN10",5,18,"23",9.4,6.1
+1,"South","La Parguera","EWAL",20,"EWAL20",5,18,"23",18.5,6.1
+1,"West","Rincon","TRES",10,"TRES10",6,20,"23",13.57,6.12
+1,"West","Rincon","TRES",5,"TRES05",6,20,"23",2.33,5.91
+1,"West","Rincon","TRES",20,"TRES20",6,20,"23",22.89,6.21
+2,"South","La Parguera","MLUN",5,"MLUN05",9,19,"23",3.09,5.89
+2,"South","La Parguera","BOYA",20,"BOYA20",9,19,"23",19.1,6.18
+2,"South","La Parguera","MLUN",10,"MLUN10",9,19,"23",5.64,6.12
+2,"South","La Parguera","EWAL",20,"EWAL20",9,19,"23",17.51,5.73
+2,"South","Salinas","CARI",10,"CARI10",9,21,"23",9.62,6.05
+2,"West","Cabo Rojo","GALL",5,"GALL05",9,20,"23",6.58,5.75
+2,"South","Salinas","RATO",5,"RATO05",9,21,"23",4.37,5.23
+2,"South","Ponce","DERR",20,"DERR20",9,21,"23",17.3,6.2
+2,"West","Cabo Rojo","RESU",10,"RESU10",9,20,"23",13.67,6.4
+2,"West","Cabo Rojo","RESU",10,"RESU10-R",9,20,"23",5.45,6.33
+2,"South","Ponce","CDMU",10,"CDMU10",9,21,"23",7.77,6.64
+2,"West","Cabo Rojo","TOUR",20,"TOUR20",10,5,"23",21.69,6.78
+2,"West","Cabo Rojo","TOUR",10,"TOUR10",10,5,"23",9.51,6.31
+2,"West","Cabo Rojo","TOUR",30,"TOUR30",10,5,"23",27.39,6.36
+2,"South","Guayanilla","MLAN",20,"MLAN20",10,4,"23",18.05,6.04
+2,"South","Guayanilla","MLAN",10,"MLAN10",10,4,"23",8.86,5.41
+2,"South","Guayanilla","MLAN",5,"MLAN05",10,4,"23",4.02,5.05
+2,"South","Guayanilla","MLAN",5,"MLAN05-R",10,4,"23",3.14,5.01
+2,"South","Guanica","CORA",10,"CORA10",10,4,"23",8.99,3.87
+2,"South","Guanica","AURO",5,"AURO05",10,4,"23",3.03,4.87
+2,"North/Northeast","San Juan","DOMI",5,"DOMI05",10,6,"23",4.04,7.02
+2,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20-R",10,13,"23",19.98,5.72
+2,"North/Northeast","Vega Baja","CIBU",10,"CIBU10",10,6,"23",2.01,5.73
+2,"North/Northeast","Vega Baja","CIBU",10,"CIBU10-R",10,6,"23",2.5,6.72
+2,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",10,14,"23",12.03,6.2
+2,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",10,13,"23",9.97,6.06
+2,"West","Mayaguez","RODR",5,"RODR05",10,25,"23",9.86,5.72
+2,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",10,13,"23",4.53,5.82
+2,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",10,13,"23",20.06,5.52
+2,"North/Northeast","Fajardo","CABE",5,"CABE05",10,15,"23",7.44,5.74
+2,"North/Northeast","Fajardo","DIAB",5,"DIAB05",10,15,"23",3.3,5.79
+2,"North/Northeast","Fajardo","PALT",10,"PALT10",10,15,"23",8.1,6.12
+2,"North/Northeast","Fajardo","PALN",20,"PALN20",10,15,"23",NA,NA
+2,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",10,14,"23",15,5.48
+2,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",10,14,"23",35.52,6.15
+2,"West","Isla Desecheo","BOTE",20,"BOTE20",10,23,"23",18.89,6.19
+2,"West","Cabo Rojo","NEGR",5,"NEGR05",10,25,"23",8.76,5.88
+2,"West","Mayaguez","MEXT",10,"MEXT10",10,23,"23",10.96,6.22
+2,"West","Isla Desecheo","CANO",30,"CANO30-R",10,23,"23",29.12,6.3
+2,"West","Isla Desecheo","CANO",30,"CANO30",10,23,"23",26.52,6.22
+2,"West","Isla Desecheo","BOTE",15,"BOTE15",10,23,"23",16.46,6.2
+2,"West","Rincon","TRES",5,"TRES05",10,24,"23",4.9,5.99
+2,"West","Rincon","TRES",10,"TRES10",10,24,"23",10.85,6.15
+2,"West","Rincon","TRES",20,"TRES20",10,24,"23",18.05,6.14
+2,"West","Mayaguez","MEXT",20,"MEXT20",10,24,"23",18.66,6.07
+2,"West","Mayaguez","GUAN",20,"GUAN20",10,25,"23",11.18,6.09
+2,"West","Cabo Rojo","NEGR",10,"NEGR10",10,25,"23",19.01,5.99
+4,"North/Northeast","Fajardo","PALN",20,"PALN20",5,5,"24",13.48,6.16
+6,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",9,7,"24",20.13,6.03
+6,"South","La Parguera","EWAL",20,"EWAL20",8,28,"24",17.03,6.07
+6,"South","La Parguera","MLUN",5,"MLUN05",8,28,"24",5.03,5.4
+6,"South","La Parguera","MLUN",10,"MLUN10",8,28,"24",6.22,6.08
+6,"South","La Parguera","EWAL",20,"EWAL20-R",8,28,"24",17.3,6.11
+6,"South","La Parguera","BOYA",20,"BOYA20",8,28,"24",18.27,6.03
+6,"South","La Parguera","BOYA",20,"BOYA20-R",8,28,"24",18.48,6.09
+6,"West","Mayaguez","GUAN",20,"GUAN20",9,10,"24",12.23,5.78
+6,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",9,16,"24",4.06,6.14
+6,"South","Guayanilla","MLAN",5,"MLAN05-R",9,12,"24",2.16,5.25
+6,"South","Guayanilla","MLAN",5,"MLAN05",9,12,"24",3.13,5.18
+6,"North/Northeast","Vega Baja","CIBU",10,"CIBU05-R",9,16,"24",5.02,5.24
+6,"North/Northeast","Vega Baja","CIBU",10,"CIBU05",9,16,"24",3,5.41
+6,"North/Northeast","San Juan","DOMI",5,"DOMI05",9,16,"24",3.06,5.99
+7,"South","La Parguera","MLUN",5,"MLUN05",11,14,"24",3.71,6.13
+7,"West","Mayaguez","MEXT",10,"MEXT10",1,9,"25",7.11,6.07
+7,"South","Salinas","RATO",5,"RATO05-R",1,16,"25",3.05,6.22
+8,"South","Guayanilla","MLAN",5,"MLAN05",3,6,"25",3.29,6.1
+8,"West","Cabo Rojo","TOUR",10,"TOUR10",3,10,"25",8.61,6.4
+8,"North/Northeast","San Juan","DOMI",5,"DOMI05",4,8,"25",NA,NA
+8,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",4,8,"25",NA,NA
+1,"South","Ponce","DERR",20,"DERR20-R",6,12,"23",16.3,6.47
+1,"South","Ponce","DERR",20,"DERR20",6,12,"23",16.65,6.58
+1,"South","Salinas","CARI",10,"CARI10",6,12,"23",9.14,6.2
+1,"West","Isla Desecheo","BOTE",20,"BOTE20",6,14,"23",19.48,6.31
+1,"South","Salinas","RATO",5,"RATO05",6,12,"23",4.84,6.18
+1,"South","Ponce","CDMU",10,"CDMU10",6,12,"23",7.86,6.71
+1,"North/Northeast","Fajardo","DIAB",5,"DIAB05",6,21,"23",6.7,6.72
+1,"West","Isla Desecheo","CANO",30,"CANO30",6,14,"23",25.51,6.41
+1,"North/Northeast","Fajardo","PALN",20,"PALN20",6,21,"23",12.75,6.45
+1,"North/Northeast","Fajardo","PALT",10,"PALT10",6,21,"23",1.82,7.51
+1,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",6,27,"23",8.72,6.19
+1,"North/Northeast","Fajardo","CABE",5,"CABE05",6,21,"23",5.31,6.52
+1,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",6,27,"23",19.5,6.14
+1,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",6,26,"23",15.24,5.8
+1,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",6,26,"23",8.35,6.1
+3,"West","Cabo Rojo","NEGR",10,"NEGR10",1,23,"24",16.04,6.1
+3,"West","Cabo Rojo","TOUR",10,"TOUR10",1,23,"24",9.55,6.3
+3,"South","Guanica","AURO",5,"AURO05",1,22,"24",4.12,6.2
+3,"South","Guanica","CORA",10,"CORA10",1,22,"24",8.69,6.25
+3,"West","Cabo Rojo","NEGR",5,"NEGR05",1,23,"24",3.08,6.18
+3,"West","Cabo Rojo","TOUR",20,"TOUR20",1,23,"24",14.23,6.29
+3,"West","Cabo Rojo","TOUR",30,"TOUR30",1,23,"24",23.46,6.25
+3,"South","Guayanilla","MLAN",10,"MLAN10-R",1,25,"24",8.89,6.26
+3,"South","Guayanilla","MLAN",10,"MLAN10",1,25,"24",8.84,6.19
+3,"South","Guayanilla","MLAN",5,"MLAN05",1,25,"24",4.56,6.38
+3,"South","La Parguera","MLUN",10,"MLUN10",1,29,"24",5.24,6.31
+3,"South","Guayanilla","MLAN",20,"MLAN20",1,25,"24",15.07,6.21
+3,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",2,1,"24",10.42,6.45
+3,"West","Cabo Rojo","RESU",10,"RESU10",2,14,"24",6.58,6.8
+3,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",1,30,"24",29.18,6.11
+3,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10-R",1,30,"24",9.07,6.08
+3,"South","La Parguera","MLUN",5,"MLUN05",1,29,"24",3.07,6.47
+3,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",2,1,"24",22.23,6.23
+3,"South","La Parguera","BOYA",20,"BOYA20",1,29,"24",18,6.12
+3,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",1,30,"24",9.43,5.91
+3,"North/Northeast","Fajardo","DIAB",5,"DIAB05",1,31,"24",8.5,6.07
+3,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",1,30,"24",14.55,6.3
+3,"North/Northeast","Fajardo","PALT",10,"PALT10",1,31,"24",8.5,6.51
+3,"North/Northeast","Fajardo","CABE",5,"CABE05",1,31,"24",6.01,6.39
+3,"North/Northeast","Fajardo","PALN",20,"PALN20",1,31,"24",16.28,6.22
+3,"South","La Parguera","EWAL",20,"EWAL20",1,29,"24",18.08,6.27
+3,"West","Cabo Rojo","GALL",5,"GALL05",2,14,"24",6.12,6.13
+3,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",2,1,"24",4.49,6
+3,"South","Ponce","DERR",20,"DERR20",2,2,"24",18.23,6.54
+3,"South","Salinas","CARI",10,"CARI10",2,2,"24",9.97,6.44
+3,"South","Salinas","RATO",5,"RATO05",2,2,"24",3.55,6.76
+3,"West","Mayaguez","GUAN",20,"GUAN20",2,16,"24",17.62,6.11
+3,"South","Ponce","CDMU",10,"CDMU10",2,2,"24",7.96,6.58
+3,"West","Mayaguez","RODR",5,"RODR05",2,14,"24",4.08,6.55
+3,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",2,15,"24",2.1,6.63
+3,"West","Mayaguez","MEXT",20,"MEXT20",2,16,"24",16.46,6.3
+3,"West","Cabo Rojo","GALL",5,"GALL05-R",2,14,"24",6.18,6.19
+3,"North/Northeast","San Juan","DOMI",5,"DOMI05",2,15,"24",2.01,6.57
+3,"North/Northeast","Vega Baja","CIBU",10,"CIBU10",2,15,"24",2.95,5.85
+3,"West","Mayaguez","GUAN",20,"GUAN20-R",2,16,"24",17.43,6.21
+3,"West","Rincon","TRES",5,"TRES05",2,21,"24",2.57,6.41
+3,"West","Mayaguez","MEXT",10,"MEXT10",2,16,"24",7.57,6.38
+3,"West","Isla Desecheo","CANO",30,"CANO30",2,21,"24",30.1,6.54
+3,"West","Isla Desecheo","BOTE",20,"BOTE20",2,21,"24",18.14,8.39
+3,"West","Rincon","TRES",20,"TRES20",2,21,"24",19.5,6.45
+3,"West","Rincon","TRES",10,"TRES10",2,21,"24",8.41,6.49
+3,"West","Isla Desecheo","BOTE",15,"BOTE15",2,21,"24",16.92,6.91
+4,"South","Guayanilla","MLAN",10,"MLAN10",4,8,"24",8.5,6.18
+4,"South","Guayanilla","MLAN",5,"MLAN05",4,8,"24",3.59,5.96
+4,"South","Guanica","CORA",10,"CORA10",4,9,"24",16,5.98
+4,"South","Guayanilla","MLAN",20,"MLAN20",4,8,"24",22.02,6.23
+4,"South","La Parguera","BOYA",20,"BOYA20",4,18,"24",17.48,6.16
+4,"South","Guanica","AURO",5,"AURO05",4,9,"24",3.03,5.23
+4,"South","La Parguera","EWAL",20,"EWAL20",4,9,"24",17.88,6.46
+4,"South","Guanica","AURO",5,"AURO05-R",4,9,"24",3.58,5.32
+4,"West","Rincon","TRES",20,"TRES20",4,23,"24",16.05,6.51
+4,"West","Mayaguez","RODR",5,"RODR05",4,10,"24",8.92,6.19
+4,"South","La Parguera","MLUN",10,"MLUN10",4,10,"24",9.92,6.33
+4,"West","Cabo Rojo","RESU",10,"RESU10",4,10,"24",8.41,6.48
+4,"West","Mayaguez","RODR",5,"RODR05-R",4,10,"24",8.99,6.17
+4,"West","Mayaguez","GUAN",20,"GUAN20",4,25,"24",16.55,5.7
+4,"South","La Parguera","MLUN",5,"MLUN05",4,10,"24",2.54,7.19
+4,"West","Cabo Rojo","TOUR",30,"TOUR30",4,25,"24",30.3,6.12
+4,"South","Salinas","CARI",10,"CARI10",4,18,"24",8.46,6.42
+4,"South","Ponce","CDMU",10,"CDMU10",4,18,"24",13.96,6.5
+4,"South","Ponce","DERR",20,"DERR20",4,18,"24",16.22,6.5
+4,"West","Isla Desecheo","CANO",30,"CANO30",4,23,"24",21.1,6.31
+4,"West","Isla Desecheo","BOTE",20,"BOTE20",4,23,"24",18.05,6.3
+4,"West","Isla Desecheo","BOTE",15,"BOTE15",4,23,"24",15.54,6.33
+4,"West","Mayaguez","MEXT",20,"MEXT20",4,25,"24",21.94,6.2
+4,"West","Rincon","TRES",10,"TRES10",4,23,"24",11.58,6.53
+4,"West","Rincon","TRES",5,"TRES05",4,23,"24",3.01,6.5
+4,"West","Mayaguez","MEXT",10,"MEXT10",4,25,"24",7.06,6.15
+4,"West","Cabo Rojo","TOUR",10,"TOUR10",4,25,"24",9.9,6.27
+4,"West","Cabo Rojo","NEGR",5,"NEGR05",4,25,"24",3.81,6.35
+4,"South","Salinas","RATO",5,"RATO05",4,18,"24",4.48,6.07
+4,"North/Northeast","Fajardo","CABE",5,"CABE05",5,5,"24",4.01,6.76
+4,"North/Northeast","Vega Baja","CIBU",5,"CIBU10-R",5,3,"24",8.96,6.27
+4,"North/Northeast","Fajardo","DIAB",5,"DIAB05",5,5,"24",5.45,6.09
+4,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",5,5,"24",4.99,5.99
+4,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",5,3,"24",3.97,6.4
+4,"West","Cabo Rojo","TOUR",20,"TOUR20",4,25,"24",18.94,6.12
+4,"West","Cabo Rojo","NEGR",10,"NEGR10",4,25,"24",8.38,6.33
+4,"West","Cabo Rojo","NEGR",10,"NEGR20",4,25,"24",15.82,6.15
+4,"North/Northeast","San Juan","DOMI",5,"DOMI05",5,3,"24",4.07,6.3
+4,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",5,5,"24",10.52,6.27
+4,"North/Northeast","Fajardo","PALT",10,"PALT10",5,4,"24",5.45,6.44
+4,"North/Northeast","Vega Baja","CIBU",10,"CIBU10",5,3,"24",9.51,6.17
+4,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",5,5,"24",17.09,6.08
+4,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",5,4,"24",14.77,6.15
+4,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",5,4,"24",29.83,5.91
+4,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",5,4,"24",7.91,6.4
+4,"North/Northeast","Fajardo","DIAB",5,"DIAB05-R",5,5,"24",5.5,6.15
+5,"West","Isla Desecheo","CANO",30,"CANO30",6,18,"24",20.5,6.5
+5,"West","Rincon","TRES",20,"TRES05",6,18,"24",1.56,6.29
+5,"South","La Parguera","MLUN",5,"MLUN05-R",6,21,"24",3.22,6.81
+5,"West","Cabo Rojo","GALL",5,"GALL05",6,21,"24",8.41,5.54
+5,"West","Mayaguez","MEXT",10,"MEXT10",6,18,"24",15.2,6.06
+5,"West","Rincon","TRES",10,"TRES20",6,18,"24",15.94,6.34
+5,"West","Rincon","TRES",5,"TRES10",6,18,"24",10.1,6.46
+5,"West","Mayaguez","MEXT",20,"MEXT20",6,18,"24",7.9,6.06
+5,"West","Isla Desecheo","BOTE",20,"BOTE20",6,18,"24",16,6.06
+5,"West","Isla Desecheo","BOTE",15,"BOTE15",6,18,"24",15.04,6.18
+5,"South","La Parguera","MLUN",5,"MLUN05",6,21,"24",2.9,6.7
+5,"West","Cabo Rojo","RESU",10,"RESU10",6,21,"24",9.14,5.51
+5,"West","Cabo Rojo","RESU",10,"RESU10-R",6,21,"24",9.17,5.57
+5,"West","Cabo Rojo","TOUR",30,"TOUR30",6,25,"24",30.26,5.85
+5,"West","Mayaguez","GUAN",20,"GUAN20",6,25,"24",14.09,5.85
+5,"South","Guanica","AURO",5,"AURO05",6,28,"24",3,5.47
+5,"West","Cabo Rojo","TOUR",10,"TOUR10",6,25,"24",10.81,5.95
+5,"West","Cabo Rojo","NEGR",5,"NEGR05-R",6,25,"24",4.51,6.4
+5,"West","Cabo Rojo","NEGR",5,"NEGR05",6,25,"24",4.06,6.43
+5,"South","La Parguera","BOYA",20,"BOYA20",6,28,"24",18.56,5.76
+5,"West","Mayaguez","RODR",5,"RODR05",6,25,"24",6.2,6.07
+5,"West","Cabo Rojo","NEGR",10,"NEGR10",6,25,"24",20.05,5.88
+5,"West","Cabo Rojo","TOUR",20,"TOUR20",6,25,"24",17.74,5.94
+5,"South","Guanica","CORA",10,"CORA10",6,28,"24",7.95,5.23
+5,"South","La Parguera","MLUN",10,"MLUN10",6,28,"24",5.05,6.03
+5,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",7,10,"24",13,5.83
+5,"South","La Parguera","EWAL",20,"EWAL20",6,28,"24",8.1,5.8
+5,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",7,10,"24",28,6.24
+5,"North/Northeast","Fajardo","PALT",10,"PALT10",7,10,"24",8,6.24
+5,"North/Northeast","Fajardo","CABE",5,"CABE05",7,11,"24",4.02,5.94
+5,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",7,10,"24",8,5.65
+5,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",7,11,"24",8,5.8
+5,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",7,11,"24",4,5.88
+5,"South","Salinas","CARI",10,"CARI10",7,16,"24",8.78,6.06
+5,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",7,11,"24",18,6.04
+5,"North/Northeast","Fajardo","DIAB",5,"DIAB05",7,11,"24",4,6.14
+5,"South","Ponce","DERR",20,"DERR20",7,16,"24",17.33,6.13
+5,"North/Northeast","Fajardo","PALN",20,"PALN20",7,11,"24",8,5.81
+5,"South","Guayanilla","MLAN",10,"MLAN10",7,16,"24",8.5,6.11
+5,"South","Ponce","CDMU",10,"CDMU10",7,16,"24",8.51,6.19
+5,"South","Guayanilla","MLAN",20,"MLAN20",7,16,"24",11.45,5.88
+5,"South","Salinas","RATO",5,"RATO05",7,16,"24",4.02,5.43
+5,"North/Northeast","Vega Baja","CIBU",5,"CIBU10-R",7,30,"24",8.41,6.07
+5,"South","Guayanilla","MLAN",5,"MLAN05",7,16,"24",4.1,6.13
+5,"North/Northeast","San Juan","DOMI",5,"DOMI05",7,18,"24",3.74,5.83
+5,"North/Northeast","Vega Baja","CIBU",5,"CIBU10",7,30,"24",8.47,6.12
+5,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",7,18,"24",4.36,5.83
+6,"West","Isla Desecheo","BOTE",15,"BOTE15",8,27,"24",15.57,6.13
+6,"West","Isla Desecheo","BOTE",20,"BOTE20",8,27,"24",17.49,6.16
+6,"West","Isla Desecheo","CANO",30,"CANO30",8,27,"24",26.6,6.04
+6,"West","Rincon","TRES",5,"TRES05",8,27,"24",2.18,6.29
+6,"West","Rincon","TRES",10,"TRES10",8,27,"24",8.74,6.41
+6,"West","Rincon","TRES",20,"TRES20",8,27,"24",17.68,6.39
+6,"West","Mayaguez","MEXT",20,"MEXT20",8,27,"24",12.1,6.67
+6,"West","Mayaguez","MEXT",10,"MEXT10",8,27,"24",5.28,6.31
+6,"South","Guanica","CORA",10,"CORA10",8,28,"24",8.67,5.7
+6,"South","Guanica","AURO",5,"AURO05",8,28,"24",3.47,5.39
+6,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",9,7,"24",13.01,6.1
+6,"North/Northeast","Fajardo","PALN",20,"PALN20",9,8,"24",15.28,5.89
+6,"North/Northeast","Fajardo","PALT",10,"PALT10",9,7,"24",7.04,6.69
+6,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",9,7,"24",5.93,5.82
+6,"North/Northeast","Fajardo","DIAB",5,"DIAB05",9,8,"24",5.48,6.21
+6,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",9,8,"24",20.92,6.03
+6,"North/Northeast","Fajardo","CABE",5,"CABE05",9,8,"24",4.26,6.01
+6,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",9,8,"24",4.33,5.28
+6,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",9,8,"24",3.29,5.44
+6,"West","Cabo Rojo","TOUR",10,"TOUR10",9,10,"24",8.07,5.9
+6,"West","Cabo Rojo","NEGR",10,"NEGR10",9,10,"24",8.35,5.59
+6,"West","Cabo Rojo","GALL",5,"GALL05",9,10,"24",4.34,5.65
+6,"South","Guayanilla","MLAN",10,"MLAN10",9,12,"24",8.25,5.78
+6,"West","Cabo Rojo","TOUR",20,"TOUR20",9,10,"24",18.18,5.85
+6,"West","Cabo Rojo","TOUR",30,"TOUR30",9,10,"24",27.92,6.17
+6,"West","Cabo Rojo","NEGR",5,"NEGR05",9,10,"24",3.93,5.45
+6,"South","Ponce","CDMU",10,"CDMU10",9,12,"24",7.92,6.06
+6,"West","Mayaguez","RODR",5,"RODR05",9,10,"24",4.22,5.68
+6,"South","Guayanilla","MLAN",20,"MLAN20",9,12,"24",14.7,5.9
+6,"South","Ponce","DERR",20,"DERR20",9,12,"24",16.83,6.11
+6,"South","Salinas","RATO",5,"RATO05",9,12,"24",2.82,5.89
+6,"South","Salinas","CARI",10,"CARI10",9,12,"24",8.06,6.11
+7,"South","Guanica","AURO",5,"AURO05",11,14,"24",3.49,5.33
+7,"South","Guanica","CORA",10,"CORA10",11,14,"24",8.09,5.94
+7,"South","La Parguera","MLUN",10,"MLUN10",11,14,"24",9.43,5.71
+7,"South","La Parguera","EWAL",20,"EWAL20",11,14,"24",18.48,5.86
+7,"South","La Parguera","BOYA",20,"BOYA20",11,14,"24",18.12,5.87
+7,"South","La Parguera","MLUN",10,"MLUN20",11,14,"24",9.22,6.21
+7,"South","Guayanilla","MLAN",5,"MLAN05",11,14,"24",3.81,5.27
+7,"South","Guayanilla","MLAN",10,"MLAN10",11,14,"24",8.56,6.16
+7,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",11,19,"24",13.5,6.16
+7,"North/Northeast","Fajardo","PALT",10,"PALT10",11,19,"24",7.81,6.45
+7,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",11,20,"24",4.31,5.99
+7,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",11,19,"24",27.04,5.68
+7,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",11,19,"24",9.23,6.05
+7,"North/Northeast","Fajardo","CABE",5,"CABE05",11,20,"24",4.14,6.12
+7,"North/Northeast","Fajardo","DIAB",5,"DIAB05",11,20,"24",5.03,6.67
+7,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",11,20,"24",18.21,5.82
+7,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",11,20,"24",8.67,6.06
+7,"North/Northeast","Fajardo","PALN",20,"PALN20",11,20,"24",17.17,6.05
+7,"West","Cabo Rojo","NEGR",5,"NEGR05",12,3,"24",4.39,6.29
+7,"West","Cabo Rojo","TOUR",20,"TOUR20",12,3,"24",8.92,6.29
+7,"West","Cabo Rojo","NEGR",10,"NEGR10",12,3,"24",7.74,6.2
+7,"West","Cabo Rojo","TOUR",10,"TOUR10",12,3,"24",7.79,6.28
+7,"West","Mayaguez","RODR",5,"RODR05",12,3,"24",4.95,6.06
+7,"West","Isla Desecheo","BOTE",15,"BOTE15",1,9,"25",14.88,6.16
+7,"West","Rincon","TRES",10,"TRES10",1,9,"25",6.91,6.3
+7,"West","Cabo Rojo","TOUR",30,"TOUR30",12,3,"24",24.08,6.22
+7,"West","Cabo Rojo","RESU",10,"RESU10",12,3,"24",7.11,6.41
+7,"West","Rincon","TRES",20,"TRES05",1,9,"25",3.12,6.6
+7,"West","Isla Desecheo","CANO",30,"CANO30",1,9,"25",26.99,6.37
+7,"West","Cabo Rojo","GALL",5,"GALL05",12,3,"24",2.76,6.08
+7,"West","Mayaguez","GUAN",20,"GUAN20",12,3,"24",9.96,6.01
+7,"West","Mayaguez","MEXT",20,"MEXT20",1,9,"25",13.66,6.2
+7,"West","Rincon","TRES",20,"TRES20",1,9,"25",17.32,6.16
+7,"West","Isla Desecheo","BOTE",20,"BOTE20",1,9,"25",15.22,6.4
+7,"South","Salinas","CARI",10,"CARI10-R",1,16,"25",8.37,6.06
+7,"South","Salinas","RATO",5,"RATO05",1,16,"25",2.93,6.29
+7,"South","Ponce","CDMU",10,"CDMU10-R",1,16,"25",6.18,6.43
+7,"South","Ponce","CDMU",10,"CDMU10",1,16,"25",6.83,6.38
+7,"South","Salinas","CARI",10,"CARI10",1,16,"25",8.11,5.8
+7,"South","Ponce","DERR",20,"DERR20",1,16,"25",18.66,6.37
+7,"North/Northeast","Vega Baja","CIBU",10,"CIBU05",2,20,"25",5.12,6.36
+7,"North/Northeast","Vega Baja","CIBU",10,"CIBU05-R",2,20,"25",4.97,6.34
+7,"North/Northeast","San Juan","DOMI",5,"DOMI05",2,20,"25",4.41,6.75
+7,"North/Northeast","San Juan","DOMI",5,"DOMI05-R",2,20,"25",4.59,6.69
+8,"West","Isla Desecheo","BOTE",20,"BOTE20",2,21,"25",18.1,6.45
+8,"West","Rincon","TRES",20,"TRES20",2,21,"25",18.09,5.98
+8,"West","Isla Desecheo","CANO",30,"CANO30",2,21,"25",27.88,6.43
+8,"West","Mayaguez","MEXT",10,"MEXT10",2,21,"25",8.06,6.45
+8,"West","Mayaguez","MEXT",20,"MEXT20",2,21,"25",17.33,6.28
+8,"West","Rincon","TRES",10,"TRES10",2,21,"25",8.02,5.9
+8,"West","Rincon","TRES",5,"TRES05",2,21,"25",4.05,5.85
+8,"Vieques/Culebra","Isla Culebra","CROS",10,"CROS10",3,4,"25",3.18,6.05
+8,"Vieques/Culebra","Isla Culebra","DAKI",20,"DAKI20",3,4,"25",18.72,6.39
+8,"North/Northeast","Fajardo","CABE",5,"CABE05",3,4,"25",3.2,6.75
+8,"West","Isla Desecheo","BOTE",15,"BOTE15",2,21,"25",13.11,6.39
+8,"West","Mayaguez","RODR",5,"RODR05",3,10,"25",4.37,6.45
+8,"Vieques/Culebra","Isla Culebra","LPEN",5,"LPEN05",3,4,"25",2.9,6.27
+8,"West","Cabo Rojo","NEGR",5,"NEGR05",3,10,"25",3.03,6.05
+8,"West","Cabo Rojo","RESU",10,"RESU10",3,10,"25",8.41,6.24
+8,"West","Cabo Rojo","TOUR",30,"TOUR30",3,10,"25",25.62,6.38
+8,"West","Mayaguez","GUAN",20,"GUAN20",3,10,"25",15.39,6.49
+8,"South","Guayanilla","MLAN",10,"MLAN10",3,6,"25",8.36,6.3
+8,"South","Ponce","DERR",20,"DERR20",3,6,"25",15.18,6.36
+8,"West","Cabo Rojo","NEGR",10,"NEGR10",3,10,"25",8.33,6.16
+8,"West","Cabo Rojo","GALL",5,"GALL05",3,10,"25",3.3,6.04
+8,"West","Cabo Rojo","TOUR",20,"TOUR20",3,10,"25",18.04,6.43
+8,"South","Guayanilla","MLAN",20,"MLAN20",3,6,"25",18.23,6.35
+8,"Vieques/Culebra","Isla Vieques","CANJ",15,"CANJ15",3,3,"25",12.55,6.43
+8,"Vieques/Culebra","Isla Vieques","ESPE",10,"ESPE10",3,3,"25",8.41,6.32
+8,"North/Northeast","Vega Baja","CIBU",5,"CIBU05-R",4,8,"25",3.18,6.29
+8,"South","Salinas","CARI",10,"CARI10",3,6,"25",8.6,5.99
+8,"South","Guanica","AURO",5,"AURO05-R",3,12,"25",2.92,5.97
+8,"North/Northeast","Fajardo","PALN",20,"PALN20",3,4,"25",16.9,6.55
+8,"South","Ponce","CDMU",10,"CDMU10",3,6,"25",8.07,6.39
+8,"South","La Parguera","BOYA",20,"BOYA20",3,12,"25",17.93,6.43
+8,"South","Guanica","CORA",10,"CORA10-R",3,12,"25",8.88,6.14
+8,"South","Salinas","RATO",5,"RATO05",3,6,"25",3.57,6.13
+8,"Vieques/Culebra","Isla Vieques","SECO",30,"SECO30",3,3,"25",28.1,6.41
+8,"North/Northeast","Fajardo","DIAB",5,"DIAB05",3,4,"25",3.22,6.65
+8,"North/Northeast","Fajardo","PALT",10,"PALT10",3,3,"25",8.8,6.61
+8,"South","La Parguera","EWAL",20,"EWAL20",3,12,"25",18.2,6.25
+8,"South","La Parguera","MLUN",10,"MLUN10",3,12,"25",5.02,6.8
+8,"South","Guanica","CORA",10,"CORA10",3,12,"25",8.47,6.17
+8,"South","Guanica","AURO",5,"AURO05",3,12,"25",3.16,5.81
+8,"South","La Parguera","EWAL",20,"EWAL20-R",3,12,"25",17.62,6.37
+8,"South","La Parguera","MLUN",5,"MLUN05",3,12,"25",3.5,6.74
+8,"North/Northeast","Vega Baja","CIBU",5,"CIBU05",4,8,"25",3.12,6.36
