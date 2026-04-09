@@ -64,7 +64,7 @@ data_seacarb=
 
 #merge na removed and seacarb calculated data into one data frame to calculate vertical variability for full dataset with no data points removed
 data_all = rbind(data_seacarb_removed_na,data_seacarb) %>% 
-  mutate(depth=Bottom_Van_Dorn_Depth_m-Surface_Van_Dorn_depth_m) %>% 
+  mutate(depth=Bottom_Van_Dorn_Depth_m-Surface_Van_Dorn_Depth_m) %>% 
   #calculate absolute value of surface-bottom differences divided by site depth
   mutate(temp_difference=abs(Surface_Temp_C-Bottom_Temp_C)/depth)%>% 
   mutate(sal_difference=abs(Surface_sal_g_kg-Bottom_sal_g_kg)/depth)%>% 
@@ -788,6 +788,428 @@ ggsave("Figure_2.jpg",Figure2, width = 13, height = 16, dpi = 300)
 #(E) pH_difference
 #(F) dic_difference
 #(G) ta_difference
+
+#organize data to generate plots
+fig3_sites <- bind_rows(
+  data_all %>%
+    transmute(Sampling_Cycle, Region, Site_Code,
+              Site_Depth = as.character(Depth),
+              Parameter = "Temp",
+              Value = temp_difference),
+  
+  data_all %>%
+    transmute(Sampling_Cycle, Region, Site_Code,
+              Site_Depth = as.character(Depth),
+              Parameter = "Salinity",
+              Value = sal_difference),
+  
+  data_all %>%
+    transmute(Sampling_Cycle, Region, Site_Code,
+              Site_Depth = as.character(Depth),
+              Parameter = "Density",
+              Value = density_difference),
+  
+  data_all %>%
+    transmute(Sampling_Cycle, Region, Site_Code,
+              Site_Depth = as.character(Depth),
+              Parameter = "DO",
+              Value = do_difference),
+  
+  data_all %>%
+    transmute(Sampling_Cycle, Region, Site_Code,
+              Site_Depth = as.character(Depth),
+              Parameter = "pH",
+              Value = pH_difference),
+  
+  data_all %>%
+    transmute(Sampling_Cycle, Region, Site_Code,
+              Site_Depth = as.character(Depth),
+              Parameter = "DIC",
+              Value = dic_difference),
+  
+  data_all %>%
+    transmute(Sampling_Cycle, Region, Site_Code,
+              Site_Depth = as.character(Depth),
+              Parameter = "TA",
+              Value = ta_difference)
+) %>%
+  filter(!is.na(Value)) %>%
+  mutate(
+    Region = factor(Region, levels = c("West", "South", "Vieques/Culebra", "North/Northeast")),
+    Sampling_Cycle = factor(Sampling_Cycle, levels = c(1,2,3,4,5,6,7,8)),
+    Site_Depth = factor(Site_Depth, levels = c("5","10","15","20","30"))
+  )
+
+## grad filtered data
+temp_grad_plot_data <- fig3_sites %>% filter(Parameter == "Temp")
+sal_grad_plot_data  <- fig3_sites %>% filter(Parameter == "Salinity")
+dens_grad_plot_data <- fig3_sites %>% filter(Parameter == "Density")
+do_grad_plot_data   <- fig3_sites %>% filter(Parameter == "DO")
+ph_grad_plot_data   <- fig3_sites %>% filter(Parameter == "pH")
+dic_grad_plot_data  <- fig3_sites %>% filter(Parameter == "DIC")
+ta_grad_plot_data   <- fig3_sites %>% filter(Parameter == "TA")
+
+# Second Quarter NA
+ph_grad_q2_na <- data.frame(
+  Sampling_Cycle = factor(c(2,2,2,2), levels = c(1,2,3,4,5,6,7,8)),
+  Region = factor(c("West", "South", "Vieques/Culebra", "North/Northeast"),
+                  levels = c("West", "South", "Vieques/Culebra", "North/Northeast")),
+  Site_Code = c(NA, NA, NA, NA),
+  Site_Depth = factor(c("5", "10", "15", "20"), levels = c("5","10","15","20","30")),
+  Parameter = c("pH","pH","pH","pH"),
+  Value = c(NA, NA, NA, NA)
+)
+ph_grad_plot_data_all <- rbind(ph_grad_plot_data, ph_grad_q2_na)
+
+ta_grad_q2_na <- data.frame(
+  Sampling_Cycle = factor(c(2,2,2,2), levels = c(1,2,3,4,5,6,7,8)),
+  Region = factor(c("West", "South", "Vieques/Culebra", "North/Northeast"),
+                  levels = c("West", "South", "Vieques/Culebra", "North/Northeast")),
+  Site_Code = c(NA, NA, NA, NA),
+  Site_Depth = factor(c("5", "10", "15", "20"), levels = c("5","10","15","20","30")),
+  Parameter = c("TA","TA","TA","TA"),
+  Value = c(NA, NA, NA, NA)
+)
+ta_grad_plot_data_all <- rbind(ta_grad_plot_data, ta_grad_q2_na)
+
+#generate plots
+
+temp_grad_plot=
+  ggplot(
+    temp_grad_plot_data,
+    aes(x = Sampling_Cycle, y = Value)
+  ) +
+  geom_vline(xintercept = seq(1.5, 7.5, by = 1), color = "grey85", linewidth = 0.4) +
+  geom_violin(fill = "white", color = "black", alpha = 1, trim = FALSE, linewidth = 0.35, na.rm = TRUE) +
+  geom_boxplot(fill = "white", color = "black", width = 0.17, outlier.shape = NA, alpha = 1, linewidth = 0.65, na.rm = TRUE) +
+  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),
+             size = 3.0, stroke = 1.0,
+             position = position_jitter(width = 0.05, height = 0), na.rm = TRUE) +
+  scale_color_manual(values = region_colors, name = "Region") +
+  scale_fill_manual(values = region_colors, guide = "none") +
+  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
+  scale_alpha_manual(values = depth_alpha, guide = "none") +
+  scale_x_discrete(labels = c(
+    "1" = "May-June 2023", "2" = "Sept-Oct 2023", "3" = "Jan-Feb 2024",
+    "4" = "April-May 2024", "5" = "June-July 2024", "6" = "Aug-Sept 2024",
+    "7" = "Nov-Feb 2024", "8" = "Feb-April 2025"
+  )) +
+  guides(color = guide_legend(order = 1, override.aes = list(shape = 22, fill = unname(region_colors), alpha = 1,
+                                                             size = 5, stroke = 1)),
+         shape = guide_legend(order = 2, override.aes = list(color = "grey35", fill = "white",
+                                                             alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),
+                                                             size = 5, stroke = 1))) +
+  labs(title = expression(bold("(A)  " * Delta * "Temperature / depth (" * degree * "C)")),
+       x = NULL,
+       y = NULL
+  )+
+  theme_tufte() + theme(
+    text = element_text(size = 14, family = "sans", color = "black"),
+    plot.title = element_text(face = "bold", hjust = 0, color = "black"),
+    plot.subtitle = element_text(face = "bold", hjust = 0, color = "black", size = 14),
+    axis.title = element_text(face = "bold", color = "black"),
+    axis.text.x = element_text(color = "black"),
+    axis.text.y = element_text(color = "black"),
+    legend.position = "bottom",
+    legend.text = element_text(color = "black"),
+    legend.title = element_text(color = "black"),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.background = element_rect(fill = "white", color = NA),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_blank()
+  )
+temp_grad_plot
+
+
+sal_grad_plot=
+  ggplot(
+    sal_grad_plot_data,
+    aes(x = Sampling_Cycle, y = Value)
+  ) +
+  geom_vline(xintercept = seq(1.5, 7.5, by = 1), color = "grey85", linewidth = 0.4) +
+  geom_violin(fill = "white", color = "black", alpha = 1, trim = FALSE, linewidth = 0.35, na.rm = TRUE) +
+  geom_boxplot(fill = "white", color = "black", width = 0.17, outlier.shape = NA, alpha = 1, linewidth = 0.65, na.rm = TRUE) +
+  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),
+             size = 3.0, stroke = 1.0,
+             position = position_jitter(width = 0.05, height = 0), na.rm = TRUE) +
+  scale_color_manual(values = region_colors, name = "Region") +
+  scale_fill_manual(values = region_colors, guide = "none") +
+  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
+  scale_alpha_manual(values = depth_alpha, guide = "none") +
+  scale_x_discrete(labels = c(
+    "1" = "May-June 2023", "2" = "Sept-Oct 2023", "3" = "Jan-Feb 2024",
+    "4" = "April-May 2024", "5" = "June-July 2024", "6" = "Aug-Sept 2024",
+    "7" = "Nov-Feb 2024", "8" = "Feb-April 2025"
+  )) +
+  guides(color = guide_legend(order = 1, override.aes = list(shape = 22, fill = unname(region_colors), alpha = 1,
+                                                             size = 5, stroke = 1)),
+         shape = guide_legend(order = 2, override.aes = list(color = "grey35", fill = "white",
+                                                             alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),
+                                                             size = 5, stroke = 1))) +
+  labs(title = expression(bold("(B)  " * Delta * "Salinity / depth (psu)")),
+       x = NULL,
+       y = NULL
+  )+
+  theme_tufte() + theme(
+    text = element_text(size = 14, family = "sans", color = "black"),
+    plot.title = element_text(face = "bold", hjust = 0, color = "black"),
+    plot.subtitle = element_text(face = "bold", hjust = 0, color = "black", size = 14),
+    axis.title = element_text(face = "bold", color = "black"),
+    axis.text.x = element_text(color = "black"),
+    axis.text.y = element_text(color = "black"),
+    legend.position = "bottom",
+    legend.text = element_text(color = "black"),
+    legend.title = element_text(color = "black"),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.background = element_rect(fill = "white", color = NA),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_blank()
+  )
+sal_grad_plot
+
+
+dens_grad_plot=
+  ggplot(
+    dens_grad_plot_data,
+    aes(x = Sampling_Cycle, y = Value)
+  ) +
+  geom_vline(xintercept = seq(1.5, 7.5, by = 1), color = "grey85", linewidth = 0.4) +
+  geom_violin(fill = "white", color = "black", alpha = 1, trim = FALSE, linewidth = 0.35, na.rm = TRUE) +
+  geom_boxplot(fill = "white", color = "black", width = 0.17, outlier.shape = NA, alpha = 1, linewidth = 0.65, na.rm = TRUE) +
+  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),
+             size = 3.0, stroke = 1.0,
+             position = position_jitter(width = 0.05, height = 0), na.rm = TRUE) +
+  scale_color_manual(values = region_colors, name = "Region") +
+  scale_fill_manual(values = region_colors, guide = "none") +
+  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
+  scale_alpha_manual(values = depth_alpha, guide = "none") +
+  scale_x_discrete(labels = c(
+    "1" = "May-June 2023", "2" = "Sept-Oct 2023", "3" = "Jan-Feb 2024",
+    "4" = "April-May 2024", "5" = "June-July 2024", "6" = "Aug-Sept 2024",
+    "7" = "Nov-Feb 2024", "8" = "Feb-April 2025"
+  )) +
+  guides(color = guide_legend(order = 1, override.aes = list(shape = 22, fill = unname(region_colors), alpha = 1,
+                                                             size = 5, stroke = 1)),
+         shape = guide_legend(order = 2, override.aes = list(color = "grey35", fill = "white",
+                                                             alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),
+                                                             size = 5, stroke = 1))) +
+  labs(title = expression(bold("(C)  " * Delta * "Density / depth (kg m"^{-3} * ")")),
+       x = NULL,
+       y = NULL
+  )+
+  theme_tufte() + theme(
+    text = element_text(size = 14, family = "sans", color = "black"),
+    plot.title = element_text(face = "bold", hjust = 0, color = "black"),
+    plot.subtitle = element_text(face = "bold", hjust = 0, color = "black", size = 14),
+    axis.title = element_text(face = "bold", color = "black"),
+    axis.text.x = element_text(color = "black"),
+    axis.text.y = element_text(color = "black"),
+    legend.position = "bottom",
+    legend.text = element_text(color = "black"),
+    legend.title = element_text(color = "black"),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.background = element_rect(fill = "white", color = NA),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_blank()
+  )
+dens_grad_plot
+
+do_grad_plot=
+  ggplot(
+    do_grad_plot_data,
+    aes(x = Sampling_Cycle, y = Value)
+  ) +
+  geom_vline(xintercept = seq(1.5, 7.5, by = 1), color = "grey85", linewidth = 0.4) +
+  geom_violin(fill = "white", color = "black", alpha = 1, trim = FALSE, linewidth = 0.35, na.rm = TRUE) +
+  geom_boxplot(fill = "white", color = "black", width = 0.17, outlier.shape = NA, alpha = 1, linewidth = 0.65, na.rm = TRUE) +
+  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),
+             size = 3.0, stroke = 1.0,
+             position = position_jitter(width = 0.05, height = 0), na.rm = TRUE) +
+  scale_color_manual(values = region_colors, name = "Region") +
+  scale_fill_manual(values = region_colors, guide = "none") +
+  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
+  scale_alpha_manual(values = depth_alpha, guide = "none") +
+  scale_x_discrete(labels = c(
+    "1" = "May-June 2023", "2" = "Sept-Oct 2023", "3" = "Jan-Feb 2024",
+    "4" = "April-May 2024", "5" = "June-July 2024", "6" = "Aug-Sept 2024",
+    "7" = "Nov-Feb 2024", "8" = "Feb-April 2025"
+  )) +
+  guides(color = guide_legend(order = 1, override.aes = list(shape = 22, fill = unname(region_colors), alpha = 1,
+                                                             size = 5, stroke = 1)),
+         shape = guide_legend(order = 2, override.aes = list(color = "grey35", fill = "white",
+                                                             alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),
+                                                             size = 5, stroke = 1))) +
+  labs(title = expression(bold("(D)  " * Delta * "DO / depth (mg " * L^{-1} * ")")),
+       x = NULL,
+       y = NULL
+  )+
+  theme_tufte() + theme(
+    text = element_text(size = 14, family = "sans", color = "black"),
+    plot.title = element_text(face = "bold", hjust = 0, color = "black"),
+    plot.subtitle = element_text(face = "bold", hjust = 0, color = "black", size = 14),
+    axis.title = element_text(face = "bold", color = "black"),
+    axis.text.x = element_text(color = "black"),
+    axis.text.y = element_text(color = "black"),
+    legend.position = "bottom",
+    legend.text = element_text(color = "black"),
+    legend.title = element_text(color = "black"),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.background = element_rect(fill = "white", color = NA),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_blank()
+  )
+do_grad_plot
+
+ph_grad_plot=
+  ggplot(
+    ph_grad_plot_data_all,
+    aes(x = Sampling_Cycle, y = Value)
+  ) +
+  geom_vline(xintercept = seq(1.5, 7.5, by = 1), color = "grey85", linewidth = 0.4) +
+  geom_violin(fill = "white", color = "black", alpha = 1, trim = FALSE, linewidth = 0.35, na.rm = TRUE) +
+  geom_boxplot(fill = "white", color = "black", width = 0.17, outlier.shape = NA, alpha = 1, linewidth = 0.65, na.rm = TRUE) +
+  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),
+             size = 3.0, stroke = 1.0,
+             position = position_jitter(width = 0.05, height = 0), na.rm = TRUE) +
+  scale_color_manual(values = region_colors, name = "Region") +
+  scale_fill_manual(values = region_colors, guide = "none") +
+  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
+  scale_alpha_manual(values = depth_alpha, guide = "none") +
+  scale_x_discrete(labels = c(
+    "1" = "May-June 2023", "2" = "Sept-Oct 2023", "3" = "Jan-Feb 2024",
+    "4" = "April-May 2024", "5" = "June-July 2024", "6" = "Aug-Sept 2024",
+    "7" = "Nov-Feb 2024", "8" = "Feb-April 2025"
+  )) +
+  guides(color = guide_legend(order = 1, override.aes = list(shape = 22, fill = unname(region_colors), alpha = 1,
+                                                             size = 5, stroke = 1)),
+         shape = guide_legend(order = 2, override.aes = list(color = "grey35", fill = "white",
+                                                             alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),
+                                                             size = 5, stroke = 1))) +
+  labs(title = expression(bold("(E)  " * Delta * (pH[T])/depth)),
+       x = NULL,
+       y = NULL
+  )+
+  theme_tufte() + theme(
+    text = element_text(size = 14, family = "sans", color = "black"),
+    plot.title = element_text(face = "bold", hjust = 0, color = "black"),
+    plot.subtitle = element_text(face = "bold", hjust = 0, color = "black", size = 14),
+    axis.title = element_text(face = "bold", color = "black"),
+    axis.text.x = element_text(color = "black"),
+    axis.text.y = element_text(color = "black"),
+    legend.position = "bottom",
+    legend.text = element_text(color = "black"),
+    legend.title = element_text(color = "black"),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.background = element_rect(fill = "white", color = NA),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_blank()
+  )
+ph_grad_plot
+
+dic_grad_plot=
+  ggplot(
+    dic_grad_plot_data,
+    aes(x = Sampling_Cycle, y = Value)
+  ) +
+  geom_vline(xintercept = seq(1.5, 7.5, by = 1), color = "grey85", linewidth = 0.4) +
+  geom_violin(fill = "white", color = "black", alpha = 1, trim = FALSE, linewidth = 0.35, na.rm = TRUE) +
+  geom_boxplot(fill = "white", color = "black", width = 0.17, outlier.shape = NA, alpha = 1, linewidth = 0.65, na.rm = TRUE) +
+  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),
+             size = 3.0, stroke = 1.0,
+             position = position_jitter(width = 0.05, height = 0), na.rm = TRUE) +
+  scale_color_manual(values = region_colors, name = "Region") +
+  scale_fill_manual(values = region_colors, guide = "none") +
+  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
+  scale_alpha_manual(values = depth_alpha, guide = "none") +
+  scale_x_discrete(labels = c(
+    "1" = "May-June 2023", "2" = "Sept-Oct 2023", "3" = "Jan-Feb 2024",
+    "4" = "April-May 2024", "5" = "June-July 2024", "6" = "Aug-Sept 2024",
+    "7" = "Nov-Feb 2024", "8" = "Feb-April 2025"
+  )) +
+  guides(color = guide_legend(order = 1, override.aes = list(shape = 22, fill = unname(region_colors), alpha = 1,
+                                                             size = 5, stroke = 1)),
+         shape = guide_legend(order = 2, override.aes = list(color = "grey35", fill = "white",
+                                                             alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),
+                                                             size = 5, stroke = 1))) +
+  labs(title = expression(bold("(F)  " * Delta * "DIC / depth (" * mu * "mol kg"^{-1} * ")")),
+       x = NULL,
+       y = NULL
+  )+
+  theme_tufte() + theme(
+    text = element_text(size = 14, family = "sans", color = "black"),
+    plot.title = element_text(face = "bold", hjust = 0, color = "black"),
+    plot.subtitle = element_text(face = "bold", hjust = 0, color = "black", size = 14),
+    axis.title = element_text(face = "bold", color = "black"),
+    axis.text.x = element_text(color = "black"),
+    axis.text.y = element_text(color = "black"),
+    legend.position = "bottom",
+    legend.text = element_text(color = "black"),
+    legend.title = element_text(color = "black"),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.background = element_rect(fill = "white", color = NA),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_blank()
+  )
+dic_grad_plot
+
+ta_grad_plot=
+  ggplot(
+    ta_grad_plot_data_all,
+    aes(x = Sampling_Cycle, y = Value)
+  ) +
+  geom_vline(xintercept = seq(1.5, 7.5, by = 1), color = "grey85", linewidth = 0.4) +
+  geom_violin(fill = "white", color = "black", alpha = 1, trim = FALSE, linewidth = 0.35, na.rm = TRUE) +
+  geom_boxplot(fill = "white", color = "black", width = 0.17, outlier.shape = NA, alpha = 1, linewidth = 0.65, na.rm = TRUE) +
+  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),
+             size = 3.0, stroke = 1.0,
+             position = position_jitter(width = 0.05, height = 0), na.rm = TRUE) +
+  scale_color_manual(values = region_colors, name = "Region") +
+  scale_fill_manual(values = region_colors, guide = "none") +
+  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
+  scale_alpha_manual(values = depth_alpha, guide = "none") +
+  scale_x_discrete(labels = c(
+    "1" = "May-June 2023", "2" = "Sept-Oct 2023", "3" = "Jan-Feb 2024",
+    "4" = "April-May 2024", "5" = "June-July 2024", "6" = "Aug-Sept 2024",
+    "7" = "Nov-Feb 2024", "8" = "Feb-April 2025"
+  )) +
+  guides(color = guide_legend(order = 1, override.aes = list(shape = 22, fill = unname(region_colors), alpha = 1,
+                                                             size = 5, stroke = 1)),
+         shape = guide_legend(order = 2, override.aes = list(color = "grey35", fill = "white",
+                                                             alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),
+                                                             size = 5, stroke = 1))) +
+  labs(title = expression(bold("(G)  " * Delta * "TA / depth (" * mu * "mol kg"^{-1} * ")")),
+       x = NULL,
+       y = NULL
+  )+
+  theme_tufte() + theme(
+    text = element_text(size = 14, family = "sans", color = "black"),
+    plot.title = element_text(face = "bold", hjust = 0, color = "black"),
+    plot.subtitle = element_text(face = "bold", hjust = 0, color = "black", size = 14),
+    axis.title = element_text(face = "bold", color = "black"),
+    axis.text.x = element_text(color = "black"),
+    axis.text.y = element_text(color = "black"),
+    legend.position = "bottom",
+    legend.text = element_text(color = "black"),
+    legend.title = element_text(color = "black"),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.background = element_rect(fill = "white", color = NA),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_blank()
+  )
+ta_grad_plot
+
+
+Figure_3 <- (temp_grad_plot /sal_grad_plot /dens_grad_plot /do_grad_plot /ph_grad_plot /dic_grad_plot /ta_grad_plot) +plot_layout(guides = "collect") &
+  theme(legend.position = "bottom")
+
+ggsave("Figure_3.jpg",Figure_3,width = 12,height = 18,dpi = 300)
 
 
 ####Figure 4: Plot the distribution (points, box plot, violin colored by region) for the gradients for each parameter T, S, DO, pH, DIC, TA vs density gradients####
