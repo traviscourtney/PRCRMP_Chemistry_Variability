@@ -1221,3 +1221,326 @@ ggsave("Figure_3.jpg",Figure_3,width = 12,height = 18,dpi = 300)
 #(D) density_difference vs pH_difference
 #(E) density_difference vs dic_difference
 #(F) density_difference vs ta_difference
+
+
+####Figure 4: Scatter plots of parameter gradients vs density gradients####
+
+# organize data to generate plots 
+fig4_sites <- bind_rows(
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      x = density_difference,
+      y = temp_difference,
+      Parameter = "Temp"
+    ),
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      x = density_difference,
+      y = sal_difference,
+      Parameter = "Salinity"
+    ),
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      x = density_difference,
+      y = do_difference,
+      Parameter = "DO"
+    ),
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      x = density_difference,
+      y = pH_difference,
+      Parameter = "pH"
+    ),
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      x = density_difference,
+      y = dic_difference,
+      Parameter = "DIC"
+    ),
+  data_all %>%
+    transmute(
+      Sampling_Cycle,
+      Region,
+      Site_Code,
+      Site_Depth = as.character(Depth),
+      x = density_difference,
+      y = ta_difference,
+      Parameter = "TA"
+    )
+) %>%
+  filter(!is.na(x), !is.na(y)) %>%
+  mutate(
+    Region = factor(Region, levels = c("West", "South", "Vieques/Culebra", "North/Northeast")),
+    Sampling_Cycle = factor(Sampling_Cycle, levels = c(1, 2, 3, 4, 5, 6, 7, 8)),
+    Site_Depth = factor(Site_Depth, levels = c("5", "10", "15", "20", "30"))
+  )
+
+temp_vs_dens_plot_data <- fig4_sites %>% filter(Parameter == "Temp")
+sal_vs_dens_plot_data  <- fig4_sites %>% filter(Parameter == "Salinity")
+do_vs_dens_plot_data   <- fig4_sites %>% filter(Parameter == "DO")
+ph_vs_dens_plot_data   <- fig4_sites %>% filter(Parameter == "pH")
+dic_vs_dens_plot_data  <- fig4_sites %>% filter(Parameter == "DIC")
+ta_vs_dens_plot_data   <- fig4_sites %>% filter(Parameter == "TA")
+
+#generate plots
+
+temp_vs_dens_plot=
+  ggplot(
+    temp_vs_dens_plot_data,
+    aes(x = x, y = y)
+  ) +
+  geom_vline(xintercept = 0, color = "grey85", linewidth = 0.4) +
+  geom_hline(yintercept = 0, color = "grey85", linewidth = 0.4) +
+  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),
+             size = 3.0, stroke = 1.0, na.rm = TRUE) +
+  geom_smooth(method = "lm", se = FALSE, color = "black", linewidth = 0.6, na.rm = TRUE) +
+  scale_color_manual(values = region_colors, name = "Region") +
+  scale_fill_manual(values = region_colors, guide = "none") +
+  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
+  scale_alpha_manual(values = depth_alpha, guide = "none") +
+  labs(
+    title = expression(bold("(A)  " * Delta * "Temperature (" * degree * "C) vs " *
+             Delta  * "Density (kg m"^{-3} * ")")
+    ),
+    x = NULL,
+    y = NULL
+  ) +
+  theme_tufte() + theme(
+    text = element_text(size = 14, family = "sans", color = "black"),
+    plot.title = element_text(face = "bold", hjust = 0, color = "black"),
+    axis.title = element_text(face = "bold", color = "black"),
+    axis.text.x = element_text(color = "black"),
+    axis.text.y = element_text(color = "black"),
+    legend.position = "bottom",
+    legend.text = element_text(color = "black"),
+    legend.title = element_text(color = "black"),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.background = element_rect(fill = "white", color = NA),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_blank()
+  )
+temp_vs_dens_plot
+
+
+
+sal_vs_dens_plot=
+  ggplot(
+    sal_vs_dens_plot_data,
+    aes(x = x, y = y)
+  ) +
+  geom_vline(xintercept = 0, color = "grey85", linewidth = 0.4) +
+  geom_hline(yintercept = 0, color = "grey85", linewidth = 0.4) +
+  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),
+             size = 3.0, stroke = 1.0, na.rm = TRUE) +
+  geom_smooth(method = "lm", se = FALSE, color = "black", linewidth = 0.6, na.rm = TRUE) +
+  scale_color_manual(values = region_colors, name = "Region") +
+  scale_fill_manual(values = region_colors, guide = "none") +
+  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
+  scale_alpha_manual(values = depth_alpha, guide = "none") +
+  labs(
+    title = expression(bold("(B)  " * Delta * "Salinity (psu)  vs  " *
+             Delta * "Density (kg m"^{-3} * ")")),
+    
+    x = NULL,
+    y = NULL
+  ) +
+  theme_tufte() + theme(
+    text = element_text(size = 14, family = "sans", color = "black"),
+    plot.title = element_text(face = "bold", hjust = 0, color = "black"),
+    axis.title = element_text(face = "bold", color = "black"),
+    axis.text.x = element_text(color = "black"),
+    axis.text.y = element_text(color = "black"),
+    legend.position = "bottom",
+    legend.text = element_text(color = "black"),
+    legend.title = element_text(color = "black"),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.background = element_rect(fill = "white", color = NA),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_blank()
+  )
+sal_vs_dens_plot
+
+
+do_vs_dens_plot=
+  ggplot(
+    do_vs_dens_plot_data,
+    aes(x = x, y = y)
+  ) +
+  geom_vline(xintercept = 0, color = "grey85", linewidth = 0.4) +
+  geom_hline(yintercept = 0, color = "grey85", linewidth = 0.4) +
+  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),
+             size = 3.0, stroke = 1.0, na.rm = TRUE) +
+  geom_smooth(method = "lm", se = FALSE, color = "black", linewidth = 0.6, na.rm = TRUE) +
+  scale_color_manual(values = region_colors, name = "Region") +
+  scale_fill_manual(values = region_colors, guide = "none") +
+  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
+  scale_alpha_manual(values = depth_alpha, guide = "none") +
+  labs(
+    title = expression(bold("(C)  " * Delta * "DO (mg " * L^{-1} * ")  vs  " *
+             Delta * "Density (kg m"^{-3} * ")")
+    ),
+    x = NULL,
+    y = NULL
+  ) +
+  theme_tufte() + theme(
+    text = element_text(size = 14, family = "sans", color = "black"),
+    plot.title = element_text(face = "bold", hjust = 0, color = "black"),
+    axis.title = element_text(face = "bold", color = "black"),
+    axis.text.x = element_text(color = "black"),
+    axis.text.y = element_text(color = "black"),
+    legend.position = "bottom",
+    legend.text = element_text(color = "black"),
+    legend.title = element_text(color = "black"),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.background = element_rect(fill = "white", color = NA),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_blank()
+  )
+do_vs_dens_plot
+
+
+ph_vs_dens_plot=
+  ggplot(
+    ph_vs_dens_plot_data,
+    aes(x = x, y = y)
+  ) +
+  geom_vline(xintercept = 0, color = "grey85", linewidth = 0.4) +
+  geom_hline(yintercept = 0, color = "grey85", linewidth = 0.4) +
+  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),
+             size = 3.0, stroke = 1.0, na.rm = TRUE) +
+  geom_smooth(method = "lm", se = FALSE, color = "black", linewidth = 0.6, na.rm = TRUE) +
+  scale_color_manual(values = region_colors, name = "Region") +
+  scale_fill_manual(values = region_colors, guide = "none") +
+  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
+  scale_alpha_manual(values = depth_alpha, guide = "none") +
+  labs(title = expression(
+      bold("(D)  " * Delta * pH[T] ~ "vs" ~
+             Delta * "Density (kg m"^{-3} * ")")),
+    x = NULL,
+    y = NULL
+  ) +
+  theme_tufte() + theme(
+    text = element_text(size = 14, family = "sans", color = "black"),
+    plot.title = element_text(face = "bold", hjust = 0, color = "black"),
+    axis.title = element_text(face = "bold", color = "black"),
+    axis.text.x = element_text(color = "black"),
+    axis.text.y = element_text(color = "black"),
+    legend.position = "bottom",
+    legend.text = element_text(color = "black"),
+    legend.title = element_text(color = "black"),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.background = element_rect(fill = "white", color = NA),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_blank()
+  )
+ph_vs_dens_plot
+
+
+dic_vs_dens_plot=
+  ggplot(
+    dic_vs_dens_plot_data,
+    aes(x = x, y = y)
+  ) +
+  geom_vline(xintercept = 0, color = "grey85", linewidth = 0.4) +
+  geom_hline(yintercept = 0, color = "grey85", linewidth = 0.4) +
+  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),
+             size = 3.0, stroke = 1.0, na.rm = TRUE) +
+  geom_smooth(method = "lm", se = FALSE, color = "black", linewidth = 0.6, na.rm = TRUE) +
+  scale_color_manual(values = region_colors, name = "Region") +
+  scale_fill_manual(values = region_colors, guide = "none") +
+  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
+  scale_alpha_manual(values = depth_alpha, guide = "none") +
+  labs(
+    title = expression(bold("(E)  " * Delta * "DIC (" * mu * "mol kg"^{-1} * ")  vs  " *
+                              Delta * "Density (kg m"^{-3} * ")")),
+    x = NULL,
+    y = NULL
+  ) +
+  theme_tufte() + theme(
+    text = element_text(size = 14, family = "sans", color = "black"),
+    plot.title = element_text(face = "bold", hjust = 0, color = "black"),
+    axis.title = element_text(face = "bold", color = "black"),
+    axis.text.x = element_text(color = "black"),
+    axis.text.y = element_text(color = "black"),
+    legend.position = "bottom",
+    legend.text = element_text(color = "black"),
+    legend.title = element_text(color = "black"),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.background = element_rect(fill = "white", color = NA),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_blank()
+  )
+dic_vs_dens_plot
+
+
+ta_vs_dens_plot=
+  ggplot(
+    ta_vs_dens_plot_data,
+    aes(x = x, y = y)
+  ) +
+  geom_vline(xintercept = 0, color = "grey85", linewidth = 0.4) +
+  geom_hline(yintercept = 0, color = "grey85", linewidth = 0.4) +
+  geom_point(aes(color = Region, fill = Region, shape = Site_Depth, alpha = Site_Depth),
+             size = 3.0, stroke = 1.0, na.rm = TRUE) +
+  geom_smooth(method = "lm", se = FALSE, color = "black", linewidth = 0.6, na.rm = TRUE) +
+  scale_color_manual(values = region_colors, name = "Region") +
+  scale_fill_manual(values = region_colors, guide = "none") +
+  scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
+  scale_alpha_manual(values = depth_alpha, guide = "none") +
+  labs(
+    title = expression(
+      bold("(F)  " * Delta * "TA (" * mu * "mol kg"^{-1} * ")  vs  " *
+             Delta * "Density (kg m"^{-3} * ")")),
+    x = NULL,
+    y = NULL
+  ) +
+  theme_tufte() + theme(
+    text = element_text(size = 14, family = "sans", color = "black"),
+    plot.title = element_text(face = "bold", hjust = 0, color = "black"),
+    axis.title = element_text(face = "bold", color = "black"),
+    axis.text.x = element_text(color = "black"),
+    axis.text.y = element_text(color = "black"),
+    legend.position = "bottom",
+    legend.text = element_text(color = "black"),
+    legend.title = element_text(color = "black"),
+    panel.background = element_rect(fill = "white", color = NA),
+    plot.background = element_rect(fill = "white", color = NA),
+    legend.background = element_rect(fill = "white", color = NA),
+    panel.grid.major.x = element_blank(),
+    panel.grid.major.y = element_blank()
+  )
+ta_vs_dens_plot
+
+
+
+Figure4 <- temp_vs_dens_plot / sal_vs_dens_plot /do_vs_dens_plot / ph_vs_dens_plot /dic_vs_dens_plot /ta_vs_dens_plot +plot_layout(guides = "collect") &
+  theme(legend.position = "bottom")
+
+ggsave("Figure_4.jpg", Figure4, width = 13, height = 15, dpi = 300)
+
+
