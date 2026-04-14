@@ -12,6 +12,7 @@ library(ggspatial)
 library(reshape2)
 library(forstringr)
 library(patchwork)
+library(psych)
 
 #####Import Data, Mutate columns for consistent regions, and Calculate Surface - Bottom (T, S, rho, DO, pH, TA, DIC)####
 
@@ -780,15 +781,6 @@ ggsave("Figure_2.jpg",Figure2, width = 13, height = 16, dpi = 300)
 
 ####Figure 3: Plot the distribution (points, box plot, violin colored by region) for the depth gradients for each parameter T, S, density, DO, pH, DIC, TA####
 
-#These have already been calculated in the above mutate argument. They just need to be plotted using similar format as Figure 2 where the units of the y-axis are now abs(delta_Parameter)/depth to show how the mean and range of values compare to zero.
-#(A) temp_difference
-#(B) sal_difference
-#(C) density_difference
-#(D) do_difference
-#(E) pH_difference
-#(F) dic_difference
-#(G) ta_difference
-
 #organize data to generate plots
 fig3_sites <- bind_rows(
   data_all %>%
@@ -899,9 +891,9 @@ temp_grad_plot=
          shape = guide_legend(order = 2, override.aes = list(color = "grey35", fill = "white",
                                                              alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),
                                                              size = 5, stroke = 1))) +
-  labs(title = expression(bold("(A)  " * Delta * "Temperature / depth (" * degree * "C)")),
+  labs(title = "(A)",
        x = NULL,
-       y = NULL
+       y = expression("|" * Delta * "Temperature " * "(" * degree * "C)| / m")
   )+
   theme_tufte() + theme(
     text = element_text(size = 14, family = "sans", color = "black"),
@@ -947,9 +939,9 @@ sal_grad_plot=
          shape = guide_legend(order = 2, override.aes = list(color = "grey35", fill = "white",
                                                              alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),
                                                              size = 5, stroke = 1))) +
-  labs(title = expression(bold("(B)  " * Delta * "Salinity / depth (psu)")),
+  labs(title = "(B)",
        x = NULL,
-       y = NULL
+       y = expression("|" * Delta * "Salinity (psu)| / m")
   )+
   theme_tufte() + theme(
     text = element_text(size = 14, family = "sans", color = "black"),
@@ -995,9 +987,9 @@ dens_grad_plot=
          shape = guide_legend(order = 2, override.aes = list(color = "grey35", fill = "white",
                                                              alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),
                                                              size = 5, stroke = 1))) +
-  labs(title = expression(bold("(C)  " * Delta * "Density / depth (kg m"^{-3} * ")")),
+  labs(title = "(C)",
        x = NULL,
-       y = NULL
+       y = expression("|" * Delta * " Density (kg m"^{-3} * ")| / m")
   )+
   theme_tufte() + theme(
     text = element_text(size = 14, family = "sans", color = "black"),
@@ -1042,9 +1034,9 @@ do_grad_plot=
          shape = guide_legend(order = 2, override.aes = list(color = "grey35", fill = "white",
                                                              alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),
                                                              size = 5, stroke = 1))) +
-  labs(title = expression(bold("(D)  " * Delta * "DO / depth (mg " * L^{-1} * ")")),
+  labs(title = "(D)",
        x = NULL,
-       y = NULL
+       y = expression("|" * Delta * "DO (mg " * L^{-1} * ")| / m")
   )+
   theme_tufte() + theme(
     text = element_text(size = 14, family = "sans", color = "black"),
@@ -1089,9 +1081,9 @@ ph_grad_plot=
          shape = guide_legend(order = 2, override.aes = list(color = "grey35", fill = "white",
                                                              alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),
                                                              size = 5, stroke = 1))) +
-  labs(title = expression(bold("(E)  " * Delta * (pH[T])/depth)),
+  labs(title = "(E)",
        x = NULL,
-       y = NULL
+       y = expression("|" * Delta *pH[T]* "| / m")
   )+
   theme_tufte() + theme(
     text = element_text(size = 14, family = "sans", color = "black"),
@@ -1136,9 +1128,9 @@ dic_grad_plot=
          shape = guide_legend(order = 2, override.aes = list(color = "grey35", fill = "white",
                                                              alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),
                                                              size = 5, stroke = 1))) +
-  labs(title = expression(bold("(F)  " * Delta * "DIC / depth (" * mu * "mol kg"^{-1} * ")")),
+  labs(title = "(F)",
        x = NULL,
-       y = NULL
+       y = expression("|" * Delta * "DIC (" *mu * "mol kg"^{-1}* ")| / m")
   )+
   theme_tufte() + theme(
     text = element_text(size = 14, family = "sans", color = "black"),
@@ -1183,9 +1175,9 @@ ta_grad_plot=
          shape = guide_legend(order = 2, override.aes = list(color = "grey35", fill = "white",
                                                              alpha = c(1.00, 0.85, 0.70, 0.50, 0.30),
                                                              size = 5, stroke = 1))) +
-  labs(title = expression(bold("(G)  " * Delta * "TA / depth (" * mu * "mol kg"^{-1} * ")")),
+  labs(title = "(G)",
        x = NULL,
-       y = NULL
+       y = expression("|" * Delta * "TA (" *mu * "mol kg"^{-1}* ")| / m")
   )+
   theme_tufte() + theme(
     text = element_text(size = 14, family = "sans", color = "black"),
@@ -1209,21 +1201,10 @@ ta_grad_plot
 Figure_3 <- (temp_grad_plot /sal_grad_plot /dens_grad_plot /do_grad_plot /ph_grad_plot /dic_grad_plot /ta_grad_plot) +plot_layout(guides = "collect") &
   theme(legend.position = "bottom")
 
-ggsave("Figure_3.jpg",Figure_3,width = 12,height = 18,dpi = 300)
+ggsave("Figure_3.jpg",Figure_3,width = 13,height = 16,dpi = 300)
 
 
 ####Figure 4: Plot the distribution (points, box plot, violin colored by region) for the gradients for each parameter T, S, DO, pH, DIC, TA vs density gradients####
-
-#These have already been calculated in the above mutate argument. They just need to be plotted using similar format to the above code as scatter plots where x is density difference and y is the difference in the other parameter
-#(A) density_difference vs temp_difference
-#(B) density_difference vs sal_difference
-#(C) density_difference vs do_difference
-#(D) density_difference vs pH_difference
-#(E) density_difference vs dic_difference
-#(F) density_difference vs ta_difference
-
-
-####Figure 4: Scatter plots of parameter gradients vs density gradients####
 
 # organize data to generate plots 
 fig4_sites <- bind_rows(
@@ -1319,12 +1300,11 @@ temp_vs_dens_plot=
   scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
   scale_alpha_manual(values = depth_alpha, guide = "none") +
   labs(
-    title = expression(bold("(A)  " * Delta * "Temperature (" * degree * "C) vs " *
-             Delta  * "Density (kg m"^{-3} * ")")
-    ),
-    x = NULL,
-    y = NULL
+    title = expression("(A)"),
+    x = expression("|" * Delta * " Density (kg m"^{-3} * ")| / m"),
+    y = expression("|" * Delta * "Temperature " * "(" * degree * "C)| / m")
   ) +
+  scale_x_continuous(breaks = seq(0,0.2,by=0.05),limits=c(0,0.2)) +
   theme_tufte() + theme(
     text = element_text(size = 14, family = "sans", color = "black"),
     plot.title = element_text(face = "bold", hjust = 0, color = "black"),
@@ -1359,12 +1339,11 @@ sal_vs_dens_plot=
   scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
   scale_alpha_manual(values = depth_alpha, guide = "none") +
   labs(
-    title = expression(bold("(B)  " * Delta * "Salinity (psu)  vs  " *
-             Delta * "Density (kg m"^{-3} * ")")),
-    
-    x = NULL,
-    y = NULL
+    title = expression("(B)"),
+    x = expression("|" * Delta * " Density (kg m"^{-3} * ")| / m"),
+    y = expression("|" * Delta * "Salinity (psu)| / m")
   ) +
+  scale_x_continuous(breaks = seq(0,0.2,by=0.05),limits=c(0,0.2)) +
   theme_tufte() + theme(
     text = element_text(size = 14, family = "sans", color = "black"),
     plot.title = element_text(face = "bold", hjust = 0, color = "black"),
@@ -1398,12 +1377,11 @@ do_vs_dens_plot=
   scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
   scale_alpha_manual(values = depth_alpha, guide = "none") +
   labs(
-    title = expression(bold("(C)  " * Delta * "DO (mg " * L^{-1} * ")  vs  " *
-             Delta * "Density (kg m"^{-3} * ")")
-    ),
-    x = NULL,
-    y = NULL
+    title = expression("(C)"),
+    x = expression("|" * Delta * " Density (kg m"^{-3} * ")| / m"),
+    y = expression("|" * Delta * "DO (mg " * L^{-1} * ")| / m")
   ) +
+  scale_x_continuous(breaks = seq(0,0.2,by=0.05),limits=c(0,0.2)) +
   theme_tufte() + theme(
     text = element_text(size = 14, family = "sans", color = "black"),
     plot.title = element_text(face = "bold", hjust = 0, color = "black"),
@@ -1436,12 +1414,11 @@ ph_vs_dens_plot=
   scale_fill_manual(values = region_colors, guide = "none") +
   scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
   scale_alpha_manual(values = depth_alpha, guide = "none") +
-  labs(title = expression(
-      bold("(D)  " * Delta * pH[T] ~ "vs" ~
-             Delta * "Density (kg m"^{-3} * ")")),
-    x = NULL,
-    y = NULL
+  labs(title = expression("(D)"),
+    x = expression("|" * Delta * " Density (kg m"^{-3} * ")| / m"),
+    y = expression("|" * Delta *pH[T]* "| / m")
   ) +
+  scale_x_continuous(breaks = seq(0,0.2,by=0.05),limits=c(0,0.2)) +
   theme_tufte() + theme(
     text = element_text(size = 14, family = "sans", color = "black"),
     plot.title = element_text(face = "bold", hjust = 0, color = "black"),
@@ -1475,11 +1452,11 @@ dic_vs_dens_plot=
   scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
   scale_alpha_manual(values = depth_alpha, guide = "none") +
   labs(
-    title = expression(bold("(E)  " * Delta * "DIC (" * mu * "mol kg"^{-1} * ")  vs  " *
-                              Delta * "Density (kg m"^{-3} * ")")),
-    x = NULL,
-    y = NULL
+    title = expression("(E)"),
+    x = expression("|" * Delta * " Density (kg m"^{-3} * ")| / m"),
+    y = expression("|" * Delta * "DIC (" *mu * "mol kg"^{-1}* ")| / m")
   ) +
+  scale_x_continuous(breaks = seq(0,0.2,by=0.05),limits=c(0,0.2)) +
   theme_tufte() + theme(
     text = element_text(size = 14, family = "sans", color = "black"),
     plot.title = element_text(face = "bold", hjust = 0, color = "black"),
@@ -1513,12 +1490,11 @@ ta_vs_dens_plot=
   scale_shape_manual(values = depth_shapes, name = "Site Depth (m)") +
   scale_alpha_manual(values = depth_alpha, guide = "none") +
   labs(
-    title = expression(
-      bold("(F)  " * Delta * "TA (" * mu * "mol kg"^{-1} * ")  vs  " *
-             Delta * "Density (kg m"^{-3} * ")")),
-    x = NULL,
-    y = NULL
+    title = expression("(F)"),
+    x = expression("|" * Delta * " Density (kg m"^{-3} * ")| / m"),
+    y = expression("|" * Delta * "TA (" *mu * "mol kg"^{-1}* ")| / m")
   ) +
+  scale_x_continuous(breaks = seq(0,0.2,by=0.05),limits=c(0,0.2)) +
   theme_tufte() + theme(
     text = element_text(size = 14, family = "sans", color = "black"),
     plot.title = element_text(face = "bold", hjust = 0, color = "black"),
@@ -1541,6 +1517,38 @@ ta_vs_dens_plot
 Figure4 <- temp_vs_dens_plot / sal_vs_dens_plot /do_vs_dens_plot / ph_vs_dens_plot /dic_vs_dens_plot /ta_vs_dens_plot +plot_layout(guides = "collect") &
   theme(legend.position = "bottom")
 
-ggsave("Figure_4.jpg", Figure4, width = 13, height = 15, dpi = 300)
+ggsave("Figure_4.jpg", Figure4, width = 11, height = 15, dpi = 300)
 
-
+####Table 2: Summary of Data####
+summary_table=data_all %>% 
+  rename(temp_gradient=temp_difference) %>% 
+  rename(sal_gradient=sal_difference) %>% 
+  rename(do_gradient=do_difference) %>% 
+  rename(density_gradient=density_difference) %>% 
+  rename(dic_gradient=dic_difference) %>% 
+  rename(ta_gradient=ta_difference) %>% 
+  rename(pH_gradient=pH_difference) %>% 
+  mutate(temp_difference=abs(Surface_Temp_C-Bottom_Temp_C))%>% 
+  mutate(sal_difference=abs(Surface_sal_g_kg-Bottom_sal_g_kg))%>% 
+  mutate(do_difference=abs(Surface_DO_mg_L-Bottom_DO_mg_L))%>% 
+  mutate(density_difference=abs(Surface_rho_kg_m3- Bottom_rho_kg_m3))%>%
+  mutate(dic_difference=abs(Surface_DIC_umol_kg- Bottom_DIC_umol_kg))%>%
+  mutate(ta_difference=abs(Surface_TA_umol_kg- Bottom_TA_umol_kg))%>%
+  mutate(pH_difference=abs(Surface_pH_T - Bottom_pH_T)) %>% 
+  select(c("temp_gradient",
+           "sal_gradient",
+           "do_gradient",
+           "density_gradient",
+           "dic_gradient",
+           "ta_gradient",
+           "pH_gradient",
+           "temp_difference",
+           "sal_difference",
+           "do_difference",
+           "density_difference",
+           "dic_difference",
+           "ta_difference",
+           "pH_difference")) %>% 
+  mutate_if(is.character, as.numeric) %>% 
+  describe(fast=TRUE) %>% 
+  select(!c(vars,median,range,skew,kurtosis,se))
