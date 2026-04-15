@@ -13,6 +13,7 @@ library(reshape2)
 library(forstringr)
 library(patchwork)
 library(psych)
+library(readxl)
 
 #####Import Data, Mutate columns for consistent regions, and Calculate Surface - Bottom (T, S, rho, DO, pH, TA, DIC)####
 
@@ -1535,20 +1536,188 @@ summary_table=data_all %>%
   mutate(dic_difference=abs(Surface_DIC_umol_kg- Bottom_DIC_umol_kg))%>%
   mutate(ta_difference=abs(Surface_TA_umol_kg- Bottom_TA_umol_kg))%>%
   mutate(pH_difference=abs(Surface_pH_T - Bottom_pH_T)) %>% 
-  select(c("temp_gradient",
-           "sal_gradient",
-           "do_gradient",
-           "density_gradient",
-           "dic_gradient",
-           "ta_gradient",
-           "pH_gradient",
-           "temp_difference",
-           "sal_difference",
-           "do_difference",
-           "density_difference",
-           "dic_difference",
-           "ta_difference",
-           "pH_difference")) %>% 
+  select(c(       "temp_difference",
+                  "sal_difference",
+                  "do_difference",
+                  "density_difference",
+                  "dic_difference",
+                  "ta_difference",
+                  "pH_difference",
+                  "temp_gradient",
+                  "sal_gradient",
+                  "do_gradient",
+                  "density_gradient",
+                  "dic_gradient",
+                  "ta_gradient",
+                  "pH_gradient")) %>% 
   mutate_if(is.character, as.numeric) %>% 
   describe(fast=TRUE) %>% 
-  select(!c(vars,median,range,skew,kurtosis,se))
+  select(!c(vars,median,range,skew,kurtosis,se)) %>% 
+  round(2)
+
+write.csv(summary_table,"summary_table.csv",row.names=TRUE)
+
+#Calculate depth, temperature, salinity, density, DO sonde Accuracy
+
+Sonde_Accuracy=read_excel("Data/Sonde_Daily_Checks.xlsx") %>% 
+  mutate(Temp_accuracy=((as.numeric(T_meas)-as.numeric(T_std))))%>% 
+  mutate(Salinity_measured=gsw_SP_from_C(as.numeric(S_meas),as.numeric(T_meas),0)) %>% 
+  mutate(Salinity_standard=gsw_SP_from_C(as.numeric(S_std),as.numeric(T_meas),0)) %>% 
+  mutate(S_accuracy=((Salinity_measured-Salinity_standard)))%>% 
+  mutate(DO_accuracy=((as.numeric(DO_meas)-as.numeric(DO_std)))) %>% 
+  summarize(mean_Temp_accuracy=mean(Temp_accuracy,na.rm=TRUE),
+            mean_S_accuracy=mean(S_accuracy,na.rm=TRUE),
+            mean_DO_accuracy=mean(DO_accuracy,na.rm=TRUE),
+            mean_density_accuracy=mean(gsw_SP_from_C(as.numeric(S_meas)+mean_S_accuracy,as.numeric(T_meas)+mean_Temp_accuracy,0)-
+                                         gsw_SP_from_C(as.numeric(S_meas),as.numeric(T_meas),0),na.rm=TRUE))
+
+#Calculate TA Lab Accuracy
+TA_Q1=read_excel("Data/1st_quarter_Lab_parameters.xlsx",sheet="TA") %>% 
+  filter(`QA Flag`=="A") %>% 
+  filter(str_detect(`Sample ID`,  regex("CRM", ignore_case = TRUE))) %>% 
+  select(`Sample ID`,`Corrected Total Alkalinity (uM)`) %>% 
+  rename(`TA (uM)`=`Corrected Total Alkalinity (uM)`) %>% 
+  rename(`Sample Name`=`Sample ID`)
+
+TA_Q2=read_excel("Data/2nd quarter_ Data field and Lab_parameters.xlsx",sheet="TA") %>% 
+  filter(`QA Flag`=="A") %>% 
+  filter(str_detect(`Sample ID`,  regex("CRM", ignore_case = TRUE)))%>% 
+  select(`Sample ID`,`TA (uM)`) %>% 
+  rename(`Sample Name`=`Sample ID`)
+
+TA_Q3=read_excel("Data/3rd_quarter_ Lab_parameters.xlsx",sheet="All TA raw data") %>% 
+  filter(`QA Flag`=="A") %>% 
+  filter(str_detect(`Sample Name`,  regex("CRM", ignore_case = TRUE)))%>% 
+  select(`Sample Name`,`Total Alkalinity (uM)`) %>% 
+  rename(`TA (uM)`=`Total Alkalinity (uM)`)
+
+TA_Q4=read_excel("Data/4th_quarter_ Lab_parameters.xlsx",sheet="All TA raw data") %>% 
+  filter(`QA Flag`=="A") %>% 
+  filter(str_detect(`Sample Name`,  regex("CRM", ignore_case = TRUE)))%>% 
+  select(`Sample Name`,`Total Alkalinity (uM)`) %>% 
+  rename(`TA (uM)`=`Total Alkalinity (uM)`)
+
+TA_Q5=read_excel("Data/5th_quarter_ Lab_parameters.xlsx",sheet="All TA raw data") %>% 
+  filter(`QA Flag`=="A") %>% 
+  filter(str_detect(`Sample Name`,  regex("CRM", ignore_case = TRUE)))%>% 
+  select(`Sample Name`,`Total Alkalinity (uM)`) %>% 
+  rename(`TA (uM)`=`Total Alkalinity (uM)`)
+
+TA_Q6=read_excel("Data/6th_quarter_ Lab_parameters.xlsx",sheet="All TA raw data") %>% 
+  filter(`QA Flag`=="A") %>% 
+  filter(str_detect(`Sample Name`,  regex("CRM", ignore_case = TRUE)))%>% 
+  select(`Sample Name`,`Total Alkalinity (uM)`) %>% 
+  rename(`TA (uM)`=`Total Alkalinity (uM)`)
+
+TA_Q7=read_excel("Data/7th_quarter_ Lab_parameters.xlsx",sheet="All TA raw data") %>% 
+  filter(`QA Flag`=="A") %>% 
+  filter(str_detect(`Sample Name`,  regex("CRM", ignore_case = TRUE)))%>% 
+  select(`Sample Name`,`Total Alkalinity (uM)`) %>% 
+  rename(`TA (uM)`=`Total Alkalinity (uM)`)
+
+TA_Q8=read_excel("Data/8th_quarter_ Lab_parameters.xlsx",sheet="All TA raw data") %>% 
+  filter(`QA Flag`=="A") %>% 
+  filter(str_detect(`Sample Name`,  regex("CRM", ignore_case = TRUE)))%>% 
+  select(`Sample Name`,`Total Alkalinity (uM)`) %>% 
+  rename(`TA (uM)`=`Total Alkalinity (uM)`)
+
+TA_CRM=rbind(TA_Q1,TA_Q2,TA_Q3,TA_Q4,TA_Q5,TA_Q6,TA_Q7,TA_Q8) %>% 
+  mutate(CRM=as.numeric(substr(`Sample Name`,5,7)))
+
+TA_CRM_known=read_excel("Data/CRM_TA_DIC.xlsx") %>% 
+  select(`CRM`,`TA (uM)`) %>% 
+  rename(`CRM TA (uM)`=`TA (uM)`)
+
+TA_CRM_accuracy=left_join(TA_CRM,TA_CRM_known,by="CRM") %>% 
+  summarize(accuracy=mean(((as.numeric(`TA (uM)`)-`CRM TA (uM)`)),na.rm=TRUE))
+
+#Calculate DIC Lab Accuracy
+
+DIC_Q1=read_excel("Data/1st_quarter_Lab_parameters.xlsx",sheet="DIC") %>% 
+  filter(`QA Flag`==c("A","Q")) %>% 
+  filter(str_detect(`Sample Name`,  regex("CRM", ignore_case = TRUE))) %>% 
+  group_by(`Sample # In Batch`) %>% 
+  mutate(`DIC (uM)`=mean(as.numeric(`DIC_final (uM)`))) %>% 
+  filter (! duplicated(`Sample # In Batch`)) %>% 
+  ungroup() %>% 
+  select(`Sample Name`,`DIC (uM)`)
+
+DIC_Q2=read_excel("Data/2nd quarter_ Data field and Lab_parameters.xlsx",sheet="DIC") %>% 
+  filter(`QA Flag`=="A") %>% 
+  filter(str_detect(`Sample ID`,  regex("CRM", ignore_case = TRUE))) %>% 
+  ungroup() %>% 
+  select(`Sample ID`,`DIC (uM)`) %>% 
+  rename(`Sample Name`=`Sample ID`)
+
+DIC_Q3=read_excel("Data/3rd_quarter_ Lab_parameters.xlsx",sheet="All DIC raw data") %>% 
+  filter(str_detect(`Sample Name`,  regex("CRM", ignore_case = TRUE))) %>% 
+  group_by(`Sample # In Batch`) %>% 
+  mutate(`DIC (uM)`=mean(as.numeric(DIC_final_uM))) %>% 
+  filter (! duplicated(`Sample # In Batch`)) %>% 
+  ungroup() %>% 
+  select(`Sample Name`,`DIC (uM)`)
+
+DIC_Q4=read_excel("Data/4th_quarter_ Lab_parameters.xlsx",sheet="All DIC raw data") %>% 
+  filter(`QA`=="A") %>% 
+  filter(str_detect(`Sample Name`,  regex("CRM", ignore_case = TRUE))) %>% 
+  group_by(`Sample # In Batch`) %>% 
+  mutate(`DIC (uM)`=mean(`DIC (uM)`)) %>% 
+  filter (! duplicated(`Sample # In Batch`)) %>% 
+  ungroup() %>% 
+  select(`Sample Name`,`DIC (uM)`)
+
+DIC_Q5=read_excel("Data/5th_quarter_ Lab_parameters.xlsx",sheet="All DIC raw data") %>% 
+  filter(`QA`=="A") %>% 
+  filter(str_detect(`Sample Name`,  regex("CRM", ignore_case = TRUE))) %>% 
+  group_by(`Sample # In Batch`) %>% 
+  mutate(`DIC (uM)`=mean(`DIC (uM)`)) %>% 
+  filter (! duplicated(`Sample # In Batch`)) %>% 
+  ungroup() %>% 
+  select(`Sample Name`,`DIC (uM)`)
+
+DIC_Q6=read_excel("Data/6th_quarter_ Lab_parameters.xlsx",sheet="All DIC raw data") %>% 
+  filter(`QA`=="A") %>% 
+  filter(str_detect(`Sample Name`,  regex("CRM", ignore_case = TRUE))) %>% 
+  group_by(`Sample # In Batch`) %>% 
+  mutate(`DIC (uM)`=mean(`DIC (uM)`)) %>% 
+  filter (! duplicated(`Sample # In Batch`)) %>% 
+  ungroup() %>% 
+  select(`Sample Name`,`DIC (uM)`)
+
+DIC_Q7=read_excel("Data/7th_quarter_ Lab_parameters.xlsx",sheet="All DIC raw data") %>% 
+  filter(`QA Flag`=="A") %>% 
+  filter(str_detect(`Sample Name`,  regex("CRM", ignore_case = TRUE))) %>% 
+  group_by(`Sample # In Batch`) %>% 
+  mutate(`DIC (uM)`=mean(`DIC_corr (uM)`)) %>% 
+  filter (! duplicated(`Sample # In Batch`)) %>% 
+  ungroup() %>% 
+  select(`Sample Name`,`DIC (uM)`)
+
+DIC_Q8=read_excel("Data/8th_quarter_ Lab_parameters.xlsx",sheet="All DIC raw data") %>% 
+  filter(`QA Flag`=="A") %>% 
+  filter(str_detect(`Sample Name`,  regex("CRM", ignore_case = TRUE))) %>% 
+  group_by(`Sample # In Batch`) %>% 
+  mutate(`DIC (uM)`=mean(`DIC_corr (uM)`)) %>% 
+  filter (! duplicated(`Sample # In Batch`)) %>% 
+  ungroup() %>% 
+  select(`Sample Name`,`DIC (uM)`)
+
+DIC_CRM=rbind(DIC_Q1,DIC_Q2,DIC_Q3,DIC_Q4,DIC_Q5,DIC_Q6,DIC_Q7,DIC_Q8) %>% 
+  mutate(CRM=as.numeric(substr(`Sample Name`,5,7)))
+
+DIC_CRM_known=read_excel("Data/CRM_TA_DIC.xlsx") %>% 
+  select(`CRM`,`DIC (uM)`) %>% 
+  rename(`CRM DIC (uM)`=`DIC (uM)`)
+
+DIC_CRM_accuracy=left_join(DIC_CRM,DIC_CRM_known,by="CRM") %>% 
+  summarize(accuracy=mean(((as.numeric(`DIC (uM)`)-`CRM DIC (uM)`)),na.rm=TRUE))
+
+#estimate pH accuracy from CRM batch material via seacarb and accuracy for DIC, TA, T, and S from this study
+
+#CRM Batch 204 DIC = 2028.23 ± 0.49 μmol·kg–1, TA = 2202.12 ± 0.81 μmol·kg–1, Salinity = 33.494
+errors(flag=15, 2202.12, 2028.23, S=33.494, T=25, Patm=1, P=0, Pt=0, Sit=0, 
+       evar1=4, evar2=9, eS=0.1, eT=0.006, ePt=0, eSit=0, 
+       epK=c(0.002, 0.0075, 0.015, 0.01, 0.01, 0.02, 0.02),
+       eBt=0.02, method = "ga", r=0.0, runs=10000,
+       k1k2='x', kf='x', ks="d", pHscale="T", b="u74", gas="potential", 
+       warn="y", eos = "eos80", long = 1e+20, lat = 1e+20)

@@ -1,0 +1,15 @@
+"","n","mean","sd","min","max"
+"temp_difference",369,0.14,0.19,0,1.19
+"sal_difference",346,0.13,0.22,0,2.28
+"do_difference",369,0.19,0.24,0,1.99
+"density_difference",346,0.17,0.18,0,1.44
+"dic_difference",346,6.06,7.81,0,70
+"ta_difference",297,6.92,11.83,0,105
+"pH_difference",274,0.01,0.02,0,0.18
+"temp_gradient",354,0.02,0.03,0,0.35
+"sal_gradient",346,0.02,0.03,0,0.24
+"do_gradient",354,0.03,0.07,0,1
+"density_gradient",346,0.02,0.02,0,0.17
+"dic_gradient",335,0.98,1.5,0,15.56
+"ta_gradient",286,1.14,2.59,0,31.2
+"pH_gradient",274,0,0,0,0.06
