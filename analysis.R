@@ -1536,11 +1536,21 @@ summary_table=data_all %>%
   mutate(dic_difference=abs(Surface_DIC_umol_kg- Bottom_DIC_umol_kg))%>%
   mutate(ta_difference=abs(Surface_TA_umol_kg- Bottom_TA_umol_kg))%>%
   mutate(pH_difference=abs(Surface_pH_T - Bottom_pH_T)) %>% 
-  select(c(       
+  select(c(
+    "Surface_Temp_C",
+    "Bottom_Temp_C",
+    "Surface_Sal_psu",
+    "Bottom_Sal_psu",
     "Surface_rho_kg_m3",
     "Bottom_rho_kg_m3",
+    "Surface_DO_mg_L",
+    "Bottom_DO_mg_L",
     "Surface_pH_T",
     "Bottom_pH_T",
+    "Surface_DIC_umol_kg",
+    "Bottom_DIC_umol_kg",
+    "Surface_TA_umol_kg",   
+    "Bottom_TA_umol_kg",
                   "temp_difference",
                   "sal_difference",
                   "do_difference",
