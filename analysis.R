@@ -1572,7 +1572,7 @@ summary_table=data_all %>%
 
 write.csv(summary_table,"summary_table.csv",row.names=TRUE)
 
-#Calculate depth, temperature, salinity, density, DO sonde Accuracy
+#Calculate depth, temperature, salinity, density, DO sonde precision as the sd of measurement deviations from known values
 
 Sonde_Accuracy=read_excel("Data/Sonde_Daily_Checks.xlsx") %>% 
   mutate(Temp_accuracy=((as.numeric(T_meas)-as.numeric(T_std))))%>% 
@@ -1580,13 +1580,13 @@ Sonde_Accuracy=read_excel("Data/Sonde_Daily_Checks.xlsx") %>%
   mutate(Salinity_standard=gsw_SP_from_C(as.numeric(S_std),as.numeric(T_meas),0)) %>% 
   mutate(S_accuracy=((Salinity_measured-Salinity_standard)))%>% 
   mutate(DO_accuracy=((as.numeric(DO_meas)-as.numeric(DO_std)))) %>% 
-  summarize(mean_Temp_accuracy=mean(Temp_accuracy,na.rm=TRUE),
-            mean_S_accuracy=mean(S_accuracy,na.rm=TRUE),
-            mean_DO_accuracy=mean(DO_accuracy,na.rm=TRUE),
-            mean_density_accuracy=mean(gsw_SP_from_C(as.numeric(S_meas)+mean_S_accuracy,as.numeric(T_meas)+mean_Temp_accuracy,0)-
+  summarize(mean_Temp_accuracy=sd(Temp_accuracy,na.rm=TRUE),
+            mean_S_accuracy=sd(S_accuracy,na.rm=TRUE),
+            mean_DO_accuracy=sd(DO_accuracy,na.rm=TRUE),
+            mean_density_accuracy=sd(gsw_SP_from_C(as.numeric(S_meas)+mean_S_accuracy,as.numeric(T_meas)+mean_Temp_accuracy,0)-
                                          gsw_SP_from_C(as.numeric(S_meas),as.numeric(T_meas),0),na.rm=TRUE))
 
-#Calculate TA Lab Accuracy
+#Calculate TA Lab precision as the sd of measurement deviations from known values
 TA_Q1=read_excel("Data/1st_quarter_Lab_parameters.xlsx",sheet="TA") %>% 
   filter(`QA Flag`=="A") %>% 
   filter(str_detect(`Sample ID`,  regex("CRM", ignore_case = TRUE))) %>% 
@@ -1644,9 +1644,9 @@ TA_CRM_known=read_excel("Data/CRM_TA_DIC.xlsx") %>%
   rename(`CRM TA (uM)`=`TA (uM)`)
 
 TA_CRM_accuracy=left_join(TA_CRM,TA_CRM_known,by="CRM") %>% 
-  summarize(accuracy=mean(((as.numeric(`TA (uM)`)-`CRM TA (uM)`)),na.rm=TRUE))
+  summarize(accuracy=sd(((as.numeric(`TA (uM)`)-`CRM TA (uM)`)),na.rm=TRUE))
 
-#Calculate DIC Lab Accuracy
+#Calculate DIC Lab precision as the sd of measurement deviations from known values
 
 DIC_Q1=read_excel("Data/1st_quarter_Lab_parameters.xlsx",sheet="DIC") %>% 
   filter(`QA Flag`==c("A","Q")) %>% 
@@ -1717,21 +1717,33 @@ DIC_Q8=read_excel("Data/8th_quarter_ Lab_parameters.xlsx",sheet="All DIC raw dat
   ungroup() %>% 
   select(`Sample Name`,`DIC (uM)`)
 
-DIC_CRM=rbind(DIC_Q1,DIC_Q2,DIC_Q3,DIC_Q4,DIC_Q5,DIC_Q6,DIC_Q7,DIC_Q8) %>% 
+DIC_CRM_Q1=DIC_Q1 %>% 
   mutate(CRM=as.numeric(substr(`Sample Name`,5,7)))
 
-DIC_CRM_known=read_excel("Data/CRM_TA_DIC.xlsx") %>% 
-  select(`CRM`,`DIC (uM)`) %>% 
-  rename(`CRM DIC (uM)`=`DIC (uM)`)
+DIC_CRM=rbind(DIC_Q2,DIC_Q3,DIC_Q4,DIC_Q5,DIC_Q6,DIC_Q7,DIC_Q8) %>% 
+  mutate(CRM=as.numeric(substr(`Sample Name`,5,7)))
 
-DIC_CRM_accuracy=left_join(DIC_CRM,DIC_CRM_known,by="CRM") %>% 
-  summarize(accuracy=mean(((as.numeric(`DIC (uM)`)-`CRM DIC (uM)`)),na.rm=TRUE))
+#CRM in Q1 were analyzed as umol/kg whereas later quarters were analyzed as uM and converted to umol/kg in subsequent calculations so Q1 must be treated differently for evaluation of CRM
+DIC_CRM_known_Q1=read_excel("Data/CRM_TA_DIC.xlsx") %>% 
+    filter(CRM==204) %>% 
+    select(`CRM`,`DIC (umol/kg)`) %>% 
+    rename(`CRM DIC`=`DIC (umol/kg)`)
 
-#estimate pH accuracy from CRM batch material via seacarb and accuracy for DIC, TA, T, and S from this study
+DIC_CRM_known_other=read_excel("Data/CRM_TA_DIC.xlsx") %>% 
+    filter(CRM!=204) %>% 
+    select(`CRM`,`DIC (uM)`) %>% 
+    rename(`CRM DIC`=`DIC (uM)`)
+
+DIC_CRM_accuracy=rbind(
+  left_join(DIC_CRM_Q1,DIC_CRM_known_Q1,by="CRM"),
+  left_join(DIC_CRM,DIC_CRM_known_other,by="CRM")) %>% 
+  summarize(accuracy=sd(((as.numeric(`DIC (uM)`)-`CRM DIC`)),na.rm=TRUE))
+
+#estimate pH precision from CRM batch material via seacarb and precision for DIC, TA, T, and S from this study
 
 #CRM Batch 204 DIC = 2028.23 ± 0.49 μmol·kg–1, TA = 2202.12 ± 0.81 μmol·kg–1, Salinity = 33.494
 errors(flag=15, 2202.12, 2028.23, S=33.494, T=25, Patm=1, P=0, Pt=0, Sit=0, 
-       evar1=4, evar2=9, eS=0.1, eT=0.006, ePt=0, eSit=0, 
+       evar1=3, evar2=6, eS=0.5, eT=0.05, ePt=0, eSit=0, 
        epK=c(0.002, 0.0075, 0.015, 0.01, 0.01, 0.02, 0.02),
        eBt=0.02, method = "ga", r=0.0, runs=10000,
        k1k2='x', kf='x', ks="d", pHscale="T", b="u74", gas="potential", 
