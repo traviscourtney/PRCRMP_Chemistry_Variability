@@ -241,6 +241,16 @@ TA=
   rename(Year="Year_2")
 write.csv(TA,"TA.csv",row.names=FALSE)
 
+#Create differences data frame for decomposition of variance in PRIMER
+differences=data_all %>% 
+  mutate("Reef"=substr(Site_Code,1,4)) %>% 
+  mutate("Year_2"=str_right(Year, 2)) %>% 
+  rename(Quarter="Sampling_Cycle") %>% 
+  select("Quarter","Region","Location","Reef","Depth","Site_Code","Month","Day","Year_2",
+         "temp_difference","sal_difference","density_difference","do_difference","pH_difference","dic_difference","ta_difference") %>% 
+  rename(Year="Year_2")
+write.csv(differences,"differences.csv",row.names=FALSE)
+
 ####Figure 2: Plot the distribution (points, box plot, + violin colored by region) for surface and depth for each sampling quarter for each parameter T, S, density, DO, pH, DIC, TA####
 
 #organize data to generate plots
