@@ -76,6 +76,8 @@ data_all = rbind(data_seacarb_removed_na,data_seacarb) %>%
   mutate(ta_difference=abs(Surface_TA_umol_kg- Bottom_TA_umol_kg)/depth)%>%
   mutate(pH_difference=abs(Surface_pH_T - Bottom_pH_T)/depth)
 
+write.csv(data_all,"PRCRMP_WaterQualityData_2023-2025_v1_with_vertical_variability.csv",row.names=FALSE)
+
 ####Figure 1####
 options(tigris_class = "sf")
 PRmap=counties(state = "PR", cb = TRUE)
@@ -245,9 +247,15 @@ write.csv(TA,"TA.csv",row.names=FALSE)
 differences=data_all %>% 
   mutate("Reef"=substr(Site_Code,1,4)) %>% 
   mutate("Year_2"=str_right(Year, 2)) %>% 
-  rename(Quarter="Sampling_Cycle") %>% 
-  select("Quarter","Region","Location","Reef","Depth","Site_Code","Month","Day","Year_2",
-         "temp_difference","sal_difference","density_difference","do_difference","pH_difference","dic_difference","ta_difference") %>% 
+  rename(temperature_difference_per_m="temp_difference") %>% 
+  rename(salinity_difference_per_m="sal_difference") %>% 
+  rename(dissolved_oxygen_difference_per_m="do_difference") %>% 
+  rename(density_difference_per_m="density_difference") %>% 
+  rename(dissolved_inorganic_carbon_difference_per_m="dic_difference") %>% 
+  rename(total_alkalinity_difference_per_m="ta_difference") %>% 
+  rename(pH_difference_per_m="pH_difference") %>% 
+  select("Sampling_Cycle","Region","Location","Reef","Depth","Site_Code","Date","Month","Day","Year_2",
+         "temperature_difference_per_m","salinity_difference_per_m","density_difference_per_m","dissolved_oxygen_difference_per_m","pH_difference_per_m","dissolved_inorganic_carbon_difference_per_m","total_alkalinity_difference_per_m") %>% 
   rename(Year="Year_2")
 write.csv(differences,"differences.csv",row.names=FALSE)
 

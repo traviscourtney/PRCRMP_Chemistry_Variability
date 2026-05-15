@@ -1,0 +1,13 @@
+name: PRCRMP_Chemistry_Vertical_Variability
+title: PRCRMP_Chemistry_Vertical_Variability
+username: traviscourtney
+account: traviscourtney
+server: shinyapps.io
+hostUrl: https://api.shinyapps.io/v1
+appId: 17367882
+bundleId: 11999133
+url: https://traviscourtney.shinyapps.io/PRCRMP_Chemistry_Vertical_Variability/
+version: 1
+asMultiple: FALSE
+asStatic: FALSE
+ignoredFiles: analysis.R|analysis_all_parameters.R|density.csv|DIC.csv|do.csv|Figure_1.jpg|Figure_2.jpg|Figure_3.jpg|Figure_4.jpg|pH.csv|PRCRMP_Chemistry_Vertical_Variability/app.R|PRCRMP_Chemistry_Vertical_Variability/differences.csv|PRCRMP_WaterQualityData_2023-2025_v1.csv|PRCRMP_WaterQualityData_2023-2025_v1_with_vertical_variability.csv|README.md|salinity.csv|summary_table.csv|TA.csv|Table_1.xlsx|Table_2.xlsx|Table_3.xlsx|temperature.csv|Data
