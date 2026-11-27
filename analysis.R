@@ -1761,3 +1761,21 @@ errors(flag=15, 2202.12, 2028.23, S=33.494, T=25, Patm=1, P=0, Pt=0, Sit=0,
        eBt=0.02, method = "ga", r=0.0, runs=10000,
        k1k2='x', kf='x', ks="d", pHscale="T", b="u74", gas="potential", 
        warn="y", eos = "eos80", long = 1e+20, lat = 1e+20)
+
+#determine total number of vertical chemistry differences that exceeded analytical precision
+rbind(data_seacarb_removed_na,data_seacarb) %>% 
+  #calculate absolute value of surface-bottom differences divided by site depth
+  mutate(temp_difference=as.numeric(abs(Surface_Temp_C-Bottom_Temp_C)))%>% 
+  mutate(sal_difference=as.numeric(abs(Surface_sal_g_kg-Bottom_sal_g_kg)))%>% 
+  mutate(do_difference=as.numeric(abs(Surface_DO_mg_L-Bottom_DO_mg_L)))%>% 
+  mutate(density_difference=as.numeric(abs(Surface_rho_kg_m3- Bottom_rho_kg_m3)))%>%
+  mutate(dic_difference=as.numeric(abs(Surface_DIC_umol_kg- Bottom_DIC_umol_kg)))%>%
+  mutate(ta_difference=as.numeric(abs(Surface_TA_umol_kg- Bottom_TA_umol_kg)))%>%
+  mutate(pH_difference=as.numeric(abs(Surface_pH_T - Bottom_pH_T))) %>% 
+  summarise(temp_exceedances = (sum(temp_difference > sqrt(0.06^2+0.06^2),na.rm=TRUE)/sum(!is.na(temp_difference)))*100,
+            sal_exceedances = (sum(sal_difference > sqrt(0.5^2+0.5^2),na.rm=TRUE)/sum(!is.na(sal_difference)))*100,
+            do_exceedances = (sum(do_difference > sqrt(0.6^2+0.6^2),na.rm=TRUE)/sum(!is.na(do_difference)))*100,
+            density_exceedances = (sum(density_difference > sqrt(0.01^2+0.01^2),na.rm=TRUE)/sum(!is.na(density_difference)))*100,
+            dic_exceedances = (sum(dic_difference > sqrt(6^2+6^2),na.rm=TRUE)/sum(!is.na(dic_difference)))*100,
+            ta_exceedances = (sum(ta_difference > sqrt(3^2+3^2),na.rm=TRUE)/sum(!is.na(ta_difference)))*100,
+            pH_exceedances = (sum(pH_difference > sqrt(0.02^2+0.02^2),na.rm=TRUE)/sum(!is.na(pH_difference)))*100)
