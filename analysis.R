@@ -1755,7 +1755,7 @@ DIC_CRM_accuracy=rbind(
 #estimate pH precision from CRM batch material via seacarb and precision for DIC, TA, T, and S from this study
 
 #CRM Batch 204 DIC = 2028.23 ± 0.49 μmol·kg–1, TA = 2202.12 ± 0.81 μmol·kg–1, Salinity = 33.494
-errors(flag=15, 2202.12, 2028.23, S=33.494, T=25, Patm=1, P=0, Pt=0, Sit=0, 
+carbonate_chem_errors = errors(flag=15, 2202.12, 2028.23, S=33.494, T=25, Patm=1, P=0, Pt=0, Sit=0, 
        evar1=3, evar2=6, eS=0.5, eT=0.05, ePt=0, eSit=0, 
        epK=c(0.002, 0.0075, 0.015, 0.01, 0.01, 0.02, 0.02),
        eBt=0.02, method = "ga", r=0.0, runs=10000,
@@ -1763,7 +1763,7 @@ errors(flag=15, 2202.12, 2028.23, S=33.494, T=25, Patm=1, P=0, Pt=0, Sit=0,
        warn="y", eos = "eos80", long = 1e+20, lat = 1e+20)
 
 #determine total number of vertical chemistry differences that exceeded analytical precision
-rbind(data_seacarb_removed_na,data_seacarb) %>% 
+percentage_exceeding_measurement_uncertainty=rbind(data_seacarb_removed_na,data_seacarb) %>% 
   #calculate absolute value of surface-bottom differences divided by site depth
   mutate(temp_difference=as.numeric(abs(Surface_Temp_C-Bottom_Temp_C)))%>% 
   mutate(sal_difference=as.numeric(abs(Surface_sal_g_kg-Bottom_sal_g_kg)))%>% 
